@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/calculator/Calculator';
+import GraphingPanel from '../components/calculator/GraphingPanel';
+import CalculatorHub from '../components/CalculatorHub.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { ti83 } from '../calculators/ti-83';
+
+const title = 'TI-83 Plus Calculator Online Free — Graphing & Stats Simulator';
+const description = 'Free TI-83 Plus graphing calculator online. Live Y= function graphing, zoom, trace, 1-Var & 2-Var STAT, TABLE mode, trig & logs right in your browser — no ROM or download.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SciCalc Online — TI-83 Plus Graphing Calculator Simulator',
+    description: 'Free browser-based TI-83 Plus graphing calculator simulator with Y= function plotting, statistics, table mode, and scientific workflows.',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web Browser',
+    url: 'https://scientificcalc.org/ti-83/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Classic TI-83 Plus keypad workflow (2nd, MODE, DEL, STAT, TABLE)',
+      'Interactive 2D Y= function graphing with 3 color curves, zoom, and TRACE',
+      'Trigonometric functions with DEG / RAD / GRAD modes',
+      'Statistics: 1-Var and 2-Var analysis',
+      'Function table evaluation',
+      'Works on Chromebook, Mac, Windows, iPhone, and Android browsers — no ROM needed',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://scientificcalc.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://scientificcalc.org/calculators/' },
+      { '@type': 'ListItem', position: 3, name: 'TI-83 Plus', item: 'https://scientificcalc.org/ti-83/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is there a free TI-83 Plus calculator online without downloading a ROM file?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. SciCalc Online runs a browser-based TI-83 Plus simulator with interactive Y= graphing, statistics, trigonometry, and table mode — zero ROM files, zero downloads, and works directly on school Chromebooks. Note: This is an independently developed simulator, not an official Texas Instruments product.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is the difference between the TI-83 Plus and TI-84 Plus?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The TI-83 Plus and TI-84 Plus share almost identical key layouts and menus for Algebra, Statistics, and Calculus. The physical TI-84 Plus adds a faster processor, more memory, USB port, and MathPrint formatting on newer OS versions. Most classroom instructions written for the TI-83 Plus work identically on the TI-84 Plus.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is the TI-83 Plus still approved for SAT, ACT, and AP exams?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. The physical TI-83 Plus remains approved for the SAT, ACT, PSAT, AP Calculus, AP Statistics, and IB exams. Use this online simulator for homework and practice, and bring your physical calculator on test day.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <CalculatorHub current="ti-83" />
+    <Breadcrumb current="TI-83 Plus" />
+
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold mb-3">
+        TI-83 Plus Calculator Online <span class="text-primary">Free</span>
+      </h1>
+      <p class="text-text-muted max-w-2xl mx-auto">
+        Free browser-based <strong class="text-text">TI-83 Plus</strong> graphing calculator simulator with live
+        <strong class="text-text">Y= function plotting</strong>, statistics, trig, and table mode — no ROM files or installs required.
+      </p>
+      <p class="text-[11px] text-text-muted/70 mt-2 italic">
+        Not affiliated with Texas Instruments. Independently developed simulator (no TI ROM used).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <div class="lg:col-span-2 xl:col-span-3 flex flex-col items-center">
+        <Calculator client:load model={ti83} />
+        <GraphingPanel client:load />
+      </div>
+
+      <aside class="space-y-6">
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">TI-83 Plus Highlights</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Live Y= 2D graphing &amp; TRACE</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> 1-Var &amp; 2-Var Statistics</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Function TABLE evaluation</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> DEG / RAD / GRAD trig</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Zero ROM files required</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Chromebook &amp; mobile ready</li>
+          </ul>
+        </div>
+
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Related Calculators</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li><a href="/ti-84/" class="text-primary hover:underline">TI-84 Plus Graphing Simulator</a></li>
+            <li><a href="/graphing-calculator/" class="text-primary hover:underline">Standalone Graphing Calculator</a></li>
+            <li><a href="/ti-85/" class="text-primary hover:underline">TI-85 Engineering Simulator</a></li>
+            <li><a href="/" class="text-primary hover:underline">TI-30XS MultiView (GED)</a></li>
+            <li><a href="/calculators/" class="text-primary hover:underline">View All Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="seo-section mt-16 max-w-3xl mx-auto space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">TI-83 Plus vs TI-84 Plus — Quick Comparison</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-2 pr-4 text-text">Feature</th>
+                <th class="py-2 px-4 text-text">TI-83 Plus</th>
+                <th class="py-2 pl-4 text-text">TI-84 Plus / CE</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Key layout &amp; menus</td>
+                <td class="py-2 px-4">Classic TI graphing layout</td>
+                <td class="py-2 pl-4">Nearly identical keystrokes</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">SAT / ACT / AP Approved</td>
+                <td class="py-2 px-4">Yes (physical device)</td>
+                <td class="py-2 pl-4">Yes (physical device)</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Best for</td>
+                <td class="py-2 px-4">Algebra II, AP Stats, College Intro Stats</td>
+                <td class="py-2 pl-4">Algebra II, Pre-Calc, AP Calc &amp; Stats</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-text">Try online here</td>
+                <td class="py-2 px-4">Current page</td>
+                <td class="py-2 pl-4"><a href="/ti-84/" class="text-primary underline">Open TI-84 Plus →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Do I need a TI-83 Plus ROM file to use this online?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              No. Unlike desktop emulators (such as Wabbitemu) that require dumping a proprietary ROM image from a physical device, SciCalc Online is an independent web simulator that runs immediately in your browser.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Can I graph equations on this TI-83 Plus simulator?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Yes — scroll directly beneath the keypad to use the interactive <strong>Y= Grapher</strong> to plot up to 3 curves, zoom in/out, adjust X/Y window bounds, and trace coordinates.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

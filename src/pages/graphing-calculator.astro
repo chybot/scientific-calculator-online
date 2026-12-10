@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalculatorHub from '../components/CalculatorHub.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import GraphingPanel from '../components/calculator/GraphingPanel';
+
+const title = 'Free Graphing Calculator Online — Plot Y= Functions & Trace';
+const description = 'Free online graphing calculator in your browser. Plot up to 3 Y= equations simultaneously, zoom, customize X/Y window bounds, and trace exact (x, y) coordinates — no download or sign-up.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SciCalc Online — Free Graphing Calculator',
+    description: 'Free browser-based 2D graphing calculator for plotting polynomial, trigonometric, exponential, and logarithmic functions with interactive zoom and coordinate trace.',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web Browser',
+    url: 'https://scientificcalc.org/graphing-calculator/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Plot up to 3 color-coded Y= functions simultaneously',
+      'Interactive hover & touch TRACE cursor for exact (x, y) coordinates',
+      'Zoom In, Zoom Out, and ZStandard (-10 to 10) presets',
+      'Editable Xmin, Xmax, Ymin, Ymax window bounds',
+      'Supports implicit multiplication (2x, 3(x+1)), sin, cos, tan, sqrt, abs, ln, log, exp, pi, e',
+      'Automatic vertical asymptote break for tan(x) and rational functions',
+      'Works on desktop, Chromebook, tablet, and phone browsers with zero downloads',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://scientificcalc.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://scientificcalc.org/calculators/' },
+      { '@type': 'ListItem', position: 3, name: 'Graphing Calculator', item: 'https://scientificcalc.org/graphing-calculator/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is this online graphing calculator completely free?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. SciCalc Online Graphing Calculator is 100% free with unlimited function plots, zoom, trace, and custom window controls directly in your web browser — no account or download required.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What math functions can I graph here?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'You can graph linear, quadratic, cubic, and higher polynomials (x^2 - 4, 0.2x^3 - 2x), trigonometric functions (sin(x), cos(x), tan(x), asin, acos, atan), square roots (sqrt(x)), absolute value (abs(x)), logarithms (log(x), ln(x)), exponentials (2^x, exp(x)), and rational functions (1/x).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I find intersections or specific (x, y) points on the graph?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Move your mouse cursor (or drag your finger on touch screens) across the graph canvas to activate the live TRACE crosshair. The readout directly beneath the graph displays the exact x value and corresponding Y1, Y2, and Y3 values simultaneously.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do you also have a full TI-84 Plus or TI-83 Plus keypad simulator?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. If you need both the classic TI keypad (STAT, TABLE, scientific notation, combinatorics) and Y= graphing together, open our TI-84 Plus or TI-83 Plus simulator pages.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <CalculatorHub current="graphing-calculator" />
+    <Breadcrumb current="Graphing Calculator" />
+
+    <div class="text-center mb-6">
+      <h1 class="text-3xl md:text-4xl font-bold mb-3">
+        Free Graphing Calculator <span class="text-primary">Online</span>
+      </h1>
+      <p class="text-text-muted max-w-2xl mx-auto">
+        Plot up to 3 <strong class="text-text">Y= functions</strong> simultaneously in your browser with interactive
+        zoom, custom <strong class="text-text">WINDOW</strong> bounds, and live <strong class="text-text">TRACE (x, y)</strong> coordinates — no download, no sign-up.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-start">
+      <div class="lg:col-span-2 xl:col-span-3">
+        <GraphingPanel client:load />
+      </div>
+
+      <aside class="space-y-6 mt-8">
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Supported Syntax</h2>
+          <ul class="text-sm text-text-muted space-y-1.5 font-mono">
+            <li><span class="text-text">x^2 - 4</span> — exponents</li>
+            <li><span class="text-text">2x + 1</span> — implicit multiply</li>
+            <li><span class="text-text">sin(x), cos(x), tan(x)</span></li>
+            <li><span class="text-text">sqrt(x), abs(x)</span></li>
+            <li><span class="text-text">ln(x), log(x), exp(x)</span></li>
+            <li><span class="text-text">pi, e</span> — math constants</li>
+          </ul>
+        </div>
+
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Keypad + Graphing Simulators</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li><a href="/ti-84/" class="text-primary hover:underline">TI-84 Plus Graphing Simulator</a></li>
+            <li><a href="/ti-83/" class="text-primary hover:underline">TI-83 Plus Graphing Simulator</a></li>
+            <li><a href="/ti-nspire/" class="text-primary hover:underline">TI-Nspire CX II Simulator</a></li>
+            <li><a href="/" class="text-primary hover:underline">TI-30XS Scientific Calculator</a></li>
+            <li><a href="/ged-calculator/" class="text-primary hover:underline">GED Calculator Practice</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="seo-section mt-16 max-w-3xl mx-auto space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">How to Use This Online Graphing Calculator</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-2 pr-4 text-text">Goal</th>
+                <th class="py-2 px-4 text-text">What to Type</th>
+                <th class="py-2 pl-4 text-text">Tip</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Compare two curves</td>
+                <td class="py-2 px-4"><code>Y₁ = x^2 - 4</code>, <code>Y₂ = 2x + 1</code></td>
+                <td class="py-2 pl-4">Hover near crossings to read approximate intersection coordinates</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Trigonometric waves</td>
+                <td class="py-2 px-4"><code>Y₁ = sin(x)</code>, <code>Y₂ = cos(x)</code></td>
+                <td class="py-2 pl-4">Click the <strong>Trig (sin / cos)</strong> preset to frame -2π to 2π</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Rational / asymptotes</td>
+                <td class="py-2 px-4"><code>Y₁ = 1 / (x - 2)</code></td>
+                <td class="py-2 pl-4">Vertical asymptotes split cleanly without false vertical lines</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-text">Exponential vs log</td>
+                <td class="py-2 px-4"><code>Y₁ = 2^x</code>, <code>Y₂ = log(x)</code></td>
+                <td class="py-2 pl-4">Adjust <code>Xmin/Xmax/Ymin/Ymax</code> directly under the canvas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Is this online graphing calculator completely free?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Yes — 100% free in your browser on desktop, Chromebook, tablet, or smartphone with no account or download required.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Can I use this for Algebra, Pre-Calculus, and AP Calculus homework?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Yes. You can plot polynomials, trig, exponential, logarithmic, and rational equations, zoom into roots and extrema, and trace coordinates directly. For exam days (SAT, ACT, AP), bring your physical approved calculator.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -8,7 +8,9 @@
 - [TI-30X IIS Online](https://scientificcalc.org/ti-30xiis/): 2-line scientific calculator with EOS expression entry, fractions (a b/c), trig, logs, and statistics.
 - [TI-30XA Online](https://scientificcalc.org/ti-30xa/): 1-line scientific calculator with a b/c fractions, trig, hyperbolic functions, and statistics.
 - [TI-85 Online](https://scientificcalc.org/ti-85/): Engineering scientific calculator simulator with trig, logs, exponents, and statistics.
-- [TI-84 Plus Online](https://scientificcalc.org/ti-84/): TI-84 Plus key layout simulator for scientific, statistics, and table-mode coursework (does not include physical OS color graphing or TI-Basic apps).
+- [Free Graphing Calculator Online](https://scientificcalc.org/graphing-calculator/): Dedicated 2D Y= function plotter for up to 3 curves with live TRACE, zoom, and custom window bounds.
+- [TI-84 Plus Online](https://scientificcalc.org/ti-84/): TI-84 Plus key layout simulator with interactive 2D Y= graphing, statistics, and table-mode coursework.
+- [TI-83 Plus Online](https://scientificcalc.org/ti-83/): Classic TI-83 Plus simulator with interactive Y= graphing, statistics, and table mode (no ROM required).
 - [TI-Nspire CX II Online](https://scientificcalc.org/ti-nspire/): TI-Nspire CX II key layout simulator for scientific, trig, statistics, and table workflows (does not include CAS or document authoring).
 - [All Calculators Directory](https://scientificcalc.org/calculators/): Complete catalog of supported models and exam practice simulators.
 
