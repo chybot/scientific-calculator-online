@@ -1,6 +1,7 @@
 ---
 const ga4Id = import.meta.env.PUBLIC_GA4_ID;
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const clarityId = import.meta.env.PUBLIC_CLARITY_ID;
 const isProd = import.meta.env.PROD;
 ---
 
@@ -27,6 +28,18 @@ const isProd = import.meta.env.PROD;
     src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon={JSON.stringify({ token: cfToken })}
   ></script>
+)}
+
+{clarityId && isProd && (
+  <script is:inline define:vars={{ clarityId }}>
+    window.addEventListener('load', function () {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', clarityId);
+    });
+  </script>
 )}
 
 {isProd && (
