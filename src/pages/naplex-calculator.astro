@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/calculator/Calculator';
+import CalculatorHub from '../components/CalculatorHub.astro';
+import { ti30xs } from '../calculators/ti-30xs';
+
+const title = 'NAPLEX Calculator Online Free — TI-30XS Pharmacy Practice';
+const description = 'Free NAPLEX calculator online modeled on the TI-30XS MultiView scientific calculator. Practice pharmacy dosage, CrCl, mEq, IV drip rate, log/ln & scientific notation in your browser.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SciCalc Online — NAPLEX Calculator Practice Simulator',
+    description: 'Free browser-based TI-30XS scientific calculator simulator for NAPLEX pharmacy licensure calculation practice.',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web Browser',
+    url: 'https://scientificcalc.org/naplex-calculator/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'TI-30XS MultiView scientific layout matching NABP on-screen scientific mode',
+      'Multi-line expression visibility to prevent multi-step dosage rounding errors',
+      'Parentheses, fractions (n/d), log/ln, and scientific notation (x10^n)',
+      'Memory storage (STO / RCL) for intermediate CrCl, IBW, and PK values',
+      'Works on desktop, laptop, tablet, and mobile browsers with keyboard input',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://scientificcalc.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://scientificcalc.org/calculators/' },
+      { '@type': 'ListItem', position: 3, name: 'NAPLEX Calculator', item: 'https://scientificcalc.org/naplex-calculator/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What calculator is provided on the NAPLEX exam?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The NABP NAPLEX exam provides an on-screen scientific calculator modeled on the TI-30XS MultiView (as well as a basic five-function calculator). Test takers may also request a basic handheld calculator from the testing center, but personal calculators are not permitted.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Should I practice with the TI-30XS layout for NAPLEX calculations?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Because the NAPLEX on-screen scientific calculator uses the TI-30XS MultiView key layout, practicing multi-step pharmacy calculations (Cockcroft-Gault CrCl, mEq/mOsmol, IV flow rates, Henderson-Hasselbalch log/antilog) with keyboard and mouse input helps build speed and prevent order-of-operations mistakes.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I use my computer keyboard with this NAPLEX calculator simulator?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. You can type digits, parentheses, +, -, *, /, ^, Backspace, and Enter directly on your keyboard, or click keys on screen — just like practicing for the computer-based NAPLEX exam.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <CalculatorHub current="" />
+
+    <nav class="text-xs text-text-muted mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-text">Home</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <a href="/calculators/" class="hover:text-text">Calculators</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <span class="text-text">NAPLEX Calculator</span>
+    </nav>
+
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold mb-3">
+        NAPLEX Calculator Online <span class="text-primary">Free</span> (TI-30XS Practice)
+      </h1>
+      <p class="text-text-muted max-w-2xl mx-auto">
+        Practice pharmacy licensure calculations using a free browser simulator modeled on the
+        <strong class="text-text">TI-30XS MultiView</strong> on-screen scientific calculator used during the NAPLEX exam.
+      </p>
+      <p class="text-[11px] text-text-muted/70 mt-2 italic">
+        Independent practice tool. Not affiliated with or endorsed by NABP (National Association of Boards of Pharmacy) or Texas Instruments Inc.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <div class="lg:col-span-2 xl:col-span-3 flex justify-center">
+        <Calculator client:load model={ti30xs} />
+      </div>
+
+      <aside class="space-y-6">
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">NAPLEX Exam Policy Snapshot</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">On-screen:</strong> TI-30XS scientific + basic mode</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Personal devices:</strong> Not permitted</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Rounding tip:</strong> Keep unrounded intermediate values in memory</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Keyboard:</strong> Supports numpad &amp; parentheses</li>
+          </ul>
+        </div>
+
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Related Simulators</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li><a href="/" class="text-primary hover:underline">TI-30XS MultiView (Full Page)</a></li>
+            <li><a href="/ged-calculator/" class="text-primary hover:underline">GED Calculator Practice</a></li>
+            <li><a href="/ti-30xiis/" class="text-primary hover:underline">TI-30X IIS (2-Line)</a></li>
+            <li><a href="/calculators/" class="text-primary hover:underline">All Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="seo-section mt-16 max-w-3xl mx-auto space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">High-Frequency NAPLEX Calculations to Drill on the TI-30XS</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-2 pr-4 text-text">Pharmacy Calculation</th>
+                <th class="py-2 px-4 text-text">Key TI-30XS Functions</th>
+                <th class="py-2 pl-4 text-text">Common Pitfall to Avoid</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Cockcroft-Gault CrCl</td>
+                <td class="py-2 px-4"><code>n/d</code> fraction + parentheses</td>
+                <td class="py-2 pl-4">Forgetting parentheses around <code>(72 × SCr)</code> in denominator</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">mEq / mOsmol / Molarity</td>
+                <td class="py-2 px-4"><code>n/d</code> + <code>&lt;&gt;</code> decimal toggle</td>
+                <td class="py-2 pl-4">Premature rounding before final step (use <code>STO→</code>)</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Pharmacokinetics (t½, kₑ, Cₚ)</td>
+                <td class="py-2 px-4"><code>ln</code>, <code>eˣ</code>, negative key <code>(-)</code></td>
+                <td class="py-2 pl-4">Using subtraction <code>-</code> instead of negative sign <code>(-)</code> in <code>e^(-kt)</code></td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-text">Henderson-Hasselbalch (pH / pKa)</td>
+                <td class="py-2 px-4"><code>log</code> and <code>10ˣ</code></td>
+                <td class="py-2 pl-4">Mixing <code>ln</code> (natural log) with <code>log</code> (base 10)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">What calculator is provided on the NAPLEX exam?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              NABP provides an embedded on-screen scientific calculator modeled on the TI-30XS MultiView alongside a basic five-function calculator. Personal handheld calculators are not permitted in the exam room.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">How do I avoid rounding errors on multi-step pharmacy problems?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Use the <code>STO→</code> memory key (or <code>2nd</code> → <code>ans</code>) to carry exact unrounded values between steps such as IBW, AdjBW, and CrCl, and only round your final answer per the question's instruction.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

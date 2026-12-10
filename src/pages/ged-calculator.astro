@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/calculator/Calculator';
+import CalculatorHub from '../components/CalculatorHub.astro';
+import { ti30xs } from '../calculators/ti-30xs';
+
+const title = 'GED Calculator Online Free — TI-30XS Practice Simulator';
+const description = 'Practice with a free GED calculator online modeled on the TI-30XS MultiView. Natural math display, fractions (n/d), exponents, square roots, table mode & GED Math keystroke guide.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SciCalc Online — GED Calculator Practice Simulator (TI-30XS Layout)',
+    description: 'Free browser-based TI-30XS MultiView practice simulator for GED Mathematical Reasoning, Science, and Social Studies preparation.',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web Browser',
+    url: 'https://scientificcalc.org/ged-calculator/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'TI-30XS MultiView 4-line natural math display',
+      'Fraction entry (n/d) and mixed-number conversion',
+      'Toggle button (<>) between exact fraction/radical and decimal',
+      'Exponents, square roots, and nth roots',
+      'Scientific notation (x10^n) for GED Science & Math',
+      'Table mode for linear and quadratic function evaluation',
+      'Works in any desktop, Chromebook, or mobile browser',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://scientificcalc.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://scientificcalc.org/calculators/' },
+      { '@type': 'ListItem', position: 3, name: 'GED Calculator', item: 'https://scientificcalc.org/ged-calculator/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What calculator is used on the GED test?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The TI-30XS MultiView scientific calculator is the only physical calculator permitted on the GED test. During the computer-based exam, an on-screen TI-30XS MultiView is also provided automatically on all sections where calculators are allowed.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can you use a calculator on the entire GED Math test?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. The GED Mathematical Reasoning test has two parts: Part 1 consists of approximately 5 questions where no calculator is allowed, and Part 2 allows the TI-30XS MultiView for the remaining questions. The calculator is also available on the GED Science and Social Studies tests.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I bring my own calculator to the GED test?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'If you test at an in-person testing center, you may bring your own handheld TI-30XS MultiView scientific calculator (no other model is allowed). If you take the Online Proctored GED exam at home, handheld calculators are not permitted and you must use the embedded on-screen calculator.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I switch between fractions and decimals on the GED calculator?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Press the toggle key (<>) located directly above the ENTER button to convert any displayed fraction, square root, or pi expression into its decimal approximation and back.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <CalculatorHub current="" />
+
+    <nav class="text-xs text-text-muted mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-text">Home</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <a href="/calculators/" class="hover:text-text">Calculators</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <span class="text-text">GED Calculator</span>
+    </nav>
+
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold mb-3">
+        GED Calculator Online <span class="text-primary">Free</span> (TI-30XS Practice)
+      </h1>
+      <p class="text-text-muted max-w-2xl mx-auto">
+        Practice for the GED Math, Science, and Social Studies exams with a free browser simulator modeled on the
+        <strong class="text-text">TI-30XS MultiView</strong> — the standard calculator used on the GED test.
+      </p>
+      <p class="text-[11px] text-text-muted/70 mt-2 italic">
+        Practice simulator only. Not affiliated with or endorsed by GED Testing Service LLC or Texas Instruments Inc.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <div class="lg:col-span-2 xl:col-span-3 flex justify-center">
+        <Calculator client:load model={ti30xs} />
+      </div>
+
+      <aside class="space-y-6">
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">GED Test Calculator Rules</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Model:</strong> TI-30XS MultiView only</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Math Part 1:</strong> ~5 questions, no calculator</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Math Part 2:</strong> Calculator allowed</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Science &amp; Social Studies:</strong> Allowed</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> <strong class="text-text">Online Proctored:</strong> On-screen only</li>
+          </ul>
+        </div>
+
+        <div class="bg-bg-card rounded-xl border border-border p-5">
+          <h2 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Related Simulators</h2>
+          <ul class="text-sm text-text-muted space-y-2">
+            <li><a href="/" class="text-primary hover:underline">TI-30XS MultiView (Full Page)</a></li>
+            <li><a href="/ti-30xiis/" class="text-primary hover:underline">TI-30X IIS (2-Line)</a></li>
+            <li><a href="/ti-30xa/" class="text-primary hover:underline">TI-30XA (1-Line)</a></li>
+            <li><a href="/naplex-calculator/" class="text-primary hover:underline">NAPLEX Calculator Practice</a></li>
+            <li><a href="/calculators/" class="text-primary hover:underline">All Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="seo-section mt-16 max-w-3xl mx-auto space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Most-Tested GED Calculator Keystrokes (TI-30XS Cheat Sheet)</h2>
+        <p class="text-text-muted mb-4">
+          Learning the exact key sequence before test day saves 5–10 minutes on GED Mathematical Reasoning. Use the simulator above to drill these six high-frequency operations:
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-2 pr-4 text-text">GED Math Task</th>
+                <th class="py-2 px-4 text-text">Key Sequence</th>
+                <th class="py-2 pl-4 text-text">Example</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Enter a fraction</td>
+                <td class="py-2 px-4"><code>n/d</code> → numerator → ↓ → denominator</td>
+                <td class="py-2 pl-4">3/4 + 5/8 = 11/8</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Fraction ↔ Decimal</td>
+                <td class="py-2 px-4">Press <code>&lt;&gt;</code> toggle key above ENTER</td>
+                <td class="py-2 pl-4">11/8 ↔ 1.375</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Percentages</td>
+                <td class="py-2 px-4"><code>2nd</code> → <code>(</code> (%)</td>
+                <td class="py-2 pl-4">250 × 15% = 37.5</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Square &amp; cube roots</td>
+                <td class="py-2 px-4"><code>2nd</code> → <code>x²</code> (√) or <code>2nd</code> → <code>^</code> (ˣ√)</td>
+                <td class="py-2 pl-4">√144 = 12</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Scientific notation</td>
+                <td class="py-2 px-4">Base → <code>×10ⁿ</code> → exponent</td>
+                <td class="py-2 pl-4">3.2 × 10⁴ = 32,000</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-text">Evaluate a function table</td>
+                <td class="py-2 px-4">Open <code>TABLE</code> tab → enter f(x)</td>
+                <td class="py-2 pl-4">y = 2x² - 3x + 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">What calculator is used on the GED test?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              The TI-30XS MultiView scientific calculator is the only handheld calculator permitted on the GED exam, and an on-screen version is embedded inside the test interface for every calculator-allowed question.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Can you use a calculator on the entire GED Math test?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              No. Part 1 (roughly the first 5 questions) tests mental math and number sense without a calculator. Once you submit Part 1, the TI-30XS calculator is unlocked for the rest of the exam.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Can I bring my own calculator to the GED test?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              At an in-person testing center, you may bring your own physical TI-30XS MultiView (no other model is permitted). For the Online Proctored GED test taken at home, only the built-in on-screen calculator is allowed.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

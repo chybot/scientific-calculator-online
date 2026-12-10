@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page Not Found (404) — Scientific Calculator Online';
+const description = 'The page you requested could not be found. Choose one of our free online scientific calculator simulators below.';
+
+const quickLinks = [
+  { href: '/', name: 'TI-30XS MultiView', note: '4-line MathPrint scientific calculator (GED approved model)' },
+  { href: '/ti-30xiis/', name: 'TI-30X IIS', note: '2-line scientific calculator with EOS entry' },
+  { href: '/ti-30xa/', name: 'TI-30XA', note: '1-line scientific calculator with a b/c fractions' },
+  { href: '/ti-85/', name: 'TI-85', note: 'Engineering scientific calculator simulator' },
+  { href: '/ti-84/', name: 'TI-84 Plus', note: 'Graphing-style key layout for AP Calc & Stats' },
+  { href: '/ti-nspire/', name: 'TI-Nspire CX II', note: 'Scientific, trig, statistics & table workflows' },
+  { href: '/ged-calculator/', name: 'GED Calculator Practice', note: 'TI-30XS MultiView simulator + GED Math key guide' },
+  { href: '/naplex-calculator/', name: 'NAPLEX Calculator Practice', note: 'TI-30XS simulator + pharmacy math keystrokes' },
+];
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <div class="max-w-3xl mx-auto px-4 py-16 text-center">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-2">Error 404</p>
+    <h1 class="text-3xl md:text-4xl font-bold mb-4">Page Not Found</h1>
+    <p class="text-text-muted mb-10">
+      We couldn't find that page. Jump straight into one of our free browser-based calculator simulators below:
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-10">
+      {quickLinks.map((item) => (
+        <a
+          href={item.href}
+          class="block bg-bg-card rounded-xl border border-border p-4 hover:border-primary/50 transition-colors"
+        >
+          <div class="font-semibold text-text">{item.name}</div>
+          <div class="text-xs text-text-muted mt-1">{item.note}</div>
+        </a>
+      ))}
+    </div>
+
+    <a
+      href="/calculators/"
+      class="inline-flex items-center px-5 py-2.5 rounded-lg bg-primary text-white font-medium text-sm hover:opacity-90 transition-opacity"
+    >
+      Browse All Calculators →
+    </a>
+  </div>
+</BaseLayout>

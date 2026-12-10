@@ -1,0 +1,27 @@
+# Scientific Calculator Online (scientificcalc.org)
+
+> Free, browser-based scientific calculator simulators for students, educators, and exam preparation. No download, no account, works on desktop and mobile browsers.
+> Disclaimer: Independently developed simulators — not made by, endorsed by, or affiliated with Texas Instruments Incorporated, GED Testing Service, or NABP.
+
+## Calculator Simulators (English)
+- [TI-30XS MultiView Online](https://scientificcalc.org/): 4-line natural math display, fractions (n/d), trigonometry (DEG/RAD/GRAD), 1-Var & 2-Var statistics, table mode, memory variables.
+- [TI-30X IIS Online](https://scientificcalc.org/ti-30xiis/): 2-line scientific calculator with EOS expression entry, fractions (a b/c), trig, logs, and statistics.
+- [TI-30XA Online](https://scientificcalc.org/ti-30xa/): 1-line scientific calculator with a b/c fractions, trig, hyperbolic functions, and statistics.
+- [TI-85 Online](https://scientificcalc.org/ti-85/): Engineering scientific calculator simulator with trig, logs, exponents, and statistics.
+- [TI-84 Plus Online](https://scientificcalc.org/ti-84/): TI-84 Plus key layout simulator for scientific, statistics, and table-mode coursework (does not include physical OS color graphing or TI-Basic apps).
+- [TI-Nspire CX II Online](https://scientificcalc.org/ti-nspire/): TI-Nspire CX II key layout simulator for scientific, trig, statistics, and table workflows (does not include CAS or document authoring).
+- [All Calculators Directory](https://scientificcalc.org/calculators/): Complete catalog of supported models and exam practice simulators.
+
+## Exam Practice Simulators
+- [GED Calculator Online Free](https://scientificcalc.org/ged-calculator/): Free TI-30XS MultiView practice simulator with GED Mathematical Reasoning keystroke workflows (fractions, roots, scientific notation, table mode) and official test-day policy notes.
+- [NAPLEX Calculator Online Free](https://scientificcalc.org/naplex-calculator/): Free TI-30XS practice simulator for pharmacy licensure exam calculations (CrCl, mEq, IV flow rates, dilutions, scientific notation).
+
+## Multilingual Simulators
+- French: https://scientificcalc.org/fr/ti-30xs/ (plus ti-30xiis, ti-30xa, ti-85, ti-84, ti-nspire)
+- Spanish: https://scientificcalc.org/es/ti-30xs/ (plus ti-30xiis, ti-30xa, ti-85, ti-84, ti-nspire)
+
+## Site Info
+- Sitemap: https://scientificcalc.org/sitemap-index.xml
+- About: https://scientificcalc.org/about/
+- Terms: https://scientificcalc.org/terms/
+- Privacy: https://scientificcalc.org/privacy/

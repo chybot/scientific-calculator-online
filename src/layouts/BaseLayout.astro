@@ -11,6 +11,8 @@ interface Props {
   lang?: string;
   /** Hreflang alternates (omit if page is en-only) */
   alternates?: HreflangEntry[];
+  /** Set true on 404 or utility pages to output noindex, follow */
+  noindex?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   jsonLd,
   lang = 'en',
   alternates,
+  noindex = false,
 } = Astro.props;
 
 // Derive language switcher links from alternates (so pages declare once)
@@ -143,7 +146,7 @@ const allJsonLd = jsonLd
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
