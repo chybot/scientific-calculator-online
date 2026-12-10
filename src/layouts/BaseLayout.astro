@@ -180,6 +180,8 @@ const allJsonLd = jsonLd
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1a1a2e" />
 
     <!-- PWA -->
@@ -192,8 +194,9 @@ const allJsonLd = jsonLd
   <body class="min-h-screen flex flex-col">
     <header class="border-b border-border bg-bg-card/80 backdrop-blur-sm sticky top-0 z-50">
       <nav class="max-w-6xl mx-auto px-4 flex items-center justify-between min-h-[56px]">
-        <a href="/" class="text-lg font-bold text-text hover:text-primary transition-colors min-h-[44px] flex items-center">
-          ⌘ SciCalc Online
+        <a href="/" class="text-lg font-bold text-text hover:text-primary transition-colors min-h-[44px] flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-md shrink-0" />
+          <span>SciCalc Online</span>
         </a>
         <div class="flex items-center gap-1 text-sm text-text-muted">
           <div class="relative group">
