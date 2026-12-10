@@ -25,6 +25,11 @@ const items: Item[] = [
   { slug: 'ti-30xiis', href: '/ti-30xiis/', label: 'TI-30X IIS', sub: { en: '',            fr: '',             es: '' },            ctaKey: 'ti-30xiis' },
 ];
 
+const examItems = [
+  { slug: 'ged-calculator',    href: '/ged-calculator/',    label: 'GED',    sub: 'exam',     ctaKey: 'ged' },
+  { slug: 'naplex-calculator', href: '/naplex-calculator/', label: 'NAPLEX', sub: 'pharmacy', ctaKey: 'naplex' },
+];
+
 const hereWord = { en: 'here', fr: 'ici', es: 'aquí' }[lang];
 const navLabel = {
   en: 'Choose your calculator',
@@ -57,5 +62,26 @@ function localizedHref(item: Item): string {
         </a>
       );
     })}
+    {lang === 'en' && (
+      <>
+        <span class="self-center h-5 w-px bg-border mx-0.5" aria-hidden="true"></span>
+        {examItems.map((exam) => {
+          const isCurrent = exam.slug === current;
+          const cls = isCurrent
+            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+            : 'bg-bg-card text-text-muted border-border hover:border-emerald-500/40 hover:text-text transition';
+          return (
+            <a href={exam.href} data-cta={`hub:${exam.ctaKey}`}
+               aria-current={isCurrent ? 'page' : undefined}
+               class={`px-3 min-h-[44px] inline-flex items-center rounded-full text-xs font-medium border whitespace-nowrap ${cls}`}>
+              {exam.label}
+              {isCurrent
+                ? <span class="opacity-70 ml-1">· {hereWord}</span>
+                : <span class="opacity-60 ml-1">· {exam.sub}</span>}
+            </a>
+          );
+        })}
+      </>
+    )}
   </div>
 </nav>
