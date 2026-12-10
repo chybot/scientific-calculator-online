@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Calculator from '../components/calculator/Calculator';
+import GraphingPanel from '../components/calculator/GraphingPanel';
 import CalculatorHub from '../components/CalculatorHub.astro';
 import { ti84 } from '../calculators/ti-84';
 
-const title = 'TI-84 Plus Calculator Online Free — Graphing Calculator Simulator (CE / Silver Edition)';
-const description = 'Free TI-84 Plus graphing calculator online. Y= editor, GRAPH, STAT, MATRIX, MathPrint, ZOOM & WINDOW. Works in browser on desktop & mobile — no download, perfect for AP Calc, Pre-Calc, Statistics & SAT prep.';
+const title = 'TI-84 Plus Graphing Calculator Online Free — Y= Graph & Stats';
+const description = 'Free TI-84 Plus graphing calculator online with live Y= function graphing, zoom, trace, STAT & table mode. Works in any browser on desktop & mobile — no download.';
 
 const jsonLd = [
   {
@@ -136,8 +137,9 @@ const jsonLd = [
 
     <!-- Calculator + Sidebar -->
     <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-      <div class="lg:col-span-2 xl:col-span-3 flex justify-center">
+      <div class="lg:col-span-2 xl:col-span-3 flex flex-col items-center">
         <Calculator client:load model={ti84} />
+        <GraphingPanel client:load />
       </div>
 
       <aside class="space-y-6">
