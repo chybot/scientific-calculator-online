@@ -70,10 +70,10 @@ function ResultDisplay({ value, state }: { value: string; state: CalcState }) {
 const KEY_COLORS: Record<string, string> = {
   num: 'bg-[#3d4a6b] hover:bg-[#4d5a7b] active:bg-[#2d3a5b] text-white',
   op: 'bg-[#c0792a] hover:bg-[#d0893a] active:bg-[#a0691a] text-white font-bold',
-  func: 'bg-[#2a6a9e] hover:bg-[#3a7aae] active:bg-[#1a5a8e] text-white text-[11px]',
-  func2: 'bg-[#1a8a6a] hover:bg-[#2a9a7a] active:bg-[#0a7a5a] text-white text-[11px] font-bold',
+  func: 'bg-[#2a6a9e] hover:bg-[#3a7aae] active:bg-[#1a5a8e] text-white text-[12px] sm:text-[14px]',
+  func2: 'bg-[#1a8a6a] hover:bg-[#2a9a7a] active:bg-[#0a7a5a] text-white text-[13px] sm:text-[14px] font-bold',
   enter: 'bg-[#2a8a4a] hover:bg-[#3a9a5a] active:bg-[#1a7a3a] text-white font-bold',
-  special: 'bg-[#c04040] hover:bg-[#d05050] active:bg-[#a03030] text-white text-[11px] font-bold',
+  special: 'bg-[#c04040] hover:bg-[#d05050] active:bg-[#a03030] text-white text-[12px] sm:text-[14px] font-bold',
   nav: 'bg-[#4a4a6a] hover:bg-[#5a5a7a] active:bg-[#3a3a5a] text-white',
 };
 
@@ -404,50 +404,50 @@ export default function Calculator({ model }: CalculatorProps) {
   const mathTokens = parseMathPrint(state.expression);
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-md mx-auto">
+    <div className="flex flex-col items-center gap-4 w-full max-w-md sm:max-w-[500px] lg:max-w-[540px] mx-auto">
       {/* Calculator Body */}
       <div className="w-full rounded-2xl shadow-2xl overflow-hidden border border-[#2a2a4e]"
         style={{ background: activeModel.bodyGradient || 'linear-gradient(145deg, #1a1a2e 0%, #16213e 100%)' }}>
 
         {/* Display */}
-        <div className="p-3 pb-1">
+        <div className="p-3.5 sm:p-4 pb-1.5">
           {/* Mode bar */}
-          <div className="flex justify-between items-center text-[9px] px-2 mb-1">
-            <span className={`transition-colors ${state.secondActive ? 'text-emerald-400 font-bold' : 'text-gray-500'}`}>2nd</span>
-            <span className="text-gray-300 font-bold">{state.angleMode}</span>
-            <span className="text-gray-500">
+          <div className="flex justify-between items-center text-[11px] sm:text-xs px-2 mb-1.5">
+            <span className={`transition-colors font-semibold ${state.secondActive ? 'text-amber-300 font-bold' : 'text-gray-400'}`}>2nd</span>
+            <span className="text-gray-200 font-bold tracking-wide">{state.angleMode}</span>
+            <span className="text-gray-400 font-medium">
               {state.calcMode === 'stat' ? 'STAT' : state.calcMode === 'table' ? 'TABLE' : ''}
             </span>
-            {state.storingVar && <span className="text-yellow-400 font-bold animate-pulse">STO→ ?</span>}
+            {state.storingVar && <span className="text-amber-300 font-bold animate-pulse">STO→ ?</span>}
           </div>
 
           {/* 4-line LCD */}
-          <div className="rounded-lg p-3 font-mono min-h-[130px] flex flex-col justify-end relative"
+          <div className="rounded-xl p-3.5 sm:p-4 font-mono min-h-[148px] sm:min-h-[164px] flex flex-col justify-end relative"
             style={{ background: 'linear-gradient(180deg, #b8c8a0 0%, #c8d8b0 30%, #c0d0a8 100%)', color: '#1a2a1a' }}>
 
             {/* Scanline overlay for LCD effect */}
-            <div className="absolute inset-0 rounded-lg pointer-events-none opacity-10"
+            <div className="absolute inset-0 rounded-xl pointer-events-none opacity-10"
               style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px)' }} />
 
             {/* History lines */}
             {state.display.slice(0, 2).map((line, i) => (
-              <div key={i} className="text-[11px] opacity-40 truncate h-4 leading-4">{line}</div>
+              <div key={i} className="text-xs opacity-50 truncate h-5 leading-5">{line}</div>
             ))}
 
             {/* Current expression with MathPrint */}
-            <div className="text-sm min-h-7 flex items-center relative">
+            <div className="text-base sm:text-lg min-h-8 flex items-center relative">
               {state.expression ? (
                 <MathPrintExpr tokens={mathTokens} />
               ) : (
-                <span className="opacity-30">0</span>
+                <span className="opacity-35">0</span>
               )}
-              <span className="animate-pulse ml-0.5 w-0.5 h-4 bg-current inline-block opacity-60" />
+              <span className="animate-pulse ml-0.5 w-0.5 h-5 bg-current inline-block opacity-70" />
             </div>
 
             {/* Result line */}
-            <div className="text-right text-lg font-bold min-h-7 leading-7 flex items-center justify-end gap-2">
+            <div className="text-right text-2xl sm:text-3xl font-bold min-h-9 leading-9 flex items-center justify-end gap-2">
               {state.error ? (
-                <span className="text-red-800">{state.error}</span>
+                <span className="text-red-800 text-lg sm:text-xl">{state.error}</span>
               ) : (
                 <>
                   <ResultDisplay value={state.result || state.display[3] || ''} state={state} />
@@ -458,7 +458,7 @@ export default function Calculator({ model }: CalculatorProps) {
                         track('result_copy', { model: activeModel.id, value_len: state.result.length });
                       }}
                       aria-label="Copy result"
-                      className="text-[10px] opacity-50 hover:opacity-90 px-1 py-0.5 rounded border border-current"
+                      className="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5 rounded border border-current"
                       title="Copy result"
                     >📋</button>
                   )}
@@ -469,13 +469,13 @@ export default function Calculator({ model }: CalculatorProps) {
         </div>
 
         {/* Mode tabs (below display) */}
-        <div className="flex gap-1 px-3 pb-1">
+        <div className="flex gap-1.5 px-3.5 sm:px-4 pb-1.5">
           {(['normal', 'stat', 'table'] as CalcMode[]).map(mode => (
             <button key={mode} onClick={() => { track('mode_change', { calc_mode: mode, model: activeModel.id }); updateState({ calcMode: mode }); }}
-              className={`text-[9px] px-2 py-0.5 rounded-t transition-colors ${
+              className={`text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-t transition-colors ${
                 state.calcMode === mode
                   ? 'bg-[#2a6a9e] text-white'
-                  : 'bg-transparent text-gray-500 hover:text-gray-300'
+                  : 'bg-transparent text-gray-400 hover:text-gray-200'
               }`}>
               {mode === 'normal' ? 'CALC' : mode.toUpperCase()}
             </button>
@@ -483,19 +483,19 @@ export default function Calculator({ model }: CalculatorProps) {
         </div>
 
         {/* Keypad */}
-        <div className="p-2.5 pt-1">
+        <div className="p-3 sm:p-4 pt-1.5">
           {keys.map((row, ri) => (
-            <div key={ri} className="grid grid-cols-5 gap-[5px] mb-[5px]">
+            <div key={ri} className="grid grid-cols-5 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
               {row.map((key, ki) => (
                 <button key={ki} onClick={() => handleKey(key.action)}
-                  className={`relative rounded-lg pt-3.5 pb-1.5 px-0.5 text-[13px] select-none
+                  className={`relative min-h-[48px] sm:min-h-[54px] rounded-lg pt-4 sm:pt-5 pb-1.5 sm:pb-2 px-1 text-[14px] sm:text-[16px] font-semibold select-none
                     transition-all duration-75 shadow-sm active:shadow-none active:translate-y-px
-                    focus:outline-none focus:ring-1 focus:ring-blue-400/50
+                    focus:outline-none focus:ring-2 focus:ring-amber-300/70
                     ${KEY_COLORS[key.style]}`}
                   aria-label={key.secondLabel ? `${key.label}, second: ${key.secondLabel}` : key.label}>
                   {key.secondLabel && (
-                    <span className={`absolute top-[3px] left-1/2 -translate-x-1/2 text-[9px] leading-none whitespace-nowrap
-                      ${state.secondActive ? 'text-emerald-300 font-bold' : 'text-emerald-400/80'}`}>
+                    <span className={`absolute top-[4px] sm:top-[5px] left-1/2 -translate-x-1/2 text-[10px] sm:text-[11px] font-semibold leading-none tracking-tight whitespace-nowrap
+                      ${state.secondActive ? 'text-yellow-200 font-bold' : 'text-amber-300'}`}>
                       {key.secondLabel}
                     </span>
                   )}
