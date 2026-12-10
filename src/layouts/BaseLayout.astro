@@ -205,6 +205,9 @@ const allJsonLd = jsonLd
                 <a href={l.href} role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">{l.label}</a>
               ))}
               <div class="border-t border-border my-1" role="separator"></div>
+              <a href="/ged-calculator/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">GED Calculator</a>
+              <a href="/naplex-calculator/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">NAPLEX Calculator</a>
+              <div class="border-t border-border my-1" role="separator"></div>
               <a href="/calculators/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors text-text-muted text-xs">{t.allCalculators}</a>
             </div>
           </div>
@@ -237,6 +240,8 @@ const allJsonLd = jsonLd
           <div>
             <h3 class="font-semibold text-text mb-2">{t.resources}</h3>
             <ul class="space-y-1">
+              <li><a href="/ged-calculator/" class="hover:text-text transition-colors">GED Calculator</a></li>
+              <li><a href="/naplex-calculator/" class="hover:text-text transition-colors">NAPLEX Calculator</a></li>
               <li><a href="/about/" class="hover:text-text transition-colors">{t.about}</a></li>
               <li><a href="/privacy/" class="hover:text-text transition-colors">{t.privacy}</a></li>
               <li><a href="/terms/" class="hover:text-text transition-colors">{t.terms}</a></li>

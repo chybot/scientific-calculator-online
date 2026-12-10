@@ -1,6 +1,10 @@
 # 301 — standard /sitemap.xml probe → Astro's sitemap-index.xml
 /sitemap.xml         /sitemap-index.xml  301
 
+# 301 — consolidate zero-impression duplicate TI-30X MultiView page into homepage
+/ti-30x-multiview    /  301
+/ti-30x-multiview/   /  301
+
 # 301 — old tutorial link that was in the footer pre-2026-06-01
 /tutorial            /  301
 /tutorial/           /  301

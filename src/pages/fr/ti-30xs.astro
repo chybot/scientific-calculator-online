@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Calculator from '../../components/calculator/Calculator';
 import CalculatorHub from '../../components/CalculatorHub.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 
 const title = 'Calculatrice TI-30XS en Ligne Gratuite — Simulateur Scientifique MultiView (2026)';
 const description = 'Calculatrice TI-30XS MultiView en ligne gratuite. Affichage mathématique naturel, fractions, trigonométrie, statistiques, mode tableau. Sans téléchargement, fonctionne sur ordinateur et mobile.';
@@ -48,6 +49,7 @@ const jsonLd = [
 <BaseLayout title={title} description={description} jsonLd={jsonLd} lang="fr" alternates={alternates}>
   <div class="max-w-6xl mx-auto px-4 py-8">
     <CalculatorHub current="" lang="fr" />
+    <Breadcrumb current="TI-30XS MultiView" lang="fr" />
 
     <div class="text-center mb-8">
       <h1 class="text-3xl md:text-4xl font-bold mb-3">

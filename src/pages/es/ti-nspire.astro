@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Calculator from '../../components/calculator/Calculator';
 import CalculatorHub from '../../components/CalculatorHub.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { tiNspire } from '../../calculators/ti-nspire';
 
 const title = 'Calculadora TI-Nspire en Línea Gratis — Simulador CX II (2026)';
@@ -49,6 +50,7 @@ const jsonLd = [
 <BaseLayout title={title} description={description} jsonLd={jsonLd} lang="es" alternates={alternates}>
   <div class="max-w-6xl mx-auto px-4 py-8">
     <CalculatorHub current="ti-nspire" lang="es" />
+    <Breadcrumb current="TI-Nspire CX II" lang="es" />
 
     <div class="text-center mb-8">
       <h1 class="text-3xl md:text-4xl font-bold mb-3">

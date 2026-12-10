@@ -1,0 +1,22 @@
+---
+interface Props {
+  current: string;
+  lang?: 'en' | 'fr' | 'es';
+}
+
+const { current, lang = 'en' } = Astro.props;
+
+const labels = {
+  en: { home: 'Home', calculators: 'Calculators' },
+  fr: { home: 'Accueil', calculators: 'Calculatrices' },
+  es: { home: 'Inicio', calculators: 'Calculadoras' },
+}[lang];
+---
+
+<nav class="text-xs text-text-muted mb-4" aria-label="Breadcrumb">
+  <a href="/" class="hover:text-text transition-colors">{labels.home}</a>
+  <span class="mx-1.5 opacity-50">/</span>
+  <a href="/calculators/" class="hover:text-text transition-colors">{labels.calculators}</a>
+  <span class="mx-1.5 opacity-50">/</span>
+  <span class="text-text">{current}</span>
+</nav>
