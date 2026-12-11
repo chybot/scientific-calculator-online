@@ -139,9 +139,19 @@ const jsonLd = [
                 <td class="py-2 pl-4">Nearly identical keystrokes</td>
               </tr>
               <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Display &amp; Input Style</td>
+                <td class="py-2 px-4">Classic monochrome 96×64, single-line entry</td>
+                <td class="py-2 pl-4">Higher-res / color CE screen + MathPrint fractions</td>
+              </tr>
+              <tr class="border-b border-border/50">
                 <td class="py-2 pr-4 font-medium text-text">SAT / ACT / AP Approved</td>
                 <td class="py-2 px-4">Yes (physical device)</td>
                 <td class="py-2 pl-4">Yes (physical device)</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Classroom Textbook Compatibility</td>
+                <td class="py-2 px-4">Baseline standard for AP Stats &amp; Algebra II guides</td>
+                <td class="py-2 pl-4">Backward-compatible with TI-83 Plus menu steps</td>
               </tr>
               <tr class="border-b border-border/50">
                 <td class="py-2 pr-4 font-medium text-text">Best for</td>
@@ -159,6 +169,40 @@ const jsonLd = [
       </div>
 
       <div>
+        <h2 class="text-2xl font-bold mb-4">3 Classic TI-83 Plus Classroom Workflows to Practice</h2>
+        <p class="text-text-muted mb-4">
+          Millions of college syllabi and AP Statistics handouts still list TI-83 Plus button sequences because the core menus have remained stable for decades. Here is how to run the three most common assignments directly in this browser simulator:
+        </p>
+        <div class="space-y-4 text-sm text-text-muted">
+          <div class="bg-bg-card rounded-xl border border-border p-4">
+            <h3 class="font-semibold text-text mb-1">1. Graphing a Parabola &amp; Tracing Roots / Vertex</h3>
+            <p>
+              Scroll to the <strong class="text-text">Y= Grapher</strong> right below the keypad and enter <code>x^2 - 4x - 5</code> in <code>Y₁</code>. Move your cursor across the curve to trace the x-intercepts at <code>(-1, 0)</code> and <code>(5, 0)</code> and the vertex at <code>(2, -9)</code>. Add a second linear equation in <code>Y₂</code> (such as <code>x - 1</code>) to inspect intersection points visually.
+            </p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4">
+            <h3 class="font-semibold text-text mb-1">2. 1-Var &amp; 2-Var Statistics (AP Stats / Intro College Stats)</h3>
+            <p>
+              Switch the top mode tab on the calculator to <strong class="text-text">STAT</strong> to enter sample datasets. You immediately get sample mean (<code>x̄</code>), sample standard deviation (<code>Sx</code>), population standard deviation (<code>σx</code>), sum of squares, and two-variable linear regression slope/intercept without hunting through nested submenus.
+            </p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4">
+            <h3 class="font-semibold text-text mb-1">3. Generating an (x, y) Function Table</h3>
+            <p>
+              Open the <strong class="text-text">TABLE</strong> tab to evaluate polynomials, rational functions, or exponentials across integer or custom step intervals. This mirrors the classic TI-83 Plus <code>2nd → GRAPH (TABLE)</code> workflow used to check homework tables and end-behavior limits.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Why Use a Zero-ROM TI-83 Plus Web Simulator?</h2>
+        <p class="text-text-muted text-sm leading-relaxed">
+          Traditional desktop emulators like Wabbitemu or TilEm require extracting a copyrighted ROM image from a physical TI-83 Plus over a link cable — something most students cannot do on a school-managed Chromebook or iPad. SciCalc Online re-implements the scientific, statistics, table, and Y= graphing engine natively in the browser so you can open it on any device in one click, with zero installation and zero ROM downloads.
+        </p>
+      </div>
+
+      <div>
         <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <details class="bg-bg-card rounded-xl border border-border p-4">
@@ -171,6 +215,18 @@ const jsonLd = [
             <summary class="font-semibold cursor-pointer text-text">Can I graph equations on this TI-83 Plus simulator?</summary>
             <p class="text-sm text-text-muted mt-2">
               Yes — scroll directly beneath the keypad to use the interactive <strong>Y= Grapher</strong> to plot up to 3 curves, zoom in/out, adjust X/Y window bounds, and trace coordinates.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Is the TI-83 Plus still approved for SAT, ACT, and AP exams?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Yes. The physical TI-83 Plus remains on the official approved calculator lists for the SAT, ACT, PSAT, AP Calculus AB/BC, AP Statistics, and IB exams. Use this web simulator for homework and test prep, and bring your handheld unit on exam day.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Will TI-83 Plus instructions in my textbook match the TI-84 Plus?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Nearly 100% of core Algebra, Trigonometry, and Statistics keystrokes are identical between the TI-83 Plus and TI-84 Plus. The main visual difference is that newer TI-84 Plus OS versions display stacked MathPrint fractions and exponents, whereas the classic TI-83 Plus uses single-line expressions.
             </p>
           </details>
         </div>

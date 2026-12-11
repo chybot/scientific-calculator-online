@@ -162,6 +162,68 @@ const jsonLd = [
       </div>
 
       <div>
+        <h2 class="text-2xl font-bold mb-4">4 Practical Graphing Workflows (Algebra to AP Calculus)</h2>
+        <p class="text-text-muted mb-4">
+          Whether you are checking a homework parabola or analyzing derivatives and asymptotes, these four quick workflows get the most out of the interactive <code>Y=</code> canvas above:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-text-muted">
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">1. Solving Systems Visually</h3>
+            <p>Enter <code>Y₁ = x^2 - 4</code> and <code>Y₂ = 2x + 1</code>. Both curves render in distinct colors so you can see immediately that there are two solutions, then hover with TRACE and click <strong class="text-text">Zoom In</strong> to narrow down each intersection to two decimal places.</p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">2. Trig Amplitude, Period &amp; Phase</h3>
+            <p>Compare <code>Y₁ = sin(x)</code> against <code>Y₂ = 2sin(2x)</code> to see how doubling the coefficient stretches amplitude while doubling the inner frequency halves the period. Use the <strong class="text-text">Trig</strong> preset to frame radians from <code>-2π</code> to <code>2π</code> cleanly.</p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">3. Asymptotes &amp; Domain Gaps</h3>
+            <p>Plot <code>Y₁ = 1 / (x - 2)</code> or <code>Y₂ = ln(x)</code>. Discontinuities automatically split across vertical asymptotes rather than drawing misleading connecting lines, letting you verify vertical asymptotes and domain boundaries at a glance.</p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">4. Fixing a Blank Graph Window</h3>
+            <p>If a valid equation like <code>x^2 + 35</code> looks empty, its curve sits outside the default <code>[-10, 10]</code> view. Increase <code>Ymax</code> to <code>80</code> in the window bar below the plot — or press <strong class="text-text">ZStandard</strong> anytime to reset back to <code>[-10, 10]</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Which Standardized Tests Allow Graphing Calculators?</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-2 pr-4 text-text">Exam</th>
+                <th class="py-2 px-4 text-text">Graphing Allowed?</th>
+                <th class="py-2 pl-4 text-text">Recommended Practice Page</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">Digital SAT &amp; PSAT</td>
+                <td class="py-2 px-4">Yes (built-in grapher + approved handhelds)</td>
+                <td class="py-2 pl-4"><a href="/ti-84/" class="text-primary underline">TI-84 Plus Simulator</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">ACT Math</td>
+                <td class="py-2 px-4">Yes (non-CAS handhelds like TI-83 / TI-84)</td>
+                <td class="py-2 pl-4"><a href="/ti-83/" class="text-primary underline">TI-83 Plus Simulator</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2 pr-4 font-medium text-text">AP Calculus &amp; AP Stats</td>
+                <td class="py-2 px-4">Required on calculator-active sections</td>
+                <td class="py-2 pl-4"><a href="/ti-nspire/" class="text-primary underline">TI-Nspire CX II Simulator</a></td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-text">GED &amp; NAPLEX</td>
+                <td class="py-2 px-4">No — scientific TI-30XS only</td>
+                <td class="py-2 pl-4"><a href="/ged-calculator/" class="text-primary underline">GED / TI-30XS Practice</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
         <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <details class="bg-bg-card rounded-xl border border-border p-4">
@@ -174,6 +236,18 @@ const jsonLd = [
             <summary class="font-semibold cursor-pointer text-text">Can I use this for Algebra, Pre-Calculus, and AP Calculus homework?</summary>
             <p class="text-sm text-text-muted mt-2">
               Yes. You can plot polynomials, trig, exponential, logarithmic, and rational equations, zoom into roots and extrema, and trace coordinates directly. For exam days (SAT, ACT, AP), bring your physical approved calculator.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">How do I find intersections or exact (x, y) coordinates?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Move your mouse pointer (or slide your finger on touch devices) horizontally across the plot to activate the live TRACE crosshair. The readout bar immediately shows the shared <code>x</code> value alongside <code>Y₁</code>, <code>Y₂</code>, and <code>Y₃</code> so you can spot where two curves meet.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">What math syntax and functions are supported?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              You can write standard math expressions with implicit multiplication (<code>2x</code>, <code>3(x+1)</code>), powers (<code>x^3</code>), roots (<code>sqrt(x)</code>), absolute value (<code>abs(x)</code>), trig (<code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>), logs (<code>ln</code>, <code>log</code>), exponentials (<code>exp(x)</code>, <code>2^x</code>), and constants <code>pi</code> and <code>e</code>.
             </p>
           </details>
         </div>

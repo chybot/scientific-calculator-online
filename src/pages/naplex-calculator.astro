@@ -159,6 +159,51 @@ const jsonLd = [
       </div>
 
       <div>
+        <h2 class="text-2xl font-bold mb-4">4 Worked NAPLEX Pharmacy Calculation Walkthroughs</h2>
+        <p class="text-text-muted mb-4">
+          Speed and accuracy on NAPLEX math come from entering full expressions cleanly without re-typing intermediate decimals. Practice these four staple pharmacy workflows in the simulator above:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-text-muted">
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">1. Cockcroft-Gault CrCl (Female Patient)</h3>
+            <p><strong class="text-text">Scenario:</strong> 68-year-old female, IBW 58 kg, SCr 1.4 mg/dL.</p>
+            <p><strong class="text-text">Entry:</strong> <code>((140 - 68) × 58) / (72 × 1.4) × 0.85</code> (or use <code>n/d</code> so the denominator stays grouped automatically).</p>
+            <p><strong class="text-text">Result:</strong> <code>35.21 mL/min</code> — round only per the question prompt.</p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">2. IV Drip Rate (gtt/min)</h3>
+            <p><strong class="text-text">Scenario:</strong> Infuse 1,000 mL normal saline over 8 hours with a 15 gtt/mL administration set.</p>
+            <p><strong class="text-text">Entry:</strong> <code>(1000 × 15) / (8 × 60)</code> → <code>ENTER</code>.</p>
+            <p><strong class="text-text">Result:</strong> <code>31.25 gtt/min</code> (typically rounded to <code>31 gtt/min</code> for manual drops).</p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">3. First-Order PK Serum Concentration</h3>
+            <p><strong class="text-text">Scenario:</strong> Peak C₀ = 24 mg/L, kₑ = 0.12 hr⁻¹, find trough at t = 8 hr using <code>C = C₀ · e^(-kt)</code>.</p>
+            <p><strong class="text-text">Entry:</strong> <code>24 × eˣ ((-)0.12 × 8)</code> → <code>ENTER</code>.</p>
+            <p><strong class="text-text">Result:</strong> <code>9.19 mg/L</code>. Always use <code>(-)</code> rather than subtraction inside the exponent.</p>
+          </div>
+          <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
+            <h3 class="font-semibold text-text">4. Henderson-Hasselbalch (Weak Acid)</h3>
+            <p><strong class="text-text">Scenario:</strong> pKa = 4.2, ratio [A⁻]/[HA] = 100. Find pH.</p>
+            <p><strong class="text-text">Entry:</strong> <code>4.2 + log(100)</code> → <code>ENTER</code> (verify you press base-10 <code>log</code>, not natural log <code>ln</code>).</p>
+            <p><strong class="text-text">Result:</strong> <code>pH = 6.2</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">NABP On-Screen Calculator Workflow &amp; Rounding Discipline</h2>
+        <p class="text-text-muted mb-3">
+          During the NAPLEX at Pearson VUE, your personal handheld calculator must stay in a locker. Most candidates lose points not from forgetting formulas, but from switching abruptly from a phone app to a mouse-and-keyboard on-screen scientific calculator under time pressure.
+        </p>
+        <ul class="list-disc pl-5 text-sm text-text-muted space-y-2">
+          <li><strong class="text-text">Practice with your computer numpad:</strong> Typing digits, parentheses, <code>*</code>, <code>/</code>, and <code>Enter</code> on a physical keyboard is substantially faster than clicking every digit with a mouse.</li>
+          <li><strong class="text-text">Store intermediate weights &amp; doses:</strong> On multi-step TPN, vancomycin, or aminoglycoside questions, save your unrounded IBW, AdjBW, or kₑ using <code>STO→</code> or recall the last output with <code>2nd</code> → <code>ans</code>. Rounding at step 1 often drifts the final answer outside NABP's accepted tolerance.</li>
+          <li><strong class="text-text">Double-check the display line before hitting Enter:</strong> Because the TI-30XS MultiView shows your entire formula simultaneously, scan for missing closing parentheses around denominators like <code>(72 × SCr)</code> or <code>(MW × 1000)</code> before recording your answer.</li>
+        </ul>
+      </div>
+
+      <div>
         <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <details class="bg-bg-card rounded-xl border border-border p-4">
@@ -171,6 +216,18 @@ const jsonLd = [
             <summary class="font-semibold cursor-pointer text-text">How do I avoid rounding errors on multi-step pharmacy problems?</summary>
             <p class="text-sm text-text-muted mt-2">
               Use the <code>STO→</code> memory key (or <code>2nd</code> → <code>ans</code>) to carry exact unrounded values between steps such as IBW, AdjBW, and CrCl, and only round your final answer per the question's instruction.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Can I use my computer keyboard with this NAPLEX calculator simulator?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Yes. You can type numbers, decimals, parentheses, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, <code>Backspace</code>, and <code>Enter</code> directly from your keyboard to mirror Pearson VUE test-center conditions.
+            </p>
+          </details>
+          <details class="bg-bg-card rounded-xl border border-border p-4">
+            <summary class="font-semibold cursor-pointer text-text">Should I use the basic or scientific calculator on the NAPLEX?</summary>
+            <p class="text-sm text-text-muted mt-2">
+              Use the scientific TI-30XS mode for all multi-step formulas, logarithms, exponents, and parenthesized fractions so you can verify your complete expression on screen. Keep the basic handheld only as a quick scratchpad if you prefer physical keys for simple addition.
             </p>
           </details>
         </div>
