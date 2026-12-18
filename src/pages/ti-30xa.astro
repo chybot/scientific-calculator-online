@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../components/AdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Calculator from '../components/calculator/Calculator';
 import CalculatorHub from '../components/CalculatorHub.astro';
@@ -106,8 +107,9 @@ const jsonLd = [
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-      <div class="lg:col-span-2 xl:col-span-3 flex justify-center">
+      <div class="lg:col-span-2 xl:col-span-3 flex flex-col items-center">
         <Calculator client:load model={ti30xa} />
+        <AdSlot position="tool" />
       </div>
 
       <aside class="space-y-6">
@@ -223,6 +225,7 @@ const jsonLd = [
       </div>
     </section>
 
+    <AdSlot position="faq" />
     <section class="seo-section mt-16 max-w-3xl mx-auto">
       <h2 class="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
       <div class="space-y-4">

@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../components/AdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CalculatorHub from '../components/CalculatorHub.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
@@ -95,6 +96,7 @@ const jsonLd = [
     <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-start">
       <div class="lg:col-span-2 xl:col-span-3">
         <GraphingPanel client:load />
+        <AdSlot position="tool" />
       </div>
 
       <aside class="space-y-6 mt-8">
@@ -223,6 +225,7 @@ const jsonLd = [
         </div>
       </div>
 
+      <AdSlot position="faq" />
       <div>
         <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
