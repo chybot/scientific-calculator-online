@@ -1,16 +1,14 @@
 ---
 const client = 'ca-pub-1803808465687652';
-const slots = { tool: '4494262167', faq: '5158421233' };
+// Fill in new AdSense Display ad unit slot IDs under pub-1803808465687652 when ready
+const slots = { tool: '', faq: '' };
 interface Props { position: keyof typeof slots }
 const { position } = Astro.props;
+const slotId = slots[position];
 ---
-{import.meta.env.PROD && (
+{import.meta.env.PROD && slotId && (
   <div class="ad-slot">
-    {position === 'tool' && (
-      <script is:inline async crossorigin="anonymous"
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}></script>
-    )}
-    <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={slots[position]}></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={slotId}></ins>
     <script is:inline>
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     </script>

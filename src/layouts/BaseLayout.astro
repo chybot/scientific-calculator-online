@@ -178,6 +178,11 @@ const allJsonLd = jsonLd
     <!-- Analytics (GA4 + Cloudflare + custom events) -->
     <Analytics />
 
+    <!-- Google AdSense -->
+    {import.meta.env.PROD && (
+      <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1803808465687652" crossorigin="anonymous"></script>
+    )}
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
