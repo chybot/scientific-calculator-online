@@ -2,12 +2,13 @@
 import AdSlot from '../../components/AdSlot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Calculator from '../../components/calculator/Calculator';
+import GraphingPanel from '../../components/calculator/GraphingPanel';
 import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti84 } from '../../calculators/ti-84';
 
-const title = 'Calculatrice TI-84 Plus en Ligne Gratuite — Simulateur Graphique (2026)';
-const description = 'Calculatrice TI-84 Plus en ligne gratuite. Simulateur graphique avec fonctions scientifiques, trigonométrie, statistiques, mode tableau. Sans téléchargement, fonctionne sur ordinateur et mobile.';
+const title = 'Calculatrice TI-84 Plus en Ligne Gratuite — Simulateur';
+const description = 'Simulateur TI-84 Plus en ligne gratuit : tracez jusqu’à 3 courbes Y=, lisez les coordonnées, calculez des statistiques 1-Var/2-Var et des tableaux.';
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-84/' },
@@ -15,12 +16,27 @@ const alternates = [
   { lang: 'es', url: 'https://scientificcalc.org/es/ti-84/' },
 ];
 
+const faqs = [
+  {
+    q: 'Existe-t-il une calculatrice TI-84 Plus en ligne gratuite ?',
+    a: 'Oui. SciCalc Online propose un simulateur gratuit inspiré de la gamme TI-84 Plus qui fonctionne dans votre navigateur sans fichier ROM, sans téléchargement et sans inscription. Il réunit un clavier scientifique simplifié, un traceur graphique Y= à 3 courbes, des statistiques 1-Var/2-Var et un mode tableau. Ce simulateur indépendant n’est pas affilié à Texas Instruments.',
+  },
+  {
+    q: "S'agit-il de la TI-84 Plus CE ou de la TI-84 Plus originale ?",
+    a: "Ce simulateur couvre les calculs d'algèbre, d'analyse et de statistiques étudiés sur TI-84 Plus, Silver Edition, TI-84 Plus CE et CE-T, avec un traceur graphique 2D Y= à 3 courbes en couleur sous le clavier. Ses menus et séquences de touches sont simplifiés par rapport au matériel physique, et les programmes TI-Basic, les matrices et les applications Flash ou Python ne sont pas inclus.",
+  },
+  {
+    q: 'Ce simulateur fonctionne-t-il sur téléphone et Chromebook ?',
+    a: "Oui. L'interface s'adapte à la taille de l'écran sur iPhone, Android, iPad, Chromebook, Mac et PC Windows, directement dans un navigateur moderne.",
+  },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulateur de Calculatrice TI-84 Plus',
-    description: 'Simulateur gratuit en ligne de la calculatrice graphique TI-84 Plus — fonctions scientifiques, statistiques, mode tableau.',
+    description: 'Simulateur gratuit en navigateur inspiré de la calculatrice graphique TI-84 Plus avec traceur 2D Y= à 3 courbes, statistiques 1-Var/2-Var et tableaux de valeurs.',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/fr/ti-84/',
@@ -39,11 +55,11 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: 'fr',
-    mainEntity: [
-      { '@type': 'Question', name: 'Existe-t-il une calculatrice TI-84 Plus en ligne gratuite ?', acceptedAnswer: { '@type': 'Answer', text: "Oui. SciCalc Online propose un simulateur gratuit de la calculatrice TI-84 Plus qui fonctionne dans votre navigateur. Il couvre les fonctions scientifiques, statistiques et le mode tableau — sans téléchargement, sans installation, sans inscription. Remarque : ceci est un simulateur développé indépendamment, pas un produit officiel Texas Instruments." } },
-      { '@type': 'Question', name: "S'agit-il de la TI-84 Plus CE ou de la TI-84 Plus originale ?", acceptedAnswer: { '@type': 'Answer', text: "Le simulateur suit la disposition de touches standard partagée par la TI-84 Plus, la TI-84 Plus Silver Edition, la TI-84 Plus CE et la CE-T. Le traçage en couleur et les applications de la CE physique ne font pas partie de la version navigateur, mais les fonctions scientifiques, statistiques et le mode tableau sont identiques." } },
-      { '@type': 'Question', name: 'Ce simulateur fonctionne-t-il sur mon téléphone ?', acceptedAnswer: { '@type': 'Answer', text: 'Oui — le simulateur est entièrement responsive sur iPhone, Android, iPad, tablettes et tous les navigateurs de bureau.' } },
-    ],
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   },
 ];
 ---
@@ -58,9 +74,17 @@ const jsonLd = [
         Calculatrice TI-84 Plus en Ligne <span class="text-primary">Gratuite</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulateur gratuit en ligne de la calculatrice graphique TI-84 Plus : fonctions scientifiques,
-        statistiques, mode tableau et affichage style MathPrint — directement dans votre navigateur.
+        Tracez jusqu'à trois courbes <code class="bg-bg-card px-1.5 py-0.5 rounded text-xs border border-border">Y=</code>, lisez des coordonnées approchées, calculez des statistiques 1-Var ou une régression linéaire 2-Var et générez des tableaux de valeurs avec ce simulateur gratuit inspiré de la TI-84 Plus. Aucun fichier ROM requis.
       </p>
+      <div class="mt-3">
+        <a
+          href="#ti84-graph"
+          data-cta="hero:jump-to-graph-fr"
+          class="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4 hover:text-text"
+        >
+          ↓ Accéder au traceur Y=
+        </a>
+      </div>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Non affilié à Texas Instruments. Simulateur développé indépendamment.
       </p>
@@ -69,6 +93,13 @@ const jsonLd = [
     <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
       <div class="lg:col-span-2 xl:col-span-3 flex flex-col items-center">
         <Calculator client:load model={ti84} />
+        <GraphingPanel
+          client:visible={{ rootMargin: '300px' }}
+          heading="Traceur Graphique Interactif Y= (TI-84)"
+          subheading="Tracez jusqu’à 3 fonctions en temps réel — survolez ou glissez sur la grille pour lire les coordonnées (x, y) approchées."
+          ariaLabel="Traceur graphique de fonctions Y="
+          traceHint="Déplacez le curseur sur le graphique pour lire les coordonnées (x, y) approchées. Fonctions : sin, cos, tan, sqrt, abs, ln, log, exp, pi, e, ^."
+        />
         <AdSlot position="tool" />
       </div>
 
@@ -87,15 +118,15 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Fonctionnalités</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Touches secondaires 2nd / ALPHA</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Traceur Y= en direct (3 courbes)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Touches secondaires 2nd</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trigonométrie (DEG / RAD / GRAD)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Affichage style MathPrint</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> log / ln / 10^x / e^x</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Statistiques 1-Var et 2-Var</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Mode tableau de fonctions</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Mémoire STO→ / RCL (7 variables)</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Compatible mobile</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Sans téléchargement</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Statistiques 1-Var et régression 2-Var</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> TABLE : tableaux f(x) de 10 lignes</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Mémoire STO→ / RCL (emplacements 1–7)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Sans ROM ni téléchargement</li>
           </ul>
         </div>
 
@@ -111,63 +142,55 @@ const jsonLd = [
     </div>
 
     <section class="seo-section mt-16 max-w-3xl mx-auto">
-      <h2 class="text-2xl font-bold mb-4">Calculatrice TI-84 Plus en Ligne Gratuite</h2>
+      <h2 class="text-2xl font-bold mb-4">Simulateur de Calculatrice TI-84 Plus en Ligne</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          Vous cherchez une <strong class="text-text">calculatrice TI-84 en ligne</strong> ? Ce simulateur gratuit
-          reproduit la disposition de touches de la TI-84 Plus (2nd, MODE, STAT, TABLE, STO→) directement dans
-          votre navigateur. Idéal pour les <strong class="text-text">cours d'analyse, d'algèbre et de
-          statistiques</strong>, les devoirs et la préparation aux examens.
+          Ce simulateur gratuit de <strong class="text-text">calculatrice TI-84 en ligne</strong> propose un clavier scientifique simplifié de 40 touches inspiré de la gamme TI-84 Plus, associé à un traceur graphique <code class="bg-bg-card px-1 rounded text-xs">Y=</code> sous le clavier. Il est conçu pour vérifier vos exercices d'<strong class="text-text">algèbre, d'analyse et de statistiques</strong> au lycée et à l'université.
         </p>
         <p>
-          La <strong class="text-text">TI-84 Plus</strong> est la calculatrice graphique la plus utilisée dans les
-          lycées et universités. Que vous fassiez vos devoirs ou révisiez un contrôle, ce simulateur vous donne la
-          puissance scientifique de la TI-84 — <strong class="text-text">complètement gratuit, sans
-          téléchargement</strong>.
+          Ses menus et séquences de touches diffèrent de ceux d'une TI-84 Plus ou TI-84 Plus CE matérielle, mais il permet d'évaluer des expressions scientifiques, de tracer jusqu'à trois courbes et de calculer des régressions directement dans le navigateur — <strong class="text-text">gratuitement, sans téléchargement et sans fichier ROM</strong>.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">Que peut faire cette calculatrice TI-84 ?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Que permet ce simulateur TI-84 ?</h3>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">Fonctions scientifiques</strong> — puissances, racines, valeur absolue, factorielles, notation scientifique</li>
-          <li><strong class="text-text">Trigonométrie</strong> — sin, cos, tan et inverses en DEG / RAD / GRAD</li>
-          <li><strong class="text-text">Logarithmes</strong> — ln, log, 10^x et e^x</li>
-          <li><strong class="text-text">Statistiques</strong> — analyse 1-Var et 2-Var : moyenne, écart-type, somme, min, max, médiane</li>
-          <li><strong class="text-text">Mode tableau</strong> — saisir Y₁ = … et générer une table x-y comme sur une vraie TI-84</li>
-          <li><strong class="text-text">Mémoire STO→ / RCL</strong> — 7 variables nommées pour les calculs enchaînés</li>
-          <li><strong class="text-text">Combinatoires</strong> — Permutations (nPr) et combinaisons (nCr)</li>
-          <li><strong class="text-text">Priorité des opérations</strong> — parenthèses, multiplication implicite, affichage style MathPrint</li>
+          <li><strong class="text-text">Tracé graphique 2D Y=</strong> — jusqu'à 3 courbes colorées avec zoom, bornes <code class="bg-bg-card px-1 rounded text-xs">Xmin/Xmax/Ymin/Ymax</code> modifiables et lecture approchée des coordonnées <code class="bg-bg-card px-1 rounded text-xs">(x, y)</code></li>
+          <li><strong class="text-text">Fonctions scientifiques</strong> — puissances, racines (<code class="bg-bg-card px-1 rounded text-xs">2nd</code> + <code class="bg-bg-card px-1 rounded text-xs">x²</code>), inverse, valeur absolue, factorielles (<code class="bg-bg-card px-1 rounded text-xs">!</code>)</li>
+          <li><strong class="text-text">Trigonométrie</strong> — sin, cos, tan et fonctions réciproques en DEG / RAD / GRAD (le traceur Y= évalue les courbes trigonométriques en radians)</li>
+          <li><strong class="text-text">Logarithmes et exponentielles</strong> — ln, log, 10^x et e^x</li>
+          <li><strong class="text-text">Statistiques</strong> — 1-Var : moyenne, écart-type, somme, minimum, maximum et médiane. 2-Var : régression linéaire <code class="bg-bg-card px-1 rounded text-xs">y = a + bx</code>, <code class="bg-bg-card px-1 rounded text-xs">r</code> et <code class="bg-bg-card px-1 rounded text-xs">r²</code></li>
+          <li><strong class="text-text">Mode tableau</strong> — ouvrez <code class="bg-bg-card px-1 rounded text-xs">TABLE</code>, saisissez une fonction dans <code class="bg-bg-card px-1 rounded text-xs">f(x)</code> (par ex. <code class="bg-bg-card px-1 rounded text-xs">x^2 + 2x + 1</code>), réglez <code class="bg-bg-card px-1 rounded text-xs">Start</code> et <code class="bg-bg-card px-1 rounded text-xs">Step</code>, puis cliquez sur <code class="bg-bg-card px-1 rounded text-xs">Generate Table</code> pour obtenir 10 lignes</li>
+          <li><strong class="text-text">Mémoire STO→ / RCL</strong> — appuyez sur ENTER pour calculer un résultat, puis sur <code class="bg-bg-card px-1 rounded text-xs">STO→</code> suivi de <code class="bg-bg-card px-1 rounded text-xs">1–7</code> pour l'enregistrer (et <code class="bg-bg-card px-1 rounded text-xs">2nd</code> + <code class="bg-bg-card px-1 rounded text-xs">STO→</code> suivi de <code class="bg-bg-card px-1 rounded text-xs">1–7</code> pour le rappeler)</li>
+          <li><strong class="text-text">Combinatoires</strong> — combinaisons (<code class="bg-bg-card px-1 rounded text-xs">nCr</code> via <code class="bg-bg-card px-1 rounded text-xs">2nd</code> + <code class="bg-bg-card px-1 rounded text-xs">x⁻¹</code>) et factorielles (<code class="bg-bg-card px-1 rounded text-xs">!</code>)</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-text pt-4">Quelles variantes de la TI-84 ce simulateur couvre-t-il ?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Modèles de la famille TI-84 Plus</h3>
         <p>
-          Le simulateur suit la disposition de touches standard partagée par tous ces modèles :
+          La gamme matérielle comprend les modèles suivants :
         </p>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">TI-84 Plus</strong> — le modèle original de 2004, encore très utilisé</li>
-          <li><strong class="text-text">TI-84 Plus Silver Edition</strong> — plus de mémoire, applications Flash</li>
-          <li><strong class="text-text">TI-84 Plus CE</strong> — écran couleur, batterie rechargeable (la version actuelle)</li>
-          <li><strong class="text-text">TI-84 Plus CE-T</strong> — variante mode examen vendue en Europe</li>
+          <li><strong class="text-text">TI-84 Plus</strong> — modèle monochrome lancé en 2004</li>
+          <li><strong class="text-text">TI-84 Plus Silver Edition</strong> — mémoire Flash étendue (archive utilisateur de 1,5 Mo)</li>
+          <li><strong class="text-text">TI-84 Plus CE</strong> — écran couleur et batterie rechargeable</li>
+          <li><strong class="text-text">TI-84 Plus CE-T</strong> — version avec mode examen distribuée en Europe</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-text pt-4">TI-84 vs TI-30XS : Quelle est la différence ?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">TI-84 Plus vs TI-30XS MultiView</h3>
         <p>
-          La <strong class="text-text">TI-84 Plus</strong> est une calculatrice graphique : elle trace des courbes
-          Y=, exécute des programmes et gère des matrices. La <strong class="text-text">TI-30XS MultiView</strong>
-          est une calculatrice scientifique — elle gère les fractions et les statistiques mais ne trace pas de
-          courbes. Pour l'algèbre et la géométrie, la TI-30XS suffit ; pour l'analyse, choisissez la TI-84.
+          Une <strong class="text-text">TI-84 Plus</strong> physique est une calculatrice graphique capable de tracer des courbes
+          <code class="bg-bg-card px-1 rounded text-xs">Y=</code>, d'exécuter des programmes TI-Basic et de calculer des matrices. La <strong class="text-text">TI-30XS MultiView</strong>
+          est une calculatrice scientifique non graphique orientée fractions, trigonométrie et statistiques de base.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">Fonctionne sur tous les appareils</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Appareils et navigateurs compatibles</h3>
         <p>
-          Cette calculatrice fonctionne sur <strong class="text-text">ordinateurs, ordinateurs portables, tablettes
-          et smartphones</strong>. Entièrement responsive avec support tactile et clavier.
+          Ce simulateur fonctionne dans les navigateurs modernes sur <strong class="text-text">PC Windows, Mac, Chromebook, tablettes et smartphones</strong>. L'interface s'adapte à la taille de l'écran avec prise en charge tactile et clavier.
         </p>
 
         <div class="bg-bg-card/50 rounded-lg border border-border p-4 mt-6 text-xs text-text-muted/70">
-          <strong>Avertissement :</strong> Ceci est un simulateur de calculatrice développé indépendamment.
-          Il n'est pas fabriqué par, approuvé par, ou affilié à Texas Instruments Incorporated.
-          TI-84 Plus, TI-30XS MultiView et MathPrint sont des marques déposées de Texas Instruments Incorporated, utilisées ici uniquement à des
-          fins descriptives (usage référentiel, art. 14 RMUE). Ce simulateur a été développé à partir de zéro et ne contient aucun logiciel, micrologiciel ou code de Texas Instruments.
+          <strong>Avertissement :</strong> SciCalc Online est un simulateur de calculatrice développé indépendamment.
+          Il n'est pas affilié à, parrainé par ou approuvé par Texas Instruments Incorporated.
+          TI-84 Plus, TI-84 Plus CE, TI-30XS MultiView et MathPrint sont des marques commerciales de Texas Instruments Incorporated, utilisées ici uniquement à des
+          fins d'identification et de comparaison pédagogique. Ce simulateur n'utilise aucun fichier ROM, micrologiciel ou code propriétaire de Texas Instruments.
         </div>
       </div>
     </section>
@@ -176,18 +199,15 @@ const jsonLd = [
     <section class="seo-section mt-16 max-w-3xl mx-auto">
       <h2 class="text-2xl font-bold mb-6">Questions Fréquentes</h2>
       <div class="space-y-4">
-        <details class="bg-bg-card rounded-xl border border-border p-5 group">
-          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Existe-t-il une calculatrice TI-84 Plus en ligne gratuite ?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Oui ! Ce simulateur gratuit de TI-84 Plus couvre les fonctions scientifiques, les statistiques et le mode tableau — directement dans votre navigateur, sans installation ni inscription.</p>
-        </details>
-        <details class="bg-bg-card rounded-xl border border-border p-5 group">
-          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">S'agit-il de la TI-84 Plus CE ou de la TI-84 Plus originale ?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La disposition des touches correspond à la famille TI-84 Plus standard (Plus, Silver Edition, CE et CE-T). L'écran couleur et les applications de la CE physique ne sont pas inclus, mais les fonctions scientifiques et statistiques sont identiques.</p>
-        </details>
-        <details class="bg-bg-card rounded-xl border border-border p-5 group">
-          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Fonctionne-t-il sur mon téléphone ?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Oui. Le simulateur est entièrement responsive et fonctionne sur tous les smartphones, tablettes et navigateurs de bureau modernes.</p>
-        </details>
+        {faqs.map(({ q, a }) => (
+          <details class="bg-bg-card rounded-xl border border-border p-5 group">
+            <summary class="cursor-pointer font-medium list-none flex justify-between items-center">
+              {q}
+              <span class="text-text-muted group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-text-muted text-sm">{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   </div>

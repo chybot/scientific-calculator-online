@@ -2,12 +2,13 @@
 import AdSlot from '../../components/AdSlot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Calculator from '../../components/calculator/Calculator';
+import GraphingPanel from '../../components/calculator/GraphingPanel';
 import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti84 } from '../../calculators/ti-84';
 
-const title = 'Calculadora TI-84 Plus en Línea Gratis — Simulador Gráfico (2026)';
-const description = 'Calculadora gráfica TI-84 Plus en línea gratuita. Pantalla estilo MathPrint, estadísticas, modo tabla, trigonometría. Sin descarga — ideal para AP Calc, SAT y tareas.';
+const title = 'Calculadora TI-84 Plus Online Gratis — Simulador Gráfico';
+const description = 'Practica matemáticas de TI-84 Plus y CE en línea. Grafica hasta 3 funciones Y=, lee coordenadas, calcula estadística 1-Var/2-Var y crea tablas.';
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-84/' },
@@ -15,12 +16,27 @@ const alternates = [
   { lang: 'es', url: 'https://scientificcalc.org/es/ti-84/' },
 ];
 
+const faqs = [
+  {
+    q: '¿Existe una calculadora TI-84 Plus en línea gratis?',
+    a: 'Sí. SciCalc Online ofrece un simulador gratuito inspirado en la familia TI-84 Plus que funciona directamente en tu navegador sin archivos ROM, sin descargas y sin registro. Combina un teclado científico simplificado con un panel gráfico Y= de 3 curvas, estadística 1-Var y 2-Var y tabla de valores. Es un simulador independiente, no afiliado a Texas Instruments.',
+  },
+  {
+    q: '¿Puedo usar esta TI-84 en línea para el SAT o el ACT?',
+    a: 'No. Este sitio web es solo para tareas y práctica; durante exámenes supervisados no se permiten sitios externos ni teléfonos. El SAT y el PSAT digitales incluyen una calculadora gráfica Desmos integrada en Bluebook y también permiten llevar una calculadora física autorizada como la TI-84 Plus. El ACT en línea también incluye Desmos en la sección de matemáticas. Revisa siempre las normas vigentes de tu examen.',
+  },
+  {
+    q: '¿Es esta la TI-84 Plus CE o la TI-84 Plus original?',
+    a: 'Este simulador cubre las tareas habituales de álgebra, precálculo, cálculo y estadística de la familia TI-84 Plus (Plus, Silver Edition, CE y CE-T) e incluye un panel gráfico 2D Y= de 3 curvas a color debajo del teclado. Sus menús y secuencias de teclas son simplificados respecto al hardware físico, y no incluye programas TI-Basic, matrices ni aplicaciones Flash o Python de la CE física.',
+  },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulador de Calculadora TI-84 Plus',
-    description: 'Simulador gratuito en línea de la calculadora gráfica TI-84 Plus con funciones científicas, estadísticas, modo tabla y pantalla natural.',
+    description: 'Simulador gratuito en navegador inspirado en la calculadora TI-84 Plus con gráfico 2D Y= de 3 curvas, estadística 1-Var/2-Var y tabla de valores.',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/es/ti-84/',
@@ -39,11 +55,11 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: 'es',
-    mainEntity: [
-      { '@type': 'Question', name: '¿Existe una calculadora TI-84 Plus en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. SciCalc Online ofrece un simulador gratuito de la calculadora gráfica TI-84 Plus que funciona en tu navegador. Cubre las funciones científicas, estadísticas y de tabla que necesitas para cálculo, precálculo, estadística y la preparación del SAT — sin descarga, sin registro. Nota: Este es un simulador desarrollado independientemente, no un producto oficial de Texas Instruments.' } },
-      { '@type': 'Question', name: '¿Puedo usar esta TI-84 en línea para el SAT o el ACT?', acceptedAnswer: { '@type': 'Answer', text: 'Durante el SAT, ACT, AP o PSAT reales solo se permiten calculadoras físicas aprobadas — los teléfonos y simuladores en línea no están permitidos. Usa este simulador para tareas y práctica, y lleva tu TI-84 Plus física el día del examen.' } },
-      { '@type': 'Question', name: '¿Es esta la TI-84 Plus CE o la TI-84 Plus original?', acceptedAnswer: { '@type': 'Answer', text: 'El simulador sigue la disposición de teclas estándar compartida por la TI-84 Plus, la Silver Edition, la CE y la CE-T. Los gráficos a color y las aplicaciones de la CE física no forman parte de la versión de navegador, pero los flujos científicos, estadísticos y de tabla son idénticos.' } },
-    ],
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   },
 ];
 ---
@@ -58,9 +74,17 @@ const jsonLd = [
         Calculadora TI-84 Plus en Línea <span class="text-primary">Gratis</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulador gratuito en línea de la calculadora gráfica TI-84 Plus — teclas 2nd, MODE, STAT y TABLE,
-        pantalla estilo MathPrint y estadísticas, directamente en tu navegador.
+        Grafica hasta tres funciones <code class="bg-bg-card px-1.5 py-0.5 rounded text-xs border border-border">Y=</code>, consulta coordenadas aproximadas, calcula estadística 1-Var o regresión lineal 2-Var y genera tablas de valores con este simulador gratuito inspirado en la TI-84 Plus. Sin archivos ROM ni instalación.
       </p>
+      <div class="mt-3">
+        <a
+          href="#ti84-graph"
+          data-cta="hero:jump-to-graph-es"
+          class="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4 hover:text-text"
+        >
+          ↓ Ir al gráfico Y=
+        </a>
+      </div>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         No afiliado a Texas Instruments. Simulador desarrollado independientemente.
       </p>
@@ -69,6 +93,13 @@ const jsonLd = [
     <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
       <div class="lg:col-span-2 xl:col-span-3 flex flex-col items-center">
         <Calculator client:load model={ti84} />
+        <GraphingPanel
+          client:visible={{ rootMargin: '300px' }}
+          heading="Graficador Interactivo Y= (TI-84)"
+          subheading="Grafica hasta 3 funciones en tiempo real — mueve el cursor o arrastra para leer coordenadas (x, y) aproximadas."
+          ariaLabel="Graficador de funciones Y="
+          traceHint="Mueve el cursor sobre el gráfico para leer coordenadas (x, y) aproximadas. Soporta: sin, cos, tan, sqrt, abs, ln, log, exp, pi, e, ^."
+        />
         <AdSlot position="tool" />
       </div>
 
@@ -86,16 +117,16 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Funciones</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Teclas secundarias 2nd / ALPHA</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Gráfico Y= en vivo (3 curvas)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Funciones secundarias 2nd</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> MODE: DEG / RAD / GRAD</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Pantalla estilo MathPrint</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trigonometría e inversas</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> log / ln / 10^x / e^x</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Estadística 1-Var y 2-Var</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Modo tabla (Y=)</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Memoria STO→ / RCL (7 variables)</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Compatible con móvil</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Sin descarga</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Estadística 1-Var y regresión 2-Var</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> TABLE: tablas f(x) de 10 filas</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Memoria STO→ / RCL (ranuras 1–7)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Sin ROM ni descarga</li>
           </ul>
         </div>
 
@@ -111,63 +142,54 @@ const jsonLd = [
     </div>
 
     <section class="seo-section mt-16 max-w-3xl mx-auto">
-      <h2 class="text-2xl font-bold mb-4">Calculadora Gráfica TI-84 Plus en Línea Gratis</h2>
+      <h2 class="text-2xl font-bold mb-4">Simulador de Calculadora Gráfica TI-84 Plus en Línea</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          Esta <strong class="text-text">calculadora TI-84 Plus en línea</strong> es un simulador gratuito basado
-          en navegador, pensado para estudiantes de <strong class="text-text">cálculo, precálculo, álgebra II y
-          estadística</strong>, así como para la preparación del <strong class="text-text">SAT / ACT / PSAT</strong>.
-          Reproduce la disposición de teclas de la TI-84 Plus (2nd, MODE, MathPrint, STAT, TABLE, STO→) para que
-          practiques las mismas pulsaciones que usarás en la calculadora física.
+          Esta <strong class="text-text">calculadora TI-84 Plus en línea</strong> es un simulador independiente basado
+          en navegador para tareas y práctica de <strong class="text-text">álgebra II, precálculo, cálculo y
+          estadística</strong>, así como preparación del <strong class="text-text">SAT / ACT / PSAT</strong>.
+          Emplea un teclado científico simplificado de 40 teclas inspirado en la familia TI-84 Plus junto con un panel gráfico <code class="bg-bg-card px-1 rounded text-xs">Y=</code> debajo del teclado.
         </p>
         <p>
-          La TI-84 Plus es la <strong class="text-text">calculadora gráfica más utilizada en institutos y
-          universidades</strong>. Ya sea para hacer tareas, repasar para un examen o practicar para el SAT,
-          este simulador te brinda la potencia científica de la TI-84 —
-          <strong class="text-text">100% gratis, sin descarga, sin cuenta</strong>.
+          Sus menús y secuencias de teclas difieren de los de una TI-84 Plus o TI-84 Plus CE física, pero permite resolver expresiones científicas, trazar curvas <code class="bg-bg-card px-1 rounded text-xs">Y=</code>, revisar regresiones y crear tablas al instante — <strong class="text-text">100% gratis, sin descarga, sin ROM y sin cuenta</strong>.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">¿Qué puede hacer esta calculadora TI-84 en línea?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">¿Qué puede hacer este simulador TI-84 en línea?</h3>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">Operaciones científicas</strong> — potencias, raíces, valor absoluto, factoriales, notación científica</li>
-          <li><strong class="text-text">Trigonometría</strong> — sin, cos, tan e inversas en modo DEG / RAD / GRAD</li>
+          <li><strong class="text-text">Gráficos 2D Y=</strong> — traza hasta 3 funciones a color con zoom, límites <code class="bg-bg-card px-1 rounded text-xs">Xmin/Xmax/Ymin/Ymax</code> editables y lectura aproximada de coordenadas <code class="bg-bg-card px-1 rounded text-xs">(x, y)</code></li>
+          <li><strong class="text-text">Operaciones científicas</strong> — potencias, raíces (<code class="bg-bg-card px-1 rounded text-xs">2nd</code> + <code class="bg-bg-card px-1 rounded text-xs">x²</code>), recíprocos, valor absoluto y factoriales (<code class="bg-bg-card px-1 rounded text-xs">!</code>)</li>
+          <li><strong class="text-text">Trigonometría</strong> — sin, cos, tan e inversas en modo DEG / RAD / GRAD (el panel gráfico evalúa funciones trigonométricas en radianes)</li>
           <li><strong class="text-text">Logaritmos y exponenciales</strong> — ln, log, 10^x, e^x</li>
-          <li><strong class="text-text">Estadística</strong> — análisis de 1 y 2 variables: media, σ, sx, Σx, mín, máx, mediana</li>
-          <li><strong class="text-text">Modo tabla</strong> — escribe Y₁ = … y genera una tabla x-y como en la TI-84 real</li>
-          <li><strong class="text-text">Memoria STO→ / RCL</strong> — 7 variables (x, y, z, t, a, b, c) para cálculos encadenados</li>
-          <li><strong class="text-text">Combinatoria</strong> — nPr y nCr desde la capa 2nd</li>
-          <li><strong class="text-text">Orden de operaciones</strong> — paréntesis, multiplicación implícita y fracciones en formato natural</li>
+          <li><strong class="text-text">Estadística</strong> — 1-Var: media, desviación estándar, suma, mínimo, máximo y mediana. 2-Var: regresión lineal <code class="bg-bg-card px-1 rounded text-xs">y = a + bx</code>, <code class="bg-bg-card px-1 rounded text-xs">r</code> y <code class="bg-bg-card px-1 rounded text-xs">r²</code></li>
+          <li><strong class="text-text">Modo tabla</strong> — abre <code class="bg-bg-card px-1 rounded text-xs">TABLE</code>, escribe una función en <code class="bg-bg-card px-1 rounded text-xs">f(x)</code> (como <code class="bg-bg-card px-1 rounded text-xs">x^2 + 2x + 1</code>), elige <code class="bg-bg-card px-1 rounded text-xs">Start</code> y <code class="bg-bg-card px-1 rounded text-xs">Step</code> y pulsa <code class="bg-bg-card px-1 rounded text-xs">Generate Table</code> para obtener 10 pares de valores</li>
+          <li><strong class="text-text">Memoria STO→ / RCL</strong> — pulsa ENTER para calcular un resultado, usa <code class="bg-bg-card px-1 rounded text-xs">STO→</code> seguido de <code class="bg-bg-card px-1 rounded text-xs">1–7</code> para guardarlo en una de las 7 ranuras y <code class="bg-bg-card px-1 rounded text-xs">2nd</code> + <code class="bg-bg-card px-1 rounded text-xs">STO→</code> seguido de <code class="bg-bg-card px-1 rounded text-xs">1–7</code> para insertarlo</li>
+          <li><strong class="text-text">Combinaciones</strong> — <code class="bg-bg-card px-1 rounded text-xs">nCr</code> mediante <code class="bg-bg-card px-1 rounded text-xs">2nd</code> + <code class="bg-bg-card px-1 rounded text-xs">x⁻¹</code> y factoriales (<code class="bg-bg-card px-1 rounded text-xs">!</code>)</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-text pt-4">¿Qué variantes de la TI-84 cubre este simulador?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">¿Qué modelos TI-84 abarca este temario?</h3>
         <p>
-          El simulador sigue la disposición de teclas estándar compartida por la <strong class="text-text">TI-84 Plus</strong>,
-          la <strong class="text-text">TI-84 Plus Silver Edition</strong>, la <strong class="text-text">TI-84 Plus CE</strong>
-          (pantalla a color, la versión actual) y la <strong class="text-text">TI-84 Plus CE-T</strong> vendida en Europa.
-          Los gráficos a color y las aplicaciones descargables de la CE física no forman parte del simulador de navegador,
-          pero los flujos científicos, estadísticos y de tabla son idénticos.
+          Los cursos de secundaria y universidad suelen trabajar con la familia <strong class="text-text">TI-84 Plus</strong>,
+          <strong class="text-text">TI-84 Plus Silver Edition</strong>, <strong class="text-text">TI-84 Plus CE</strong>
+          y <strong class="text-text">TI-84 Plus CE-T</strong>.
+          Este simulador web incluye el panel gráfico 2D <code class="bg-bg-card px-1 rounded text-xs">Y=</code> de 3 curvas a color debajo del teclado, mientras que la programación TI-Basic, el cálculo con matrices y las aplicaciones Flash o Python requieren la calculadora física.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">¿En qué exámenes se permite la TI-84 Plus?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Normas de calculadoras en exámenes</h3>
         <p>
-          La TI-84 Plus física está aprobada para el <strong class="text-text">SAT, ACT, AP Calculus, AP Statistics,
-          PSAT e IB Math</strong>, entre otros. No está permitida en el GED (que se limita a la TI-30XS). Comprueba
-          siempre la política de calculadoras de tu examen y lleva tu calculadora física el día de la prueba — los
-          teléfonos y simuladores en línea nunca se permiten durante el examen real.
+          La TI-84 Plus física es una calculadora de mano permitida en el <strong class="text-text">SAT, PSAT, ACT, AP Calculus y AP Statistics</strong> (en IB Math depende de la modalidad y configuración exigida por tu centro). El SAT/PSAT digital (Bluebook) y el ACT en línea también integran Desmos en pantalla, mientras que el GED no permite calculadoras gráficas (ofrece la TI-30XS). Durante cualquier examen oficial nunca se permiten teléfonos ni sitios web externos: consulta siempre la normativa vigente antes del día de la prueba.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">Funciona en cualquier dispositivo</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Dispositivos y navegadores compatibles</h3>
         <p>
-          Esta calculadora funciona en <strong class="text-text">ordenadores, portátiles, tabletas y smartphones</strong>.
-          Totalmente responsive y soporta entrada táctil y de teclado.
+          Funciona en navegadores modernos de <strong class="text-text">Chromebook, Windows, Mac, iPad, iPhone y teléfonos o tabletas Android</strong>. Se adapta a la pantalla de tu dispositivo y admite entrada táctil y de teclado.
         </p>
 
         <div class="bg-bg-card/50 rounded-lg border border-border p-4 mt-6 text-xs text-text-muted/70">
-          <strong>Aviso legal:</strong> Este es un simulador de calculadora desarrollado independientemente.
-          No está fabricado por, respaldado por, ni afiliado a Texas Instruments Incorporated.
-          TI-84 Plus, TI-83 Plus, TI-30XS MultiView y MathPrint son marcas registradas de Texas Instruments Incorporated,
-          utilizadas aquí solo con fines descriptivos
-          (uso referencial, art. 14 RMUE). Este simulador se desarrolló desde cero y no contiene software, firmware ni código de Texas Instruments.
+          <strong>Aviso legal:</strong> SciCalc Online es un simulador de calculadora desarrollado independientemente.
+          No está afiliado, patrocinado ni respaldado por Texas Instruments Incorporated.
+          TI-84 Plus, TI-84 Plus CE, TI-83 Plus, TI-30XS MultiView y MathPrint son marcas comerciales de Texas Instruments Incorporated,
+          utilizadas aquí únicamente con fines de identificación y comparación académica.
+          Este simulador no utiliza archivos ROM, firmware ni código de Texas Instruments.
         </div>
       </div>
     </section>
@@ -176,18 +198,15 @@ const jsonLd = [
     <section class="seo-section mt-16 max-w-3xl mx-auto">
       <h2 class="text-2xl font-bold mb-6">Preguntas Frecuentes</h2>
       <div class="space-y-4">
-        <details class="bg-bg-card rounded-xl border border-border p-5 group">
-          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Existe una calculadora TI-84 Plus en línea gratis?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Sí. Este simulador gratuito de TI-84 Plus cubre los flujos científicos, estadísticos y de tabla que necesitas para cálculo, precálculo, estadística y la preparación del SAT — todo en tu navegador, sin descarga.</p>
-        </details>
-        <details class="bg-bg-card rounded-xl border border-border p-5 group">
-          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Puedo usar esta TI-84 en línea para el SAT o el ACT?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Durante el examen real solo se permiten calculadoras físicas aprobadas. Usa este simulador para práctica y tareas, y lleva tu TI-84 Plus física el día del examen.</p>
-        </details>
-        <details class="bg-bg-card rounded-xl border border-border p-5 group">
-          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Es esta la TI-84 Plus CE o la TI-84 Plus original?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La disposición de teclas corresponde a la familia TI-84 Plus estándar (Plus, Silver Edition, CE y CE-T). La pantalla a color y las aplicaciones de la CE física no se incluyen, pero los flujos científicos y estadísticos son idénticos.</p>
-        </details>
+        {faqs.map(({ q, a }) => (
+          <details class="bg-bg-card rounded-xl border border-border p-5 group">
+            <summary class="cursor-pointer font-medium list-none flex justify-between items-center">
+              {q}
+              <span class="text-text-muted group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-text-muted text-sm">{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   </div>

@@ -10,9 +10,9 @@ export const ti84: CalculatorModel = {
   bodyGradient: 'linear-gradient(145deg, #0f1a2e 0%, #1a2440 100%)',
   features: {
     graphing: true,
-    matrix: true,
-    programming: true,
-    complexNumbers: true,
+    matrix: false,
+    programming: false,
+    complexNumbers: false,
     solver: false,
   },
   seoKeywords: [
@@ -26,7 +26,7 @@ export const ti84: CalculatorModel = {
     [
       { label: '2nd', action: '2nd', style: 'func2' },
       { label: 'MODE', action: 'mode', style: 'func', secondLabel: 'QUIT' },
-      { label: 'DEL', action: 'del', style: 'func', secondLabel: 'INS' },
+      { label: 'DEL', action: 'del', style: 'func' },
       { label: '←', action: 'left', style: 'nav' },
       { label: '→', action: 'right', style: 'nav' },
     ],

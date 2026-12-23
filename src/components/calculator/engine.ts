@@ -32,8 +32,9 @@ export interface CalcState {
   tableStart: number;
   tableStep: number;
   tableRows: TableRow[];
-  // Memory store pending
+  // Memory store / recall pending
   storingVar: boolean;
+  recallingVar?: boolean;
 }
 
 export interface HistoryEntry { expr: string; result: string }
@@ -63,6 +64,7 @@ export function createInitialState(): CalcState {
     tableStep: 1,
     tableRows: [],
     storingVar: false,
+    recallingVar: false,
   };
 }
 
@@ -84,10 +86,14 @@ type TokenType = 'NUMBER' | 'OP' | 'FUNC' | 'POSTFIX' | 'LPAREN' | 'RPAREN' | 'C
 interface Token { type: TokenType; value: string }
 
 const POSTFIX_OPS = ['²', '³', '⁻¹', '!'];
-const PREFIX_FUNCS = [
-  'sin⁻¹', 'cos⁻¹', 'tan⁻¹', 'sinh⁻¹', 'cosh⁻¹', 'tanh⁻¹',
-  'sin', 'cos', 'tan', 'sinh', 'cosh', 'tanh',
-  'ln', 'log', '10^', 'e^', '√', '³√', 'abs',
+const PREFIX_FUNCS: [string, string][] = [
+  ['sinh⁻¹', 'sinh⁻¹'], ['cosh⁻¹', 'cosh⁻¹'], ['tanh⁻¹', 'tanh⁻¹'],
+  ['sin⁻¹', 'sin⁻¹'], ['cos⁻¹', 'cos⁻¹'], ['tan⁻¹', 'tan⁻¹'],
+  ['asin', 'sin⁻¹'], ['acos', 'cos⁻¹'], ['atan', 'tan⁻¹'],
+  ['sinh', 'sinh'], ['cosh', 'cosh'], ['tanh', 'tanh'],
+  ['sqrt', '√'], ['sin', 'sin'], ['cos', 'cos'], ['tan', 'tan'],
+  ['abs', 'abs'], ['exp', 'e^'], ['log', 'log'], ['ln', 'ln'],
+  ['10^', '10^'], ['e^', 'e^'], ['³√', '³√'], ['√', '√'],
 ];
 const BINARY_FUNCS = ['nPr', 'nCr'];
 
@@ -113,7 +119,7 @@ function tokenize(expr: string): Token[] {
       tokens.push({ type: 'POSTFIX', value: '⁻¹' }); i += 2; continue;
     }
 
-    // Numbers & unary minus
+    // Unary minus (binds looser than ^ and postfix ²/³/⁻¹/!, tighter than ×/÷/+/-)
     const isNegSign = (ch === '−' || ch === '-') && (
       tokens.length === 0 ||
       tokens[tokens.length - 1].type === 'OP' ||
@@ -121,15 +127,15 @@ function tokenize(expr: string): Token[] {
       tokens[tokens.length - 1].type === 'COMMA' ||
       tokens[tokens.length - 1].type === 'FUNC'
     );
-    if (/[0-9.]/.test(ch) || isNegSign) {
-      if (isNegSign && (i + 1 >= len || !/[0-9.]/.test(expr[i + 1]))) {
-        // Unary minus before '(', function, or constant: −(2+3) → -1 × (2+3)
-        i++;
-        tokens.push({ type: 'NUMBER', value: '-1' });
-        continue;
-      }
+    if (isNegSign) {
+      tokens.push({ type: 'OP', value: 'u-' });
+      i++;
+      continue;
+    }
+
+    // Numbers
+    if (/[0-9.]/.test(ch)) {
       let num = '';
-      if (isNegSign) { num = '-'; i++; }
       while (i < len && /[0-9.]/.test(expr[i])) { num += expr[i]; i++; }
       // Scientific notation: E23, E−19, E-19, e5 (only when followed by optional sign + digit)
       if (i < len && (expr[i] === 'e' || expr[i] === 'E')) {
@@ -145,10 +151,9 @@ function tokenize(expr: string): Token[] {
           while (i < len && /[0-9]/.test(expr[i])) { num += expr[i]; i++; }
         }
       }
-      // ×10^ scientific notation (only consume when digits directly follow)
-      if (i < len && expr.slice(i, i + 3) === '×10') {
-        let j = i + 3;
-        if (j < len && expr[j] === '^') j++;
+      // ×10^ scientific notation (require explicit ^ so 2×103 and 2×10−3 stay normal arithmetic)
+      if (i < len && expr.slice(i, i + 4) === '×10^') {
+        let j = i + 4;
         let expSign = '';
         if (j < len && (expr[j] === '+' || expr[j] === '-' || expr[j] === '−')) {
           if (expr[j] === '-' || expr[j] === '−') expSign = '-';
@@ -173,11 +178,12 @@ function tokenize(expr: string): Token[] {
       tokens.push({ type: 'OP', value: ch }); i++; continue;
     }
 
-    // Prefix functions (longest match first)
+    // Prefix functions (longest match first, case-insensitive for word functions)
     let matched = false;
-    for (const fn of PREFIX_FUNCS) {
-      if (expr.slice(i, i + fn.length) === fn) {
-        tokens.push({ type: 'FUNC', value: fn }); i += fn.length; matched = true; break;
+    for (const [rawFn, canonicalFn] of PREFIX_FUNCS) {
+      const slice = expr.slice(i, i + rawFn.length);
+      if (slice === rawFn || (/^[a-z]+$/i.test(rawFn) && slice.toLowerCase() === rawFn)) {
+        tokens.push({ type: 'FUNC', value: canonicalFn }); i += rawFn.length; matched = true; break;
       }
     }
     if (matched) continue;
@@ -192,6 +198,9 @@ function tokenize(expr: string): Token[] {
 
     // Constants
     if (ch === 'π') { tokens.push({ type: 'NUMBER', value: String(Math.PI) }); i++; continue; }
+    if (expr.slice(i, i + 2).toLowerCase() === 'pi' && (i + 2 >= len || !/[a-z]/i.test(expr[i + 2]))) {
+      tokens.push({ type: 'NUMBER', value: String(Math.PI) }); i += 2; continue;
+    }
     if (ch === 'e' && (i + 1 >= len || !/[0-9a-z]/i.test(expr[i + 1]))) {
       tokens.push({ type: 'NUMBER', value: String(Math.E) }); i++; continue;
     }
@@ -199,8 +208,7 @@ function tokenize(expr: string): Token[] {
       tokens.push({ type: 'NUMBER', value: 'Ans' }); i += 3; continue;
     }
 
-    // Skip unknown
-    i++;
+    throw new Error('Syntax error');
   }
   return tokens;
 }
@@ -213,12 +221,13 @@ function precedence(op: string): number {
     case '%': return 2;
     case '/': return 2.5;
     case 'nPr': case 'nCr': return 3;
+    case 'u-': return 3.5;
     case '^': return 4;
     default: return 0;
   }
 }
 
-function isRightAssoc(op: string): boolean { return op === '^'; }
+function isRightAssoc(op: string): boolean { return op === '^' || op === 'u-'; }
 
 function factorial(n: number): number {
   if (n < 0 || n !== Math.floor(n)) throw new Error('Error');
@@ -259,16 +268,21 @@ export function evaluate(expr: string, state: CalcState): number {
     } else if (tok.type === 'FUNC') {
       ops.push(tok);
     } else if (tok.type === 'OP') {
-      while (
-        ops.length > 0 &&
-        ops[ops.length - 1].type !== 'LPAREN' &&
-        (ops[ops.length - 1].type === 'FUNC' ||
-          precedence(ops[ops.length - 1].value) > precedence(tok.value) ||
-          (precedence(ops[ops.length - 1].value) === precedence(tok.value) && !isRightAssoc(tok.value)))
-      ) {
-        output.push(ops.pop()!.value);
+      if (tok.value === 'u-') {
+        // Prefix unary minus never pops preceding operators when pushed
+        ops.push(tok);
+      } else {
+        while (
+          ops.length > 0 &&
+          ops[ops.length - 1].type !== 'LPAREN' &&
+          (ops[ops.length - 1].type === 'FUNC' ||
+            precedence(ops[ops.length - 1].value) > precedence(tok.value) ||
+            (precedence(ops[ops.length - 1].value) === precedence(tok.value) && !isRightAssoc(tok.value)))
+        ) {
+          output.push(ops.pop()!.value);
+        }
+        ops.push(tok);
       }
-      ops.push(tok);
     } else if (tok.type === 'LPAREN') {
       ops.push(tok);
     } else if (tok.type === 'RPAREN') {
@@ -300,7 +314,8 @@ export function evaluate(expr: string, state: CalcState): number {
       case '³': { const a = stack.pop()!; stack.push(a * a * a); break; }
       case '⁻¹': { const a = stack.pop()!; if (a === 0) throw new Error('Divide by 0'); stack.push(1 / a); break; }
       case '!': { const a = stack.pop()!; stack.push(factorial(a)); break; }
-      // Binary ops
+      // Unary & binary ops
+      case 'u-': { if (stack.length < 1) throw new Error('Syntax error'); const a = stack.pop()!; stack.push(-a); break; }
       case '+': { const b = stack.pop()!, a = stack.pop() ?? 0; stack.push(a + b); break; }
       case '-': case '−': { const b = stack.pop()!, a = stack.pop() ?? 0; stack.push(a - b); break; }
       case '×': case '*': { const b = stack.pop()!, a = stack.pop()!; stack.push(a * b); break; }
@@ -402,7 +417,9 @@ function gcd(a: number, b: number): number {
 
 // ─── Statistics ───
 export function calcStats1Var(data: StatRow[]): Record<string, number> {
-  const valid = data.filter(d => !isNaN(d.value) && d.freq > 0);
+  const valid = data
+    .filter(d => Number.isFinite(d.value) && Number.isFinite(d.freq) && d.freq >= 1)
+    .map(d => ({ value: d.value, freq: Math.min(10000, Math.max(1, Math.round(d.freq))) }));
   const n = valid.reduce((s, d) => s + d.freq, 0);
   if (n === 0) return {};
 
@@ -415,8 +432,8 @@ export function calcStats1Var(data: StatRow[]): Record<string, number> {
   }
 
   const mean = sumX / n;
-  const popVar = sumX2 / n - mean * mean;
-  const smpVar = n > 1 ? (sumX2 - sumX * sumX / n) / (n - 1) : 0;
+  const popVar = Math.max(0, sumX2 / n - mean * mean);
+  const smpVar = n > 1 ? Math.max(0, (sumX2 - sumX * sumX / n) / (n - 1)) : NaN;
 
   // Median
   const expanded: number[] = [];
@@ -433,7 +450,7 @@ export function calcStats1Var(data: StatRow[]): Record<string, number> {
     'Σx²': sumX2,
     'n': n,
     'σx': Math.sqrt(popVar),
-    'Sx': Math.sqrt(smpVar),
+    'Sx': n > 1 ? Math.sqrt(smpVar) : NaN,
     'min': minX,
     'max': maxX,
     'Med': median,
@@ -455,11 +472,13 @@ export function calcStats2Var(
     sy2 += yData[i] * yData[i];
   }
   const mx = sx / n, my = sy / n;
-  const b = (n * sxy - sx * sy) / (n * sx2 - sx * sx);
-  const a = my - b * mx;
-  const r = (n * sxy - sx * sy) / Math.sqrt((n * sx2 - sx * sx) * (n * sy2 - sy * sy));
+  const denomX = n * sx2 - sx * sx;
+  const denomY = n * sy2 - sy * sy;
+  const b = denomX !== 0 ? (n * sxy - sx * sy) / denomX : NaN;
+  const a = Number.isFinite(b) ? my - b * mx : NaN;
+  const r = denomX > 0 && denomY > 0 ? (n * sxy - sx * sy) / Math.sqrt(denomX * denomY) : NaN;
 
-  return { a, b, r, 'r²': r * r, n, 'Σx': sx, 'Σy': sy, 'Σxy': sxy };
+  return { a, b, r, 'r²': Number.isFinite(r) ? r * r : NaN, n, 'Σx': sx, 'Σy': sy, 'Σxy': sxy };
 }
 
 // ─── Table ───
@@ -468,7 +487,7 @@ export function generateTable(funcExpr: string, start: number, step: number, cou
   for (let i = 0; i < count; i++) {
     const x = start + i * step;
     try {
-      const expr = funcExpr.replace(/x/gi, `(${x})`);
+      const expr = funcExpr.replace(/(?<![a-zA-Z])x(?![a-zA-Z])/gi, `(${x})`);
       const y = evaluate(expr, state);
       rows.push({ x, y: formatResult(y, state) });
     } catch {

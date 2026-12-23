@@ -211,7 +211,11 @@ function StatPanel({ state, onUpdate, supports2Var = true }: {
             {Object.entries(state.statResults).map(([key, val]) => (
               <div key={key} className="flex justify-between">
                 <span className="text-gray-400">{key}:</span>
-                <span className="font-mono">{typeof val === 'number' ? parseFloat(val.toPrecision(8)).toString() : val}</span>
+                <span className="font-mono">
+                  {typeof val === 'number'
+                    ? (!Number.isFinite(val) ? 'Undefined' : parseFloat(val.toPrecision(8)).toString())
+                    : val}
+                </span>
               </div>
             ))}
           </div>
@@ -325,19 +329,30 @@ export default function Calculator({ model }: CalculatorProps) {
         s.secondActive = false;
       }
 
-      // Variable store
+      // Variable store (STO→ + 1..7)
       if (s.storingVar) {
-        const vars = ['x', 'y', 'z', 't', 'a', 'b', 'c'];
         const varMap: Record<string, string> = { '1': 'x', '2': 'y', '3': 'z', '4': 't', '5': 'a', '6': 'b', '7': 'c' };
         const v = varMap[act];
-        if (v && vars.includes(v)) {
+        if (v) {
           s.memory = { ...s.memory, [v]: s.ans };
           s.storingVar = false;
+          s.result = '';
           s.display = [...s.display.slice(0, 3), `→${v}: ${s.ans}`];
-        } else {
-          s.storingVar = false;
+          return s;
         }
-        return s;
+        s.storingVar = false;
+      }
+
+      // Variable recall (2nd + STO→ / RCL + 1..7)
+      if (s.recallingVar) {
+        const varMap: Record<string, string> = { '1': 'x', '2': 'y', '3': 'z', '4': 't', '5': 'a', '6': 'b', '7': 'c' };
+        const v = varMap[act];
+        s.recallingVar = false;
+        if (v) {
+          const val = s.memory[v] ?? 0;
+          s.expression += val < 0 ? `(−${Math.abs(val)})` : String(val);
+          return s;
+        }
       }
 
       if (s.error && act !== 'clear') {
@@ -421,15 +436,18 @@ export default function Calculator({ model }: CalculatorProps) {
         }
         case 'quit': s.calcMode = 'normal'; break;
 
-        case 'sto': s.storingVar = true; break;
+        case 'sto': s.storingVar = true; s.recallingVar = false; break;
 
         case 'rcl_menu':
         case 'rcl': {
-          // Show memory values
+          // Show memory values and arm 1..7 slot recall
           const memStr = Object.entries(s.memory)
             .filter(([, v]) => v !== 0)
             .map(([k, v]) => `${k}=${v}`)
-            .join(', ') || 'All empty';
+            .join(', ') || '1-7: All 0';
+          s.recallingVar = true;
+          s.storingVar = false;
+          s.result = '';
           s.display = [...s.display.slice(0, 3), memStr];
           break;
         }
@@ -480,8 +498,9 @@ export default function Calculator({ model }: CalculatorProps) {
       'q': '√', 'p': 'π',
     };
     const handler = (e: KeyboardEvent) => {
-      // Don't capture if in input fields
-      if (e.target instanceof HTMLInputElement) return;
+      // Don't hijack browser/system shortcuts or input fields
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const a = map[e.key];
       if (a) { e.preventDefault(); handleKey(a); }
     };
@@ -506,7 +525,8 @@ export default function Calculator({ model }: CalculatorProps) {
             <span className="text-gray-400 font-medium">
               {state.calcMode === 'stat' ? 'STAT' : state.calcMode === 'table' ? 'TABLE' : ''}
             </span>
-            {state.storingVar && <span className="text-amber-300 font-bold animate-pulse">STO→ ?</span>}
+            {state.storingVar && <span className="text-amber-300 font-bold animate-pulse">STO→ 1-7</span>}
+            {state.recallingVar && <span className="text-amber-300 font-bold animate-pulse">RCL 1-7</span>}
           </div>
 
           {/* 4-line LCD */}

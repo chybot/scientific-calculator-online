@@ -17,7 +17,7 @@ interface WindowBounds {
 }
 
 // Safe recursive-descent math expression evaluator (no eval/Function)
-function compileExpr(raw: string): ((x: number) => number) | null {
+export function compileExpr(raw: string): ((x: number) => number) | null {
   const s = raw
     .trim()
     .toLowerCase()
@@ -96,11 +96,11 @@ function compileExpr(raw: string): ((x: number) => number) | null {
   }
 
   function parseMul(): ((x: number) => number) | null {
-    let left = parsePow();
+    let left = parseUnary();
     if (!left) return null;
     while (peek()?.t === 'op' && (peek()!.v === '*' || peek()!.v === '/')) {
       const op = consume().v;
-      const right = parsePow();
+      const right = parseUnary();
       if (!right) return null;
       const l = left;
       const r = right;
@@ -109,18 +109,7 @@ function compileExpr(raw: string): ((x: number) => number) | null {
     return left;
   }
 
-  function parsePow(): ((x: number) => number) | null {
-    const base = parseUnary();
-    if (!base) return null;
-    if (peek()?.t === 'op' && peek()!.v === '^') {
-      consume();
-      const exp = parsePow();
-      if (!exp) return null;
-      return (x) => Math.pow(base(x), exp(x));
-    }
-    return base;
-  }
-
+  // Unary minus binds looser than ^ on the base (-x^2 === -(x^2)) while allowing unary sign in exponents (2^-x)
   function parseUnary(): ((x: number) => number) | null {
     if (peek()?.t === 'op' && peek()!.v === '-') {
       consume();
@@ -132,7 +121,19 @@ function compileExpr(raw: string): ((x: number) => number) | null {
       consume();
       return parseUnary();
     }
-    return parsePrimary();
+    return parsePow();
+  }
+
+  function parsePow(): ((x: number) => number) | null {
+    const base = parsePrimary();
+    if (!base) return null;
+    if (peek()?.t === 'op' && peek()!.v === '^') {
+      consume();
+      const exp = parseUnary();
+      if (!exp) return null;
+      return (x) => Math.pow(base(x), exp(x));
+    }
+    return base;
   }
 
   function parsePrimary(): ((x: number) => number) | null {
@@ -195,7 +196,19 @@ const PRESETS: { name: string; eqs: [string, string, string]; win: WindowBounds 
 const W = 560;
 const H = 340;
 
-export default function GraphingPanel() {
+export interface GraphingPanelProps {
+  heading?: string;
+  subheading?: string;
+  ariaLabel?: string;
+  traceHint?: string;
+}
+
+export default function GraphingPanel({
+  heading = 'Y= Interactive Function Grapher',
+  subheading = 'Plot up to 3 equations in real time — hover or drag on the graph to read approximate (x, y) coordinates.',
+  ariaLabel = 'Y= Function Graphing Plotter',
+  traceHint = 'Move cursor over the graph to read approximate (x, y) coordinates. Supported: sin, cos, tan, sqrt, abs, ln, log, exp, pi, e, ^.',
+}: GraphingPanelProps = {}) {
   const [equations, setEquations] = useState<Equation[]>([
     { id: 'y1', label: 'Y₁', expr: 'x^2 - 4', color: '#38bdf8', enabled: true },
     { id: 'y2', label: 'Y₂', expr: '2x + 1', color: '#f97316', enabled: true },
@@ -316,14 +329,14 @@ export default function GraphingPanel() {
   return (
     <section
       id="ti84-graph"
-      aria-label="TI-84 Plus Y= Graphing Plotter"
-      className="w-full max-w-2xl mx-auto mt-8 bg-bg-card rounded-2xl border border-border p-5"
+      aria-label={ariaLabel}
+      className="w-full max-w-2xl mx-auto mt-8 scroll-mt-24 bg-bg-card rounded-2xl border border-border p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h2 className="text-lg font-bold text-text">TI-84 Plus Y= Interactive Grapher</h2>
+          <h2 className="text-lg font-bold text-text">{heading}</h2>
           <p className="text-xs text-text-muted">
-            Plot up to 3 equations in real time — hover or drag on the graph to TRACE (x, y) coordinates.
+            {subheading}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -405,7 +418,7 @@ export default function GraphingPanel() {
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
-          className="w-full h-auto block cursor-crosshair touch-none"
+          className="w-full h-auto block cursor-crosshair touch-pan-y"
           onMouseMove={(e) => handlePointer(e.clientX)}
           onMouseLeave={() => setTraceX(null)}
           onTouchMove={(e) => e.touches[0] && handlePointer(e.touches[0].clientX)}
@@ -476,7 +489,7 @@ export default function GraphingPanel() {
       </div>
 
       {/* Live TRACE Readout */}
-      <div className="mt-2.5 min-h-[22px] flex flex-wrap items-center gap-3 text-xs font-mono text-text-muted">
+      <div className="mt-2.5 min-h-[36px] sm:min-h-[22px] flex flex-wrap items-center gap-3 text-xs font-mono text-text-muted">
         {traceX !== null ? (
           <>
             <span className="text-text font-semibold">TRACE x = {traceX.toFixed(2)}</span>
@@ -491,7 +504,7 @@ export default function GraphingPanel() {
             })}
           </>
         ) : (
-          <span>Move cursor over the graph to trace exact (x, y) coordinates. Supported: sin, cos, tan, sqrt, abs, ln, log, exp, pi, e, ^.</span>
+          <span>{traceHint}</span>
         )}
       </div>
 
