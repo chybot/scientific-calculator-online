@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">Educational display comparison of (24 + 16) divided by 5 versus 24 + 16 divided by 5 across 1-line, 2-line, and 4-line layouts</title>
+  <desc id="desc">Conceptual comparison showing why missing parentheses produce 27.2 instead of 8, and how 1-line, 2-line, and 4-line screens expose or prevent the mistake.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 14; }
+      .lcd { fill: #c4d4ac; stroke: #475569; stroke-width: 2; rx: 10; }
+      .hdr { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #f1f5f9; font-weight: 700; }
+      .sub { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #94a3b8; font-size: 12px; }
+      .lcdtxt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1a2a1a; font-weight: 700; }
+      .warn { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #fca5a5; font-size: 12px; font-weight: 600; }
+      .ok { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #86efac; font-size: 12px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="900" height="380" rx="16" class="bg" />
+  <text x="450" y="34" text-anchor="middle" class="hdr" font-size="18">Order-of-Operations Visibility: (24 + 16) ÷ 5 = 8 vs. 24 + 16 ÷ 5 = 27.2</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Educational display concept comparing 1-line, 2-line inline, and 4-line vertical fraction layouts</text>
+
+  <!-- 1-Line Concept -->
+  <rect x="30" y="76" width="260" height="274" class="card" />
+  <text x="160" y="106" text-anchor="middle" class="hdr" font-size="15">1-Line Screen (TI-30XA)</text>
+  <rect x="52" y="126" width="216" height="110" class="lcd" />
+  <text x="252" y="196" text-anchor="end" class="lcdtxt" font-size="30">27.2</text>
+  <text x="160" y="266" text-anchor="middle" class="warn">Prior expression hidden</text>
+  <text x="160" y="290" text-anchor="middle" class="sub">Screen shows only the final value.</text>
+  <text x="160" y="310" text-anchor="middle" class="sub">Re-enter with (24 + 16) ÷ 5</text>
+  <text x="160" y="330" text-anchor="middle" class="sub">to verify whether parentheses missed.</text>
+
+  <!-- 2-Line Concept -->
+  <rect x="320" y="76" width="260" height="274" class="card" />
+  <text x="450" y="106" text-anchor="middle" class="hdr" font-size="15">2-Line Screen (TI-30X IIS)</text>
+  <rect x="342" y="126" width="216" height="110" class="lcd" />
+  <text x="358" y="160" class="lcdtxt" font-size="18">24+16÷5</text>
+  <text x="542" y="214" text-anchor="end" class="lcdtxt" font-size="28">27.2</text>
+  <text x="450" y="266" text-anchor="middle" class="ok">Missing parentheses visible</text>
+  <text x="450" y="290" text-anchor="middle" class="sub">Top line keeps 24+16÷5 on screen.</text>
+  <text x="450" y="310" text-anchor="middle" class="sub">Recall entry and use 2nd + INS</text>
+  <text x="450" y="330" text-anchor="middle" class="sub">to insert parentheses for 8.</text>
+
+  <!-- 4-Line Concept -->
+  <rect x="610" y="76" width="260" height="274" class="card" />
+  <text x="740" y="106" text-anchor="middle" class="hdr" font-size="15">4-Line Screen (TI-30XS MV)</text>
+  <rect x="632" y="126" width="216" height="110" class="lcd" />
+  <text x="678" y="156" text-anchor="middle" class="lcdtxt" font-size="16">24 + 16</text>
+  <line x1="646" y1="164" x2="710" y2="164" stroke="#1a2a1a" stroke-width="2.2" />
+  <text x="678" y="184" text-anchor="middle" class="lcdtxt" font-size="16">5</text>
+  <text x="832" y="214" text-anchor="end" class="lcdtxt" font-size="28">8</text>
+  <text x="740" y="266" text-anchor="middle" class="ok">Vertical fraction groups terms</text>
+  <text x="740" y="290" text-anchor="middle" class="sub">Stacked numerator box groups</text>
+  <text x="740" y="310" text-anchor="middle" class="sub">24 + 16 over 5 visually without</text>
+  <text x="740" y="330" text-anchor="middle" class="sub">extra outer parentheses.</text>
+</svg>

@@ -6,7 +6,7 @@
 ## Calculator Simulators (English)
 - [TI-30XS MultiView Online](https://scientificcalc.org/): 4-line natural math display, fractions (n/d), trigonometry (DEG/RAD/GRAD), 1-Var & 2-Var statistics, table mode, memory variables.
 - [TI-30X IIS Online](https://scientificcalc.org/ti-30xiis/): 2-line scientific calculator with EOS expression entry, fractions (a b/c), trig, logs, and statistics.
-- [TI-30XA Online](https://scientificcalc.org/ti-30xa/): 1-line scientific calculator with a b/c fractions, trig, hyperbolic functions, and statistics.
+- [TI-30XA Online](https://scientificcalc.org/ti-30xa/): 1-line scientific calculator with a b/c fractions, trig, hyperbolic functions, and 1-Var statistics.
 - [TI-85 Online](https://scientificcalc.org/ti-85/): Engineering scientific calculator simulator with trig, logs, exponents, and statistics.
 - [Free Graphing Calculator Online](https://scientificcalc.org/graphing-calculator/): Dedicated 2D Y= function plotter for up to 3 curves with live TRACE, zoom, and custom window bounds.
 - [TI-84 Plus Online](https://scientificcalc.org/ti-84/): TI-84 Plus key layout simulator with interactive 2D Y= graphing, statistics, and table-mode coursework.
@@ -17,6 +17,9 @@
 ## Exam Practice Simulators
 - [GED Calculator Online Free](https://scientificcalc.org/ged-calculator/): Free TI-30XS MultiView practice simulator with GED Mathematical Reasoning keystroke workflows (fractions, roots, scientific notation, table mode) and official test-day policy notes.
 - [NAPLEX Calculator Online Free](https://scientificcalc.org/naplex-calculator/): Free TI-30XS practice simulator for pharmacy licensure exam calculations (CrCl, mEq, IV flow rates, dilutions, scientific notation).
+
+## Comparison Guides
+- [TI-30XS vs TI-30X IIS vs TI-30XA](https://scientificcalc.org/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/): Side-by-side comparison of 1-line, 2-line, and 4-line TI-30 scientific calculators by display lines, fraction entry, expression editing, and classroom use cases.
 
 ## Multilingual Simulators
 - French: https://scientificcalc.org/fr/ti-30xs/ (plus ti-30xiis, ti-30xa, ti-85, ti-84, ti-nspire)

@@ -45,8 +45,8 @@ const jsonLd = [
     '@type': 'FAQPage',
     mainEntity: [
       { '@type': 'Question', name: 'Is there a free TI-30XIIS calculator online?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — this free TI-30X IIS calculator online simulates the two-line scientific calculator in your browser. Same EOS expression entry, a b/c fraction key, trig in DEG/RAD/GRAD, log/ln, statistics. No download, no install. Note: This is an independently developed simulator, not an official Texas Instruments product.' } },
-      { '@type': 'Question', name: 'What is the difference between TI-30XIIS and TI-30XS MultiView?', acceptedAnswer: { '@type': 'Answer', text: 'The TI-30X IIS shows two lines (expression on top, result below) and uses the a b/c fraction key. The TI-30XS MultiView shows up to four lines and renders fractions and exponents in natural textbook form (MathPrint). Both are scientific calculators, both run solar+battery, both are GED-approved.' } },
-      { '@type': 'Question', name: 'Is the TI-30XIIS allowed on the SAT, ACT or GED?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — the physical TI-30X IIS is approved for SAT, ACT, PSAT, AP, GED, GRE Subject Math and almost every U.S. standardized test. Bring the physical calculator to the actual test; online simulators are not permitted.' } },
+      { '@type': 'Question', name: 'What is the difference between TI-30XIIS and TI-30XS MultiView?', acceptedAnswer: { '@type': 'Answer', text: 'The TI-30X IIS shows two lines (expression on top, result below) and uses the a b/c fraction key. The TI-30XS MultiView shows up to four lines, adds an (x, y) function table, and renders fractions and exponents in natural textbook form (MathPrint). Note that the GED exam only allows the TI-30XS MultiView, while both models are approved for SAT, ACT, and AP exams.' } },
+      { '@type': 'Question', name: 'Is the TI-30XIIS allowed on the SAT, ACT or GED?', acceptedAnswer: { '@type': 'Answer', text: 'The physical TI-30X IIS is approved for SAT, ACT, PSAT, and AP exams. However, the GED test specifically requires the TI-30XS MultiView and does not permit the TI-30X IIS. Bring an approved physical calculator to the actual test; online simulators are for practice only.' } },
       { '@type': 'Question', name: 'Can the TI-30X IIS do fractions?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Press the a b/c key between numerator and denominator. For mixed numbers: whole → a b/c → numerator → a b/c → denominator. Press 2nd then d/c to switch between mixed and improper form.' } },
       { '@type': 'Question', name: 'Does the TI-30X IIS do statistics?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The TI-30X IIS supports 1-variable (mean, σ, sx, Σx) and 2-variable statistics including linear regression.' } },
       { '@type': 'Question', name: 'Does this TI-30XIIS online calculator work on my phone?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — the simulator is fully responsive on iPhone, Android, iPad, Chromebook and all desktop browsers. Add to home screen for one-tap access.' } },
@@ -144,11 +144,16 @@ const jsonLd = [
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Edit previous expression</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Natural math display</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Fraction entry</td><td class="py-2 px-4">a b/c</td><td class="py-2 px-4">a b/c</td><td class="py-2 pl-4">n/d</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">GED / SAT / ACT</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Statistics</td><td class="py-2 px-4">1-Var</td><td class="py-2 px-4">1-Var &amp; 2-Var</td><td class="py-2 pl-4">1-Var &amp; 2-Var</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT approved</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">GED approved</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
               <tr><td class="py-2 pr-4">Typical price</td><td class="py-2 px-4">~$10-15</td><td class="py-2 px-4">~$12-18</td><td class="py-2 pl-4">~$15-20</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="text-sm">
+          Deciding between the three models for a class? Read our side-by-side <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="text-primary underline hover:text-text">TI-30XS vs TI-30X IIS vs TI-30XA guide</a>.
+        </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">What can this TI-30XIIS online calculator do?</h3>
         <ul class="list-disc pl-6 space-y-1">
@@ -195,7 +200,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Is the TI-30XIIS allowed on the SAT, ACT or GED?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Yes — the physical TI-30X IIS is approved on the SAT, ACT, PSAT, AP, GED, GRE Subject Math and almost every U.S. standardized test.</p>
+          <p class="mt-3 text-text-muted text-sm">The physical TI-30X IIS is approved on the SAT, ACT, PSAT, and AP exams. However, the GED test only permits the <a href="/ged-calculator/" class="underline">TI-30XS MultiView</a>.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Can the TI-30X IIS do fractions?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

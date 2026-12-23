@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import {
   createInitialState, evaluate, formatResult, toFraction,
-  calcStats1Var, generateTable, parseMathPrint,
+  calcStats1Var, calcStats2Var, generateTable, parseMathPrint,
   type CalcState, type AngleMode, type CalcMode, type StatRow, type MathPrintToken,
 } from './engine';
 import type { CalculatorModel, KeyDef } from '../../calculators/types';
@@ -78,52 +78,124 @@ const KEY_COLORS: Record<string, string> = {
 };
 
 // ─── Statistics Panel ───
-function StatPanel({ state, onUpdate }: {
+function StatPanel({ state, onUpdate, supports2Var = true }: {
   state: CalcState;
   onUpdate: (s: Partial<CalcState>) => void;
+  supports2Var?: boolean;
 }) {
+  const [statType, setStatType] = useState<'1var' | '2var'>('1var');
+  const [xyRows, setXyRows] = useState<Array<{ x: number; y: number }>>([
+    { x: 1, y: 2 },
+    { x: 2, y: 4 },
+  ]);
+
+  const effectiveType = supports2Var ? statType : '1var';
+
   const addRow = () => {
-    onUpdate({ statData: [...state.statData, { value: 0, freq: 1 }] });
+    if (effectiveType === '2var') {
+      setXyRows(prev => [...prev, { x: 0, y: 0 }]);
+    } else {
+      onUpdate({ statData: [...state.statData, { value: 0, freq: 1 }] });
+    }
   };
   const removeRow = (idx: number) => {
-    const d = state.statData.filter((_, i) => i !== idx);
-    onUpdate({ statData: d.length ? d : [{ value: 0, freq: 1 }] });
+    if (effectiveType === '2var') {
+      setXyRows(prev => {
+        const d = prev.filter((_, i) => i !== idx);
+        return d.length >= 2 ? d : [{ x: 0, y: 0 }, { x: 1, y: 1 }];
+      });
+    } else {
+      const d = state.statData.filter((_, i) => i !== idx);
+      onUpdate({ statData: d.length ? d : [{ value: 0, freq: 1 }] });
+    }
   };
   const updateRow = (idx: number, field: keyof StatRow, val: string) => {
     const d = [...state.statData];
     d[idx] = { ...d[idx], [field]: parseFloat(val) || 0 };
     onUpdate({ statData: d });
   };
+  const updateXyRow = (idx: number, field: 'x' | 'y', val: string) => {
+    setXyRows(prev => {
+      const d = [...prev];
+      d[idx] = { ...d[idx], [field]: parseFloat(val) || 0 };
+      return d;
+    });
+  };
   const calculate = () => {
-    const results = calcStats1Var(state.statData);
-    onUpdate({ statResults: results });
+    if (effectiveType === '2var') {
+      const results = calcStats2Var(
+        xyRows.map(r => r.x),
+        xyRows.map(r => r.y)
+      );
+      onUpdate({ statResults: results });
+    } else {
+      const results = calcStats1Var(state.statData);
+      onUpdate({ statResults: results });
+    }
   };
 
   return (
     <div className="bg-[#1e293b] rounded-xl border border-[#334155] p-4 w-full">
       <div className="flex justify-between items-center mb-3">
-        <h3 className="font-semibold text-sm">1-Var Statistics</h3>
+        <div className="flex items-center gap-2">
+          <h3 className="font-semibold text-sm">
+            {effectiveType === '2var' ? '2-Var Statistics (y = a + bx)' : '1-Var Statistics'}
+          </h3>
+          {supports2Var && (
+            <div className="inline-flex rounded bg-[#0f172a] border border-[#334155] p-0.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => { setStatType('1var'); onUpdate({ statResults: null }); }}
+                className={`px-2 py-0.5 rounded ${effectiveType === '1var' ? 'bg-[#2a6a9e] text-white' : 'text-gray-400 hover:text-white'}`}
+              >1-Var</button>
+              <button
+                type="button"
+                onClick={() => { setStatType('2var'); onUpdate({ statResults: null }); }}
+                className={`px-2 py-0.5 rounded ${effectiveType === '2var' ? 'bg-[#2a6a9e] text-white' : 'text-gray-400 hover:text-white'}`}
+              >2-Var</button>
+            </div>
+          )}
+        </div>
         <button onClick={() => onUpdate({ calcMode: 'normal' })}
           className="text-xs text-gray-400 hover:text-white">✕ Close</button>
       </div>
 
       {/* Data entry */}
-      <div className="space-y-1 mb-3">
-        <div className="grid grid-cols-[2fr_1fr_auto] gap-2 text-[10px] text-gray-400 px-1">
-          <span>Value</span><span>Freq</span><span></span>
-        </div>
-        {state.statData.map((row, i) => (
-          <div key={i} className="grid grid-cols-[2fr_1fr_auto] gap-2">
-            <input type="number" value={row.value || ''} onChange={e => updateRow(i, 'value', e.target.value)}
-              className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm text-white w-full"
-              placeholder="0" />
-            <input type="number" value={row.freq || ''} onChange={e => updateRow(i, 'freq', e.target.value)}
-              className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm text-white w-full"
-              placeholder="1" min="1" />
-            <button onClick={() => removeRow(i)} className="text-red-400 hover:text-red-300 text-xs px-1">✕</button>
+      {effectiveType === '2var' ? (
+        <div className="space-y-1 mb-3">
+          <div className="grid grid-cols-[1fr_1fr_auto] gap-2 text-[10px] text-gray-400 px-1">
+            <span>X Value</span><span>Y Value</span><span></span>
           </div>
-        ))}
-      </div>
+          {xyRows.map((row, i) => (
+            <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-2">
+              <input type="number" value={row.x ?? ''} onChange={e => updateXyRow(i, 'x', e.target.value)}
+                className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm text-white w-full"
+                placeholder="0" />
+              <input type="number" value={row.y ?? ''} onChange={e => updateXyRow(i, 'y', e.target.value)}
+                className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm text-white w-full"
+                placeholder="0" />
+              <button onClick={() => removeRow(i)} className="text-red-400 hover:text-red-300 text-xs px-1">✕</button>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="space-y-1 mb-3">
+          <div className="grid grid-cols-[2fr_1fr_auto] gap-2 text-[10px] text-gray-400 px-1">
+            <span>Value</span><span>Freq</span><span></span>
+          </div>
+          {state.statData.map((row, i) => (
+            <div key={i} className="grid grid-cols-[2fr_1fr_auto] gap-2">
+              <input type="number" value={row.value || ''} onChange={e => updateRow(i, 'value', e.target.value)}
+                className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm text-white w-full"
+                placeholder="0" />
+              <input type="number" value={row.freq || ''} onChange={e => updateRow(i, 'freq', e.target.value)}
+                className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm text-white w-full"
+                placeholder="1" min="1" />
+              <button onClick={() => removeRow(i)} className="text-red-400 hover:text-red-300 text-xs px-1">✕</button>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="flex gap-2 mb-3">
         <button onClick={addRow}
@@ -243,9 +315,11 @@ export default function Calculator({ model }: CalculatorProps) {
         const map: Record<string, string> = {
           'sin': 'sin⁻¹', 'cos': 'cos⁻¹', 'tan': 'tan⁻¹',
           'log': '10^', 'ln': 'e^',
-          'x²': 'x³', '√': '³√', 'x⁻¹': 'nCr',
+          'x²': (activeModel.id === 'ti-84' || activeModel.id === 'ti-83') ? '√' : 'x³',
+          '√': '³√', 'x⁻¹': 'nCr',
           'π': 'e_const', 'ans': 'rcl',
           'data': 'stat', 'mode': 'quit', 'sto': 'rcl_menu',
+          'EE': 'ENG',
         };
         act = map[action] || action;
         s.secondActive = false;
@@ -282,7 +356,21 @@ export default function Calculator({ model }: CalculatorProps) {
 
         case '(': case ')': case ',': s.expression += act; break;
 
-        case 'neg': s.expression += '(−'; break;
+        case 'neg':
+          s.expression += s.expression.endsWith('E') ? '−' : '(−';
+          break;
+        case 'EE':
+          s.expression += s.expression && /[0-9.)]$/.test(s.expression) ? 'E' : '1E';
+          break;
+        case 'ENG': {
+          s.notationMode = s.notationMode === 'ENG' ? 'NORM' : 'ENG';
+          if (s.result) {
+            const formatted = formatResult(s.ans, s);
+            s.result = formatted;
+            s.display = [...s.display.slice(0, 3), formatted];
+          }
+          break;
+        }
         case 'π': s.expression += 'π'; break;
         case 'e_const': s.expression += 'e'; break;
 
@@ -508,7 +596,7 @@ export default function Calculator({ model }: CalculatorProps) {
       </div>
 
       {/* Stat/Table Panel (below calculator) */}
-      {state.calcMode === 'stat' && <StatPanel state={state} onUpdate={updateState} />}
+      {state.calcMode === 'stat' && <StatPanel state={state} onUpdate={updateState} supports2Var={activeModel.id !== 'ti-30xa'} />}
       {state.calcMode === 'table' && <TablePanel state={state} onUpdate={updateState} />}
 
       {/* History */}

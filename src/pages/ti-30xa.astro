@@ -5,8 +5,8 @@ import Calculator from '../components/calculator/Calculator';
 import CalculatorHub from '../components/CalculatorHub.astro';
 import { ti30xa } from '../calculators/ti-30xa';
 
-const title = 'TI-30XA Calculator Online Free — Fractions, Stats & GED';
-const description = 'Free TI-30XA scientific calculator online. Classic 1-line layout with a b/c fractions, trig, logs, hyperbolics & stats — GED/SAT practice ready in your browser, no download.';
+const title = 'TI-30XA Calculator Online Free — Fractions, Trig & Stats';
+const description = 'Free TI-30XA scientific calculator online. Classic 1-line layout with a b/c fractions, trig, logs, hyperbolics & 1-Var stats — SAT/ACT practice ready in your browser, no download.';
 
 const jsonLd = [
   {
@@ -25,7 +25,7 @@ const jsonLd = [
       'Logarithmic and exponential functions (log, ln, 10^x, e^x)',
       'Scientific notation (EE / ENG)',
       'Memory storage (7 variables)',
-      'Statistics 1-Var and 2-Var',
+      '1-variable statistics (mean, standard deviation, Σx)',
       'Combinatorics (nPr, nCr)',
       'Works on mobile and desktop browsers',
     ],
@@ -51,12 +51,12 @@ const jsonLd = [
       {
         '@type': 'Question',
         name: 'What is the difference between the TI-30XA and the TI-30XS MultiView?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The TI-30XA has a single-line display and uses the a b/c fraction-entry method. The TI-30XS MultiView shows up to four lines and renders fractions and exponents in natural textbook form (MathPrint). Both are scientific calculators, both run on the same battery, and both are widely allowed on the GED. The TI-30XS is newer and shows your math the way it is written; the TI-30XA is more compact and a classroom standard.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The TI-30XA has a single-line display, 1-variable statistics, and uses the a b/c fraction-entry method. The TI-30XS MultiView shows up to four lines, adds 2-variable statistics and an (x, y) table, and renders fractions and exponents in natural textbook form (MathPrint). Note that the GED exam only permits the TI-30XS MultiView, while the TI-30XA is widely approved on the SAT, ACT, and AP exams.' },
       },
       {
         '@type': 'Question',
         name: 'Is the TI-30XA allowed on the SAT, ACT or GED?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes. The physical TI-30XA is approved for the SAT, ACT, PSAT, AP exams, GED, GRE Subject Math, and most state standardized tests. Calculators with a QWERTY keyboard or that run on power-line current are not allowed — the TI-30XA passes both rules.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The physical TI-30XA is approved for the SAT, ACT, PSAT, AP exams, and many state standardized tests. However, the GED exam strictly requires the TI-30XS MultiView and does not permit the TI-30XA. Always bring an approved physical calculator on test day, as browser simulators are for practice only.' },
       },
       {
         '@type': 'Question',
@@ -66,7 +66,7 @@ const jsonLd = [
       {
         '@type': 'Question',
         name: 'Does the TI-30XA do statistics?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes. The TI-30XA supports 1-variable and 2-variable statistics: mean, standard deviation, sum of x, sum of x², and linear regression. On this simulator, tap the STAT tab below the display to enter data and compute results.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Yes. The TI-30XA supports 1-variable statistics: mean, standard deviation, sum of x, and sum of x². On this simulator, tap the STAT tab below the display to enter data and compute 1-variable results.' },
       },
       {
         '@type': 'Question',
@@ -99,7 +99,7 @@ const jsonLd = [
         TI-30XA Calculator Online <span class="text-primary">Free</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Free TI-30XA scientific calculator online. Single-line display, fractions (a b/c), trig, logs, hyperbolic functions, 1-Var & 2-Var statistics — right in your browser.
+        Free TI-30XA scientific calculator online. Single-line display, fractions (a b/c), trig, logs, hyperbolic functions, and 1-Var statistics — right in your browser.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Not affiliated with Texas Instruments. Independently developed simulator.
@@ -122,9 +122,9 @@ const jsonLd = [
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trig + inverse trig</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> log / ln / 10^x / e^x</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Scientific notation (EE)</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> 1-Var & 2-Var Statistics</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> 1-Var Statistics</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Memory STO / RCL</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> SAT / ACT / GED approved (physical)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> SAT / ACT / AP approved (physical)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Mobile + keyboard input</li>
           </ul>
         </div>
@@ -148,16 +148,15 @@ const jsonLd = [
         <p>
           This is a free <strong class="text-text">TI-30XA calculator online</strong> — a browser-based simulator that follows the
           single-line TI-30XA key layout. Use it for <strong class="text-text">algebra, geometry, trigonometry, chemistry, physics,
-          and GED prep</strong>. It supports the standard TI-30XA workflow: <strong class="text-text">a b/c fraction entry, EE
-          scientific notation, DRG mode switching</strong>, log / ln, hyperbolic functions, and 2-variable statistics.
+          and SAT/ACT prep</strong>. It supports the standard TI-30XA workflow: <strong class="text-text">a b/c fraction entry, EE
+          scientific notation, DRG mode switching</strong>, log / ln, hyperbolic functions, and 1-variable statistics.
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">What is the TI-30XA?</h3>
         <p>
           The <strong class="text-text">TI-30XA</strong> is Texas Instruments' classic single-line scientific calculator, sold since
           1996. It's a <strong class="text-text">classroom standard</strong> across the US: low price (around $10-15), durable,
-          long battery life, and approved on virtually every standardized test in the United States — SAT, ACT, PSAT, AP, GED,
-          GRE Subject Math.
+          long battery life, and approved on major standardized tests including the SAT, ACT, PSAT, and AP exams (note: the GED specifically requires the TI-30XS MultiView).
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-30XA vs TI-30XS MultiView</h3>
@@ -176,12 +175,14 @@ const jsonLd = [
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Edit previous expression</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes (scroll up)</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Order of ops shown visually</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes (MathPrint)</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Battery</td><td class="py-2 px-4">Solar + LR44</td><td class="py-2 pl-4">Solar + LR44</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">GED / SAT / ACT approved</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Statistics</td><td class="py-2 px-4">1-Var only</td><td class="py-2 pl-4">1-Var &amp; 2-Var</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT approved</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">GED approved</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
               <tr><td class="py-2 pr-4">Typical price</td><td class="py-2 px-4">~$10-15</td><td class="py-2 pl-4">~$15-20</td></tr>
             </tbody>
           </table>
         </div>
-        <p>If your class uses the older TI-30XA, this simulator gives you the same keystroke flow. If your textbook shows fractions stacked vertically, switch to the <a href="/" class="underline hover:text-text" data-cta="x-30xa:ti-30xs">TI-30XS MultiView</a>.</p>
+        <p>If your class uses the older TI-30XA, this simulator gives you the same keystroke flow. If your textbook shows fractions stacked vertically, switch to the <a href="/" class="underline hover:text-text" data-cta="x-30xa:ti-30xs">TI-30XS MultiView</a>, or read our full <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="underline hover:text-text">TI-30XS vs TI-30X IIS vs TI-30XA comparison</a>.</p>
 
         <h3 class="text-xl font-semibold text-text pt-4">What this TI-30XA online calculator can do</h3>
         <ul class="list-disc pl-6 space-y-1">
@@ -191,16 +192,16 @@ const jsonLd = [
           <li><strong class="text-text">Hyperbolic</strong> — sinh, cosh, tanh via 2nd HYP layer</li>
           <li><strong class="text-text">Logs &amp; exponentials</strong> — log, ln, 10^x, e^x</li>
           <li><strong class="text-text">Scientific notation</strong> — EE key, optional ENG (engineering) display</li>
-          <li><strong class="text-text">Statistics</strong> — 1-Var (mean, σ, sample sx, Σx) and 2-Var (regression)</li>
+          <li><strong class="text-text">Statistics</strong> — 1-Var (mean, σx, sample Sx, Σx, Σx²)</li>
           <li><strong class="text-text">Memory</strong> — STO / RCL up to 7 variables</li>
           <li><strong class="text-text">Combinatorics</strong> — nPr, nCr</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">When to use the TI-30XA online vs the physical one</h3>
         <p>
-          The browser simulator is perfect for <strong class="text-text">homework, online tests, GED practice, virtual classroom
-          sessions and quick calculations on Chromebook</strong>. For the real GED, SAT, ACT or AP exam you must use a physical
-          approved calculator — phones and laptops are never permitted.
+          The browser simulator is perfect for <strong class="text-text">homework, online quizzes, SAT/ACT practice, virtual classroom
+          sessions and quick calculations on Chromebook</strong>. For the real SAT, ACT or AP exam you must use a physical
+          approved calculator — phones and laptops are never permitted (and for the GED, use the TI-30XS MultiView).
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">How to use the a b/c fraction key on the TI-30XA</h3>
@@ -239,7 +240,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Is the TI-30XA allowed on the SAT, ACT or GED?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Yes — the physical TI-30XA is approved on the SAT, ACT, PSAT, AP, GED, GRE Subject Math and almost every U.S. standardized test. Bring the physical calculator on test day; online simulators are never permitted during the actual exam.</p>
+          <p class="mt-3 text-text-muted text-sm">The physical TI-30XA is approved on the SAT, ACT, PSAT, and AP exams. However, the GED test only allows the <a href="/ged-calculator/" class="underline">TI-30XS MultiView</a>. Bring an approved physical calculator on test day; online simulators are never permitted during the actual exam.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Can the TI-30XA do fractions?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
@@ -247,7 +248,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Does the TI-30XA do statistics?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Yes — both 1-variable (mean, standard deviation, Σx) and 2-variable (linear regression). On the simulator, tap the STAT tab below the display.</p>
+          <p class="mt-3 text-text-muted text-sm">Yes — 1-variable statistics (mean, standard deviation, Σx, Σx²). On the simulator, tap the STAT tab below the display.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Does this work on my phone?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

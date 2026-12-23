@@ -42,7 +42,7 @@ const jsonLd = [
     mainEntity: [
       { '@type': 'Question', name: '¿Existe una calculadora TI-30XA en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Este simulador gratuito de la calculadora científica TI-30XA funciona en tu navegador. Soporta el mismo conjunto de teclas que la TI-30XA física: fracciones, trigonometría, logaritmos, estadísticas, notación científica y memoria. Sin descarga, sin registro. Nota: Esta es una herramienta desarrollada independientemente, no un producto oficial de Texas Instruments.' } },
       { '@type': 'Question', name: '¿Puede la TI-30XA hacer fracciones?', acceptedAnswer: { '@type': 'Answer', text: 'Sí — pulsa la tecla a b/c entre el numerador y el denominador. Para números mixtos: entero → a b/c → numerador → a b/c → denominador. Pulsa 2nd y luego d/c para alternar entre fracción impropia y número mixto.' } },
-      { '@type': 'Question', name: '¿En qué exámenes está permitida la TI-30XA?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30XA física está aprobada para el SAT, ACT, PSAT, AP, GED y la mayoría de exámenes estandarizados. Para el examen real necesitas la calculadora física; este simulador es para práctica y tareas.' } },
+      { '@type': 'Question', name: '¿En qué exámenes está permitida la TI-30XA?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30XA física está aprobada para el SAT, ACT, PSAT y AP (nota: el examen GED exige específicamente la TI-30XS MultiView). Para el examen real necesitas la calculadora física; este simulador es para práctica y tareas.' } },
     ],
   },
 ];
@@ -92,7 +92,7 @@ const jsonLd = [
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trigonometría e inversas</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> log / ln / 10^x / e^x</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Notación científica (EE)</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Estadística 1-Var y 2-Var</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Estadística 1-Var</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Memoria STO / RCL</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Compatible con móvil</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Sin descarga</li>
@@ -116,9 +116,9 @@ const jsonLd = [
         <p>
           Esta es una <strong class="text-text">calculadora TI-30XA en línea</strong> gratuita — un simulador
           de navegador que sigue la disposición de teclas de una línea de la TI-30XA. Úsala para
-          <strong class="text-text">álgebra, geometría, trigonometría, química, física y preparación del GED</strong>.
+          <strong class="text-text">álgebra, geometría, trigonometría, química, física y preparación del SAT/ACT</strong>.
           Soporta el flujo estándar de la TI-30XA: <strong class="text-text">entrada de fracciones a b/c, notación
-          científica EE, cambio de modo DRG</strong>, log / ln y estadísticas de 2 variables.
+          científica EE, cambio de modo DRG</strong>, log / ln y estadísticas de 1 variable.
         </p>
         <p>
           La <strong class="text-text">TI-30XA</strong> es la calculadora científica básica clásica de Texas
@@ -135,7 +135,7 @@ const jsonLd = [
           <li><strong class="text-text">Hiperbólicas</strong> — sinh, cosh, tanh mediante la capa 2nd HYP</li>
           <li><strong class="text-text">Logaritmos y exponenciales</strong> — log, ln, 10^x, e^x</li>
           <li><strong class="text-text">Notación científica</strong> — tecla EE, visualización ENG opcional</li>
-          <li><strong class="text-text">Estadística</strong> — 1-Var (media, σ, sx, Σx) y 2-Var (regresión)</li>
+          <li><strong class="text-text">Estadística</strong> — 1-Var (media, σ, sx, Σx, Σx²)</li>
           <li><strong class="text-text">Memoria</strong> — STO / RCL hasta 7 variables</li>
           <li><strong class="text-text">Combinatoria</strong> — nPr y nCr</li>
         </ul>
@@ -144,8 +144,8 @@ const jsonLd = [
         <p>
           La <strong class="text-text">TI-30XA</strong> tiene una pantalla de una línea y usa el método de entrada
           de fracciones a b/c. La <strong class="text-text">TI-30XS MultiView</strong> muestra hasta cuatro líneas
-          y representa las fracciones y exponentes en formato natural de libro de texto (MathPrint). Ambas son
-          calculadoras científicas aprobadas para el GED. Si tu clase usa la TI-30XA, este simulador te ofrece el
+          y representa las fracciones y exponentes en formato natural de libro de texto (MathPrint). La TI-30XA está
+          aprobada para SAT y ACT, mientras que el examen GED exige la TI-30XS MultiView. Si tu clase usa la TI-30XA, este simulador te ofrece el
           mismo flujo de teclas; si tu libro muestra fracciones apiladas, usa la
           <a href="/es/ti-30xs/" class="underline hover:text-text">TI-30XS MultiView</a>.
         </p>
@@ -180,7 +180,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿En qué exámenes está permitida la TI-30XA?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La TI-30XA física está aprobada para el SAT, ACT, PSAT, AP, GED y casi todos los exámenes estandarizados. Para el examen real, lleva la calculadora física; los simuladores en línea nunca se permiten durante el examen.</p>
+          <p class="mt-3 text-text-muted text-sm">La TI-30XA física está aprobada para el SAT, ACT, PSAT y AP (el examen GED requiere específicamente la TI-30XS MultiView). Para el examen real, lleva la calculadora física; los simuladores en línea nunca se permiten durante el examen.</p>
         </details>
       </div>
     </section>

@@ -100,6 +100,11 @@ function tokenize(expr: string): Token[] {
     const ch = expr[i];
     if (ch === ' ') { i++; continue; }
 
+    // Prefix cube root '³√' must be checked before postfix '³'
+    if (expr.slice(i, i + 2) === '³√') {
+      tokens.push({ type: 'FUNC', value: '³√' }); i += 2; continue;
+    }
+
     // Postfix operators: ², ³, ⁻¹, !
     if (ch === '²' || ch === '³' || ch === '!') {
       tokens.push({ type: 'POSTFIX', value: ch }); i++; continue;
@@ -108,8 +113,8 @@ function tokenize(expr: string): Token[] {
       tokens.push({ type: 'POSTFIX', value: '⁻¹' }); i += 2; continue;
     }
 
-    // Numbers
-    const isNegSign = ch === '−' && (
+    // Numbers & unary minus
+    const isNegSign = (ch === '−' || ch === '-') && (
       tokens.length === 0 ||
       tokens[tokens.length - 1].type === 'OP' ||
       tokens[tokens.length - 1].type === 'LPAREN' ||
@@ -117,15 +122,43 @@ function tokenize(expr: string): Token[] {
       tokens[tokens.length - 1].type === 'FUNC'
     );
     if (/[0-9.]/.test(ch) || isNegSign) {
+      if (isNegSign && (i + 1 >= len || !/[0-9.]/.test(expr[i + 1]))) {
+        // Unary minus before '(', function, or constant: −(2+3) → -1 × (2+3)
+        i++;
+        tokens.push({ type: 'NUMBER', value: '-1' });
+        continue;
+      }
       let num = '';
-      if (isNegSign && ch === '−') { num = '-'; i++; }
-      while (i < len && /[0-9.eE]/.test(expr[i])) { num += expr[i]; i++; }
-      // ×10^ scientific notation
+      if (isNegSign) { num = '-'; i++; }
+      while (i < len && /[0-9.]/.test(expr[i])) { num += expr[i]; i++; }
+      // Scientific notation: E23, E−19, E-19, e5 (only when followed by optional sign + digit)
+      if (i < len && (expr[i] === 'e' || expr[i] === 'E')) {
+        let j = i + 1;
+        let expSign = '';
+        if (j < len && (expr[j] === '+' || expr[j] === '-' || expr[j] === '−')) {
+          if (expr[j] === '-' || expr[j] === '−') expSign = '-';
+          j++;
+        }
+        if (j < len && /[0-9]/.test(expr[j])) {
+          num += 'e' + expSign;
+          i = j;
+          while (i < len && /[0-9]/.test(expr[i])) { num += expr[i]; i++; }
+        }
+      }
+      // ×10^ scientific notation (only consume when digits directly follow)
       if (i < len && expr.slice(i, i + 3) === '×10') {
-        num += 'e'; i += 3;
-        if (i < len && expr[i] === '^') i++;
-        if (i < len && (expr[i] === '-' || expr[i] === '−')) { num += '-'; i++; }
-        while (i < len && /[0-9]/.test(expr[i])) { num += expr[i]; i++; }
+        let j = i + 3;
+        if (j < len && expr[j] === '^') j++;
+        let expSign = '';
+        if (j < len && (expr[j] === '+' || expr[j] === '-' || expr[j] === '−')) {
+          if (expr[j] === '-' || expr[j] === '−') expSign = '-';
+          j++;
+        }
+        if (j < len && /[0-9]/.test(expr[j])) {
+          num += 'e' + expSign;
+          i = j;
+          while (i < len && /[0-9]/.test(expr[i])) { num += expr[i]; i++; }
+        }
       }
       tokens.push({ type: 'NUMBER', value: num }); continue;
     }
@@ -135,8 +168,8 @@ function tokenize(expr: string): Token[] {
     if (ch === ')') { tokens.push({ type: 'RPAREN', value: ')' }); i++; continue; }
     if (ch === ',') { tokens.push({ type: 'COMMA', value: ',' }); i++; continue; }
 
-    // Operators
-    if ('+-×÷^%'.includes(ch) || ch === '−') {
+    // Operators (+, -, −, ×, *, ÷, /, ^, %)
+    if ('+-×*÷/^%'.includes(ch) || ch === '−') {
       tokens.push({ type: 'OP', value: ch }); i++; continue;
     }
 
@@ -176,8 +209,9 @@ function tokenize(expr: string): Token[] {
 function precedence(op: string): number {
   switch (op) {
     case '+': case '-': case '−': return 1;
-    case '×': case '÷': return 2;
+    case '×': case '*': case '÷': return 2;
     case '%': return 2;
+    case '/': return 2.5;
     case 'nPr': case 'nCr': return 3;
     case '^': return 4;
     default: return 0;
@@ -193,8 +227,25 @@ function factorial(n: number): number {
 }
 
 export function evaluate(expr: string, state: CalcState): number {
-  const tokens = tokenize(expr);
-  if (tokens.length === 0) throw new Error('Error');
+  const rawTokens = tokenize(expr);
+  if (rawTokens.length === 0) throw new Error('Error');
+
+  // Insert implicit multiplication only between adjacent value-ending and value-starting tokens
+  const tokens: Token[] = [];
+  for (let idx = 0; idx < rawTokens.length; idx++) {
+    const cur = rawTokens[idx];
+    const prev = tokens[tokens.length - 1];
+    if (prev) {
+      const prevEndsValue =
+        prev.type === 'NUMBER' || prev.type === 'RPAREN' || prev.type === 'POSTFIX';
+      const curStartsValue =
+        cur.type === 'LPAREN' || cur.type === 'FUNC' || cur.type === 'NUMBER';
+      if (prevEndsValue && curStartsValue) {
+        tokens.push({ type: 'OP', value: '×' });
+      }
+    }
+    tokens.push(cur);
+  }
 
   const output: (number | string)[] = [];
   const ops: Token[] = [];
@@ -219,15 +270,6 @@ export function evaluate(expr: string, state: CalcState): number {
       }
       ops.push(tok);
     } else if (tok.type === 'LPAREN') {
-      // Implicit multiplication: 5( → 5×(
-      if (output.length > 0 && typeof output[output.length - 1] === 'number') {
-        // Push multiply
-        while (ops.length > 0 && ops[ops.length - 1].type !== 'LPAREN' &&
-          (ops[ops.length - 1].type === 'FUNC' || precedence(ops[ops.length - 1].value) >= precedence('×'))) {
-          output.push(ops.pop()!.value);
-        }
-        ops.push({ type: 'OP', value: '×' });
-      }
       ops.push(tok);
     } else if (tok.type === 'RPAREN') {
       while (ops.length > 0 && ops[ops.length - 1].type !== 'LPAREN') {
@@ -261,8 +303,8 @@ export function evaluate(expr: string, state: CalcState): number {
       // Binary ops
       case '+': { const b = stack.pop()!, a = stack.pop() ?? 0; stack.push(a + b); break; }
       case '-': case '−': { const b = stack.pop()!, a = stack.pop() ?? 0; stack.push(a - b); break; }
-      case '×': { const b = stack.pop()!, a = stack.pop()!; stack.push(a * b); break; }
-      case '÷': { const b = stack.pop()!, a = stack.pop()!; if (b === 0) throw new Error('Divide by 0'); stack.push(a / b); break; }
+      case '×': case '*': { const b = stack.pop()!, a = stack.pop()!; stack.push(a * b); break; }
+      case '÷': case '/': { const b = stack.pop()!, a = stack.pop()!; if (b === 0) throw new Error('Divide by 0'); stack.push(a / b); break; }
       case '^': { const b = stack.pop()!, a = stack.pop()!; stack.push(Math.pow(a, b)); break; }
       case '%': { const b = stack.pop()!, a = stack.pop()!; stack.push(a * b / 100); break; }
       case 'nPr': { const r = stack.pop()!, n = stack.pop()!; stack.push(factorial(n) / factorial(n - r)); break; }
