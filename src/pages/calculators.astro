@@ -26,7 +26,7 @@ const calculatorCards = [
   {
     slug: '/',
     name: 'TI-30XS MultiView',
-    description: 'Four-line scientific calculator with MathPrint natural math display. Fractions, trig, statistics, and table mode. Approved for GED, SAT, ACT.',
+    description: 'Four-line scientific calculator with MathPrint natural math display. Fractions, trig, statistics, and table mode. Practice for GED, SAT, and ACT Math.',
     features: ['MathPrint', 'Fractions', 'Trigonometry', 'Statistics', 'Table Mode'],
     badge: 'Most Popular',
   },
@@ -40,8 +40,8 @@ const calculatorCards = [
   {
     slug: '/ti-84/',
     name: 'TI-84 Plus Graphing',
-    description: 'The most popular graphing calculator in U.S. high schools. Live Y= graphing, STAT, MathPrint. Used for SAT, ACT, AP Calc, AP Stats.',
-    features: ['Y= Graphing', 'TRACE', 'Statistics', 'Table Mode', 'SAT/AP Ready'],
+    description: 'Browser graphing calculator simulator with live Y= graphing, STAT, and MathPrint display. Practice for SAT, ACT, AP Calc, and AP Stats.',
+    features: ['Y= Graphing', 'TRACE', 'Statistics', 'Table Mode', 'SAT/AP Practice'],
     badge: 'Popular',
   },
   {
@@ -68,15 +68,15 @@ const calculatorCards = [
   {
     slug: '/ti-30xa/',
     name: 'TI-30XA Scientific',
-    description: 'Classic single-line scientific calculator. Affordable, allowed on the SAT, ACT, and AP exams. Fractions, trig, hyperbolic, 1-Var statistics.',
-    features: ['Single Line', 'a b/c Fractions', 'Hyperbolic', '1-Var Stats', 'SAT/ACT Approved'],
+    description: 'Classic single-line scientific calculator simulator. Fractions, trig, hyperbolic, and 1-Var statistics. Physical model is permitted on SAT, ACT, and eligible AP science exams.',
+    features: ['Single Line', 'a b/c Fractions', 'Hyperbolic', '1-Var Stats', 'SAT/ACT Practice'],
     badge: 'Classic',
   },
   {
     slug: '/ti-30xiis/',
     name: 'TI-30X IIS Scientific',
-    description: 'Two-line scientific calculator with EOS™ expression entry. Scroll back to edit previous expressions. Approved for SAT, ACT, and AP exams.',
-    features: ['2-Line Display', 'EOS Entry', 'Fractions', '1-Var & 2-Var Stats', 'SAT/ACT Approved'],
+    description: 'Two-line scientific calculator simulator with EOS™ expression entry. Physical model is permitted on SAT, ACT, and eligible AP science exams.',
+    features: ['2-Line Display', 'EOS Entry', 'Fractions', '1-Var & 2-Var Stats', 'SAT/ACT Practice'],
     badge: 'Two-Line',
   },
 ];
@@ -167,26 +167,54 @@ const calculatorCards = [
       </div>
     </section>
 
-    <!-- Comparison Guides -->
+    <!-- Comparison & Exam Policy Guides -->
     <section class="mt-14">
       <div class="text-center mb-6">
-        <h2 class="text-2xl font-bold mb-2">Calculator Comparison Guides</h2>
+        <h2 class="text-2xl font-bold mb-2">Calculator Policies &amp; Comparison Guides</h2>
         <p class="text-sm text-text-muted">
-          Side-by-side comparisons to help you pick the right scientific calculator for your math or science syllabus.
+          Independent guides to 2026–2027 exam calculator rules and side-by-side model comparisons.
         </p>
       </div>
-      <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/"
-         data-cta="card:/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/"
-         class="block bg-bg-card rounded-xl border border-border p-6 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
-        <div class="flex items-start justify-between mb-2">
-          <h3 class="text-lg font-bold group-hover:text-primary transition-colors">TI-30XS vs TI-30X IIS vs TI-30XA: Which Calculator Should You Choose?</h3>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary shrink-0 ml-2">Guide</span>
-        </div>
-        <p class="text-sm text-text-muted mb-3">
-          Compare 1-line, 2-line, and 4-line TI-30 models by screen visibility, fraction entry, expression editing, and worked homework examples.
-        </p>
-        <div class="text-sm text-primary font-medium group-hover:underline">Read Comparison Guide →</div>
-      </a>
+      <div class="space-y-4">
+        <a href="/guides/sat-act-calculator-policy/"
+           data-cta="card:/guides/sat-act-calculator-policy/"
+           class="block bg-bg-card rounded-xl border border-border p-6 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="text-lg font-bold group-hover:text-primary transition-colors">SAT &amp; ACT Calculator Policy (2026–2027): Approved Models, the SAT CAS Ban &amp; Desmos Rules</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 shrink-0 ml-2">2026–2027 Rules</span>
+          </div>
+          <p class="text-sm text-text-muted mb-3">
+            See which TI, Casio, and HP handhelds pass inspection after College Board's SAT CAS ban, plus key differences between Bluebook Desmos and online vs paper ACT testing.
+          </p>
+          <div class="text-sm text-primary font-medium group-hover:underline">Read SAT &amp; ACT Policy Guide →</div>
+        </a>
+
+        <a href="/guides/ap-exam-calculator-policy/"
+           data-cta="card:/guides/ap-exam-calculator-policy/"
+           class="block bg-bg-card rounded-xl border border-border p-6 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="text-lg font-bold group-hover:text-primary transition-colors">AP Exam Calculator Policy by Course (2026–2027): May 2027 AP Bio &amp; AP Stats Rule Changes</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 shrink-0 ml-2">May 2027 Update</span>
+          </div>
+          <p class="text-sm text-text-muted mb-3">
+            Course-by-course table covering Bluebook Desmos modes, the May 2027 AP Biology graphing ban, the May 2027 AP Statistics scientific ban, AP Economics 4-function rules, and AP Calculus CAS rules.
+          </p>
+          <div class="text-sm text-primary font-medium group-hover:underline">Read AP Policy Guide →</div>
+        </a>
+
+        <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/"
+           data-cta="card:/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/"
+           class="block bg-bg-card rounded-xl border border-border p-6 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+          <div class="flex items-start justify-between mb-2">
+            <h3 class="text-lg font-bold group-hover:text-primary transition-colors">TI-30XS vs TI-30X IIS vs TI-30XA: Which Calculator Should You Choose?</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary shrink-0 ml-2">Guide</span>
+          </div>
+          <p class="text-sm text-text-muted mb-3">
+            Compare 1-line, 2-line, and 4-line TI-30 models by screen visibility, fraction entry, expression editing, and worked homework examples.
+          </p>
+          <div class="text-sm text-primary font-medium group-hover:underline">Read Comparison Guide →</div>
+        </a>
+      </div>
     </section>
 
     <!-- SEO Content -->

@@ -1,0 +1,290 @@
+---
+import AdSlot from '../../components/AdSlot.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'AP Exam Calculator Policy (2026–2027): Rules by Course';
+const description =
+  '2026–2027 AP calculator rules for all 14 courses: May 2027 AP Biology & AP Statistics changes, Bluebook Desmos availability, and approved TI handhelds.';
+const canonicalURL = 'https://scientificcalc.org/guides/ap-exam-calculator-policy/';
+
+const faqs = [
+  {
+    q: 'Is the TI-84 Plus allowed on the AP Biology exam in May 2027?',
+    a: 'No. Under College Board’s May 2027 AP Exam calculator update, handheld graphing calculators (including the TI-84 Plus, TI-83 Plus, and TI-Nspire) are not allowed on AP Biology or AP Environmental Science. Students may use the built-in Bluebook Desmos scientific calculator and/or bring up to two 4-function (with square root) or non-graphing scientific calculators such as the TI-30XS MultiView or TI-30X IIS.',
+  },
+  {
+    q: 'Can I use a TI-30XS scientific calculator on the May 2027 AP Statistics exam?',
+    a: 'No. Beginning in May 2027, AP Statistics does not allow nongraphing handheld calculators, including the TI-30XS MultiView. You can use Bluebook’s built-in Desmos graphing calculator or bring an approved graphing calculator with statistical capabilities, such as the TI-84 Plus.',
+  },
+  {
+    q: 'Are CAS calculators like the TI-Nspire CX II CAS and TI-89 still allowed on AP Calculus?',
+    a: 'Yes, on calculator-required sections. Unlike the SAT Suite (which prohibits all CAS calculators), College Board lists approved CAS graphing models such as the TI-Nspire CX II CAS, TI-89 Titanium, HP Prime, and Casio fx-CG500 (without its stylus) on its approved graphing calculator list for AP Calculus AB, AP Calculus BC, AP Precalculus, AP Statistics, AP Chemistry, and AP Physics. Models with QWERTY keyboards such as the TI-92 and Voyage 200 remain prohibited. Verify your exact model number on AP Central before May.',
+  },
+  {
+    q: 'Why was my scientific or graphing calculator rejected in AP Economics or AP Business?',
+    a: 'AP Macroeconomics, AP Microeconomics, and AP Business with Personal Finance restrict handhelds to basic 4-function calculators (addition, subtraction, multiplication, division, square root, and percent). Scientific and graphing calculators are prohibited because of memory and formula storage.',
+  },
+  {
+    q: 'Do you have to clear your calculator memory before an AP exam?',
+    a: 'No. College Board does not require students to clear graphing calculator memories before or after AP Exams. However, bringing QWERTY keyboards, using wireless or Bluetooth communication, sharing a calculator, or attempting to remove exam content from the testing room is prohibited.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'AP Exam Calculator Policy by Course (2026–2027): Allowed Calculators & May 2027 Rule Changes',
+    description,
+    url: canonicalURL,
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    image: ['https://scientificcalc.org/images/guides/ap-2027-calculator-policy-shifts.svg'],
+    author: {
+      '@type': 'Organization',
+      name: 'Scientific Calculator Online',
+      url: 'https://scientificcalc.org/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Scientific Calculator Online',
+      url: 'https://scientificcalc.org/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://scientificcalc.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://scientificcalc.org/calculators/' },
+      { '@type': 'ListItem', position: 3, name: 'AP Exam Calculator Policy', item: canonicalURL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalURL={canonicalURL} jsonLd={jsonLd}>
+  <div class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <nav class="text-xs text-text-muted mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-text transition-colors">Home</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <a href="/calculators/" class="hover:text-text transition-colors">Calculators</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <span class="text-text">AP Exam Calculator Policy</span>
+    </nav>
+
+    <article class="seo-section space-y-10">
+      <header class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+          Updated for May 2027 AP Exams
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold leading-tight text-text">
+          AP Exam Calculator Policy by Course (2026–2027): Allowed Calculators &amp; May 2027 Rule Changes
+        </h1>
+
+        <!-- Quick Answer -->
+        <div class="bg-bg-card rounded-xl border border-primary/40 p-5 md:p-6 shadow-lg shadow-primary/5">
+          <p class="text-sm font-bold uppercase tracking-wide text-primary mb-3">
+            Quick Answer (May 2027 AP Exam Calculator Policy)
+          </p>
+          <ul class="space-y-2.5 text-sm md:text-base text-text-muted">
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">AP Biology &amp; AP Environmental Science (May 2027 change):</strong> Handheld <em>graphing</em> calculators (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-84</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-Nspire</code>) are <strong class="text-text">no longer allowed</strong>. Use Bluebook's built-in Desmos scientific calculator or bring a scientific (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-30XS</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-30X IIS</code>) or 4-function handheld.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">AP Statistics (May 2027 change):</strong> Non-graphing scientific calculators are <strong class="text-text">no longer allowed</strong>. Use Bluebook's built-in Desmos graphing calculator or bring an approved graphing handheld with statistical capabilities (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-84 Plus</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-Nspire</code>).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">AP Economics &amp; AP Business:</strong> AP Macroeconomics, Microeconomics, and Business with Personal Finance allow <strong class="text-text">4-function calculators only</strong> (scientific and graphing handhelds are prohibited).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">CAS exception:</strong> Approved CAS graphing models (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-Nspire CX II CAS</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-89 Titanium</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">HP Prime</code>) remain on the approved AP graphing list, even though they are banned on the SAT.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Answer-first block -->
+        <p class="text-base md:text-lg text-text-muted leading-relaxed">
+          The <strong class="text-text">AP Exam calculator policy</strong> sets course-specific rules across the 14 AP exams that permit calculators. For the May 2027 session, every calculator-enabled digital or hybrid AP exam embeds a matching Desmos calculator (4-function, scientific, or graphing) inside Bluebook, and students may also bring up to two permitted handheld calculators. Three courses change their handheld rules in May 2027: AP Biology and AP Environmental Science prohibit handheld graphing calculators, while AP Statistics prohibits non-graphing scientific calculators.
+        </p>
+      </header>
+
+      <!-- Section 1: Master Course Table -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">Which calculators can you use on each AP Exam in 2027?</h2>
+        <p class="text-text-muted leading-relaxed">
+          College Board permits calculators on 14 AP Exams in May 2027. On other AP Exams, including Computer Science A and Computer Science Principles, calculators are prohibited unless College Board has approved a four-function calculator accommodation. Check the <a href="https://apstudents.collegeboard.org/exam-policies-guidelines/calculator-policies" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">official AP calculator policy</a> for your exact model number.
+        </p>
+
+        <div class="overflow-x-auto bg-bg-card rounded-xl border border-border p-4">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-text">
+                <th class="text-left py-2.5 pr-3">AP Course (14 Total)</th>
+                <th class="text-left py-2.5 px-3">Permitted Handhelds (May 2027)</th>
+                <th class="text-left py-2.5 px-3">Bluebook Desmos</th>
+                <th class="text-left py-2.5 pl-3">Exam Sections</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Calculus AB &amp; BC (2)</td>
+                <td class="py-2.5 px-3">Approved graphing only (nongraphing prohibited)</td>
+                <td class="py-2.5 px-3">Graphing (required parts)</td>
+                <td class="py-2.5 pl-3">MCQ Part B &amp; FRQ Part A only</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Precalculus</td>
+                <td class="py-2.5 px-3">Approved graphing only (nongraphing prohibited)</td>
+                <td class="py-2.5 px-3">Graphing (required parts)</td>
+                <td class="py-2.5 pl-3">MCQ Part B &amp; FRQ Part A only</td>
+              </tr>
+              <tr class="border-b border-border/50 bg-amber-500/5">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Statistics <span class="text-amber-300 text-xs font-semibold">(2027 Update)</span></td>
+                <td class="py-2.5 px-3 text-amber-200">Graphing with stats only (nongraphing prohibited)</td>
+                <td class="py-2.5 px-3">Graphing</td>
+                <td class="py-2.5 pl-3">Expected on both MCQ &amp; FRQ</td>
+              </tr>
+              <tr class="border-b border-border/50 bg-amber-500/5">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Biology <span class="text-amber-300 text-xs font-semibold">(2027 Update)</span></td>
+                <td class="py-2.5 px-3 text-amber-200">4-function (with √) or scientific only (graphing prohibited)</td>
+                <td class="py-2.5 px-3">Scientific</td>
+                <td class="py-2.5 pl-3">Allowed on MCQ &amp; FRQ</td>
+              </tr>
+              <tr class="border-b border-border/50 bg-amber-500/5">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Environmental Science <span class="text-amber-300 text-xs font-semibold">(2027 Update)</span></td>
+                <td class="py-2.5 px-3 text-amber-200">4-function (with √) or scientific only (graphing prohibited)</td>
+                <td class="py-2.5 px-3">Scientific</td>
+                <td class="py-2.5 pl-3">Allowed on MCQ &amp; FRQ</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Chemistry</td>
+                <td class="py-2.5 px-3">Scientific or graphing (4-func allowed, not advised)</td>
+                <td class="py-2.5 px-3">Scientific + Graphing</td>
+                <td class="py-2.5 pl-3">Allowed on MCQ &amp; FRQ</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-3 font-medium text-text">AP Physics 1, 2, C: Mech, C: E&amp;M (4)</td>
+                <td class="py-2.5 px-3">4-function, scientific, or graphing</td>
+                <td class="py-2.5 px-3">Scientific + Graphing</td>
+                <td class="py-2.5 pl-3">Allowed on MCQ &amp; FRQ</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-medium text-text">AP Macroeconomics, AP Microeconomics &amp; AP Business with Personal Finance (3)</td>
+                <td class="py-2.5 px-3 text-red-300">4-function only (scientific &amp; graphing prohibited)</td>
+                <td class="py-2.5 px-3">4-Function</td>
+                <td class="py-2.5 pl-3">Allowed on MCQ &amp; FRQ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="bg-bg-card rounded-xl border border-border p-3">
+          <div class="overflow-x-auto rounded-lg">
+            <img
+              src="/images/guides/ap-2027-calculator-policy-shifts.svg"
+              alt="Four-tier breakdown of all 14 calculator-permitted May 2027 AP Exams including AP Biology, AP Environmental Science, AP Statistics, and AP Business with Personal Finance"
+              width="920"
+              height="440"
+              loading="lazy"
+              class="w-full min-w-[780px] h-auto"
+            />
+          </div>
+          <figcaption class="text-xs text-text-muted text-center mt-2">
+            Calculator options for all 14 AP Exams that permit them in May 2027.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 2: Deep Dive on May 2027 Changes -->
+      <section class="space-y-6">
+        <h2 class="text-2xl font-bold text-text">What changed in the May 2027 AP Biology and AP Statistics calculator rules?</h2>
+
+        <div class="bg-bg-card rounded-xl border border-border p-6 space-y-3">
+          <h3 class="text-xl font-semibold text-text">1. AP Biology and AP Environmental Science dropped handheld graphing units</h3>
+          <p class="text-text-muted leading-relaxed">
+            In earlier exam cycles, students routinely carried their math-class TI-84 Plus into AP Biology to compute chi-square totals, Hardy-Weinberg allele frequencies, or Simpson's diversity index. Starting in May 2027, handheld graphing calculators are not allowed on AP Biology or AP Environmental Science desks.
+          </p>
+          <p class="text-text-muted leading-relaxed">
+            For AP Biology or AP Environmental Science, you can bring a physical TI-30XS MultiView or TI-30X IIS, or use the scientific calculator built into Bluebook. Before exam day, practice exponents, natural logarithms (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">ln</code> for population growth <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">N = N₀e^(rt)</code>), and fractions with our <a href="/" class="text-primary font-medium hover:underline">TI-30XS MultiView simulator</a> or <a href="/ti-30xiis/" class="text-primary font-medium hover:underline">TI-30X IIS simulator</a>. Neither website is available during the exam. If you are choosing between models to buy, see our <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="text-primary font-medium hover:underline">TI-30 calculator comparison</a>.
+          </p>
+        </div>
+
+        <div class="bg-bg-card rounded-xl border border-border p-6 space-y-3">
+          <h3 class="text-xl font-semibold text-text">2. AP Statistics prohibited nongraphing scientific calculators</h3>
+          <p class="text-text-muted leading-relaxed">
+            AP Statistics moved in the opposite direction as it transitions to a fully digital exam in May 2027. Even though scientific calculators like the TI-30XS compute summary means, standard deviations, and linear regressions, they lack probability distribution menus (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">normalcdf</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">invNorm</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">binompdf</code>) and inference tests. For May 2027, College Board prohibits nongraphing handhelds on AP Statistics altogether.
+          </p>
+          <p class="text-text-muted leading-relaxed">
+            Use Bluebook's Desmos graphing calculator or bring an approved graphing handheld with statistical capabilities. Before exam day, our <a href="/ti-84/" class="text-primary font-medium hover:underline">TI-84 practice calculator</a> and <a href="/ti-83/" class="text-primary font-medium hover:underline">TI-83 Plus simulator</a> can calculate one-variable summary statistics and two-variable linear regression (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">y = a + bx</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">r</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">r²</code>), and you can enter the fitted line in <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">Y=</code> to graph it. These browser tools do not generate residual plots or provide the full AP Statistics distribution menus.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: CAS Calculators & Calculus Rules -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">Which AP exams allow CAS calculators like the TI-Nspire CX II CAS or TI-89?</h2>
+        <p class="text-text-muted leading-relaxed">
+          Students taking both the SAT and AP Calculus in the same school year face a split rule: College Board prohibits CAS calculators across the SAT Suite, yet <strong class="text-text">lists approved CAS graphing models on its approved graphing calculator table for AP Calculus AB, AP Calculus BC, AP Precalculus, AP Statistics, AP Chemistry, and AP Physics</strong>. The HP Prime and Casio fx-CG500 also appear on College Board's AP graphing calculator list (leave the fx-CG500 stylus at home), whereas QWERTY models like the TI-92 and Voyage 200 remain prohibited.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          AP Calculus AB, AP Calculus BC, and AP Precalculus allow graphing calculators on multiple-choice Part B and free-response Part A; put your handheld away for multiple-choice Part A and free-response Part B. A physical TI-Nspire CX II CAS or TI-89 Titanium can be used on those calculator-active portions, though neither is allowed on the SAT (see our <a href="/guides/sat-act-calculator-policy/" class="text-primary font-medium hover:underline">2026–2027 SAT &amp; ACT calculator policy guide</a>, or review numerical expressions on our <a href="/ti-nspire/" class="text-primary font-medium hover:underline">TI-Nspire practice calculator</a>).
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          A scientific calculator cannot serve as your backup unit on AP Calculus or AP Precalculus. For AP Calculus, your graphing handheld needs four capabilities: plot the graph of a function within an arbitrary viewing window, find zeros of functions, numerically calculate the derivative of a function, and numerically calculate the value of a definite integral. For AP Precalculus, check the <a href="https://apcentral.collegeboard.org/courses/ap-precalculus/exam/graphing-calculators" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">course-specific AP Precalculus calculator requirements</a>, which include regression models and residual plots rather than calculus derivatives and integrals. Bluebook provides a built-in graphing calculator during the required parts of both exams.
+        </p>
+      </section>
+
+      <!-- Section 4: Exam-Week Bag Packing Strategy -->
+      <section class="bg-bg-card rounded-xl border border-border p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-text">Which calculator should you pack for each AP Exam?</h2>
+        <ul class="space-y-2.5 text-sm md:text-base text-text-muted">
+          <li>
+            <strong class="text-text">Calc / Precalc / Stats + Bio / Enviro Sci schedule:</strong> Pack your approved graphing calculator for Calculus, Precalculus, and Statistics days, and pack a scientific calculator (such as a TI-30XS MultiView) for AP Biology or Environmental Science day.
+          </li>
+          <li>
+            <strong class="text-text">Macro / Micro Economics or AP Business day:</strong> Leave both your graphing calculator and your scientific calculator in your bag. Bring a basic four-function calculator (addition, subtraction, multiplication, division, square root, and percent, with zero formula storage), or use Bluebook's on-screen four-function calculator.
+          </li>
+          <li>
+            <strong class="text-text">Two-handheld allowance &amp; memory rules:</strong> You may bring up to two permitted handheld calculators, and you do not need to erase their memory before or after the exam. Do not share a calculator or use its memory to take exam content out of the testing room; attempting to remove exam content can result in score cancellation.
+          </li>
+        </ul>
+        <p class="text-xs text-text-muted/80 pt-2 border-t border-border">
+          <strong>Practice only:</strong> You cannot open <code class="bg-bg px-1 rounded">scientificcalc.org</code> during an AP Exam. Our browser calculators use independently written software and simplified 40-key keypads that support basic statistics and function plotting on selected models. For symbolic algebra or distribution commands such as <code class="bg-bg px-1 rounded">normalcdf</code>, practice on your exam-approved device or Bluebook previews. This site is not affiliated with College Board, Desmos, or Texas Instruments.
+        </p>
+      </section>
+
+      <AdSlot position="faq" />
+
+      <!-- Section 5: FAQs -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">What else should you know about AP calculator rules?</h2>
+        <div class="space-y-3">
+          {faqs.map(({ q, a }, idx) => (
+            <details class="bg-bg-card rounded-xl border border-border p-5 group" open={idx === 0}>
+              <summary class="cursor-pointer font-medium list-none flex justify-between items-center text-text">
+                <span>{q}</span>
+                <span class="text-text-muted group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="mt-3 text-text-muted text-sm leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

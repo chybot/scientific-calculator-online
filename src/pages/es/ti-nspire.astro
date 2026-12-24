@@ -41,7 +41,7 @@ const jsonLd = [
     inLanguage: 'es',
     mainEntity: [
       { '@type': 'Question', name: '¿Existe una calculadora TI-Nspire en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Este simulador gratuito de TI-Nspire CX funciona en tu navegador — sin descarga. Soporta los flujos científicos, trigonométricos y estadísticos que necesitas para cálculo, estadística, IB Math y la preparación del SAT. Nota: Es un simulador desarrollado independientemente, no un producto oficial de Texas Instruments, y no incluye el sistema de documentos del TI-Nspire OS físico.' } },
-      { '@type': 'Question', name: '¿Cuál es la diferencia entre la TI-Nspire CX II y la CX II CAS?', acceptedAnswer: { '@type': 'Answer', text: 'La versión CAS (sistema de álgebra computacional) puede resolver ecuaciones de forma simbólica (factorizar, expandir, resolver, integrales simbólicas). La versión no CAS es solo numérica. La CAS no está permitida en el ACT, pero sí en el SAT y los exámenes AP.' } },
+      { '@type': 'Question', name: '¿Cuál es la diferencia entre la TI-Nspire CX II y la CX II CAS?', acceptedAnswer: { '@type': 'Answer', text: 'La versión CAS (sistema de álgebra computacional) resuelve ecuaciones de forma simbólica (factorizar, expandir, integrales simbólicas), mientras que la versión no CAS es solo numérica. La versión CAS está prohibida tanto en el SAT/PSAT como en el ACT, aunque sigue permitida en asignaturas AP compatibles como AP Calculus y AP Precalculus.' } },
       { '@type': 'Question', name: '¿Funciona este simulador en mi teléfono?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El simulador es totalmente responsive y funciona en iPhone, Android, iPad, Chromebook y todos los navegadores de escritorio.' } },
     ],
   },
@@ -134,8 +134,8 @@ const jsonLd = [
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-Nspire CX II CAS</h3>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">TI-Nspire CX II</strong> — solo numérica. Permitida en el SAT, ACT, AP e IB. La elección de la mayoría de institutos.</li>
-          <li><strong class="text-text">TI-Nspire CX II CAS</strong> — añade álgebra simbólica (factorizar, expandir, resolver, integrales simbólicas). Permitida en el SAT y AP. <strong>No</strong> permitida en el ACT.</li>
+          <li><strong class="text-text">TI-Nspire CX II</strong> — solo numérica. Permitida en el SAT, PSAT, ACT (Matemáticas), AP Calculus, AP Statistics e IB (con modo Press-to-Test).</li>
+          <li><strong class="text-text">TI-Nspire CX II CAS</strong> — añade álgebra simbólica (factorizar, expandir, resolver, integrales simbólicas). <strong>Prohibida tanto en el SAT/PSAT como en el ACT</strong>, aunque sigue permitida en exámenes AP compatibles como AP Calculus y AP Precalculus.</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-84 Plus</h3>
@@ -179,7 +179,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Cuál es la diferencia entre la CX II y la CX II CAS?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La versión CAS resuelve ecuaciones de forma simbólica (factorizar, expandir, integrales simbólicas); la no CAS es solo numérica. La CAS no está permitida en el ACT, pero sí en el SAT y los exámenes AP.</p>
+          <p class="mt-3 text-text-muted text-sm">La versión CAS resuelve ecuaciones de forma simbólica (factorizar, expandir, integrales simbólicas); la no CAS es solo numérica. La versión CAS está prohibida tanto en el SAT/PSAT como en el ACT, pero sigue permitida en exámenes AP compatibles como AP Calculus.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Funciona en mi teléfono?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

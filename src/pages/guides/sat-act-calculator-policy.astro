@@ -1,0 +1,325 @@
+---
+import AdSlot from '../../components/AdSlot.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'SAT & ACT Calculator Policy (2026–2027): Allowed Models';
+const description =
+  'Updated 2026–2027 SAT, PSAT, and ACT calculator rules: CAS restrictions (TI-Nspire CAS, TI-89), permitted TI-84 & TI-30 models, and Bluebook vs ACT Desmos.';
+const canonicalURL = 'https://scientificcalc.org/guides/sat-act-calculator-policy/';
+
+const faqs = [
+  {
+    q: 'Is the TI-Nspire CX II CAS allowed on the SAT in 2026 and 2027?',
+    a: 'No. College Board prohibits calculators with built-in Computer Algebra System (CAS) functionality across the SAT Suite (SAT, PSAT/NMSQT, PSAT 10, and PSAT 8/9), and ACT enforces the same CAS ban. Both the TI-Nspire CX II CAS and TI-89 are prohibited. Non-CAS TI-Nspire models, including the CX and CX II, are permitted subject to the document and program cleanup rules.',
+  },
+  {
+    q: 'Is the TI-84 Plus CE allowed on both the SAT and ACT?',
+    a: 'Yes. Every non-CAS model in the TI-84 Plus family (TI-84 Plus, Silver Edition, C Silver Edition, TI-84 Plus CE, and TI-83 Plus) is permitted on the Digital SAT Math section and the ACT Mathematics section. Before testing, delete all stored documents, remove algebra-solving programs for the SAT Suite, and remove any programs with CAS functionality for the ACT.',
+  },
+  {
+    q: 'Can you use a calculator on the ACT Science section?',
+    a: 'No. Calculators are permitted only on the ACT Mathematics test. Handheld and on-screen calculators remain prohibited across ACT English, Reading, and Science.',
+  },
+  {
+    q: 'Does the paper ACT include Desmos?',
+    a: 'No. Only students taking the online (digital) ACT have access to the built-in Desmos graphing calculator during the Math section. If you take the paper ACT without bringing a permitted handheld calculator, you must work out calculations in your test booklet because separate scratch paper is not allowed.',
+  },
+  {
+    q: 'Are TI-30XS MultiView and TI-30X IIS scientific calculators allowed on the SAT and ACT?',
+    a: 'Yes. Non-graphing scientific calculators such as the TI-30XS MultiView, TI-30X IIS, and TI-30XA are permitted on both the SAT Suite and ACT Math. On the Digital SAT, pairing a familiar scientific handheld with the built-in Bluebook Desmos grapher covers both arithmetic and curve intersections.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'SAT & ACT Calculator Policy (2026–2027): Allowed Models, CAS Rules & Built-In Desmos',
+    description,
+    url: canonicalURL,
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    image: ['https://scientificcalc.org/images/guides/sat-vs-act-calculator-matrix.svg'],
+    author: {
+      '@type': 'Organization',
+      name: 'Scientific Calculator Online',
+      url: 'https://scientificcalc.org/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Scientific Calculator Online',
+      url: 'https://scientificcalc.org/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://scientificcalc.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://scientificcalc.org/calculators/' },
+      { '@type': 'ListItem', position: 3, name: 'SAT & ACT Calculator Policy', item: canonicalURL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalURL={canonicalURL} jsonLd={jsonLd}>
+  <div class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <nav class="text-xs text-text-muted mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-text transition-colors">Home</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <a href="/calculators/" class="hover:text-text transition-colors">Calculators</a>
+      <span class="mx-1.5 opacity-50">/</span>
+      <span class="text-text">SAT &amp; ACT Calculator Policy</span>
+    </nav>
+
+    <article class="seo-section space-y-10">
+      <header class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-semibold">
+          2026–2027 Exam Policy Guide
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold leading-tight text-text">
+          SAT &amp; ACT Calculator Policy (2026–2027): Allowed Models, CAS Rules &amp; Built-In Desmos
+        </h1>
+
+        <!-- Quick answer -->
+        <div class="bg-bg-card rounded-xl border border-primary/40 p-5 md:p-6 shadow-lg shadow-primary/5">
+          <p class="text-sm font-bold uppercase tracking-wide text-primary mb-3">
+            Quick Answer (2026–2027 SAT &amp; ACT Calculator Policy)
+          </p>
+          <ul class="space-y-2.5 text-sm md:text-base text-text-muted">
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">CAS calculators are banned on both tests:</strong> College Board prohibits all built-in CAS handhelds (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-Nspire CX II CAS</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-89</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">HP Prime</code>, Casio <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">fx-CG500</code> and <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">ClassPad</code>) across the SAT Suite, matching ACT's CAS ban.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">Permitted handhelds for both exams:</strong> Non-CAS graphing models (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-84 Plus CE</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-84 Plus</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-83 Plus</code>, non-CAS <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-Nspire CX II</code>) and scientific models (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-30XS MultiView</code>, <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">TI-30X IIS</code>), provided stored documents and prohibited programs are cleared.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="check-bullet mt-1" aria-hidden="true">✓</span>
+              <span><strong class="text-text">When Desmos is available:</strong> Every Digital SAT and PSAT student gets Bluebook Desmos (graphing + scientific) across all Math questions. Online ACT students get an ACT-configured Desmos grapher on Math only, while <strong class="text-text">paper ACT test-takers get no on-screen calculator</strong>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Answer-first block -->
+        <p class="text-base md:text-lg text-text-muted leading-relaxed">
+          Under the 2026–2027 <strong class="text-text">SAT and ACT calculator policy</strong>, both testing boards allow non-CAS graphing, scientific, and four-function handhelds during math sections and prohibit every Computer Algebra System (CAS) calculator. Digital SAT and PSAT students can use Bluebook's built-in Desmos calculator on every math question, whereas ACT restricts calculator use to the Mathematics section (prohibiting calculators on ACT Science) and only provides Desmos on digital administrations.
+        </p>
+      </header>
+
+      <!-- Section 1: The SAT CAS Ban -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">Why did older SAT calculator lists stop working?</h2>
+        <p class="text-text-muted leading-relaxed">
+          Older test-prep books taught a split rule: CAS calculators were banned on the ACT, yet permitted on the SAT.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          College Board now prohibits calculators with built-in CAS functionality across the entire SAT Suite, covering the SAT, PSAT/NMSQT, PSAT 10, and PSAT 8/9. Rather than maintaining a model-by-model whitelist, SAT Suite rules require students to verify that their device has zero prohibited features (such as symbolic algebra manipulation, QWERTY letter keys, wireless communication, or paper tape) and no stored documents or equation-solving programs.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          Compare your full model name against both boards' prohibited lists before test week. Non-CAS <strong class="text-text">TI-Nspire CX</strong> and <strong class="text-text">TI-Nspire CX II</strong> handhelds remain permitted once stored documents are deleted, whereas the <strong class="text-text">TI-Nspire CX II CAS</strong>, <strong class="text-text">TI-89 Titanium</strong>, <strong class="text-text">HP Prime</strong>, and <strong class="text-text">Casio fx-CG500 PRIZM CAS</strong> are prohibited even if you avoid using CAS commands. Save those CAS models for eligible AP math courses (see our <a href="/guides/ap-exam-calculator-policy/" class="text-primary font-medium hover:underline">2026–2027 AP Exam calculator policy by course</a>) and bring a non-CAS unit for SAT or ACT day.
+        </p>
+
+        <figure class="bg-bg-card rounded-xl border border-border p-3">
+          <div class="overflow-x-auto rounded-lg">
+            <img
+              src="/images/guides/sat-vs-act-calculator-matrix.svg"
+              alt="2026-2027 SAT, PSAT, Online ACT, and Paper ACT calculator eligibility matrix comparing Desmos, non-CAS graphing, CAS graphing, and scientific models"
+              width="920"
+              height="440"
+              loading="lazy"
+              class="w-full min-w-[780px] h-auto"
+            />
+          </div>
+          <figcaption class="text-xs text-text-muted text-center mt-2">
+            Side-by-side 2026–2027 calculator rules across Digital SAT/PSAT (Bluebook), Online ACT, and Paper ACT.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 2: Model-by-Model Lookup Table -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">Which handheld calculators are allowed on the SAT and ACT?</h2>
+        <p class="text-text-muted leading-relaxed">
+          Compare common Texas Instruments, Casio, and HP handhelds against the official <a href="https://satsuite.collegeboard.org/sat/what-to-bring-do/calculator-policy" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">College Board SAT Suite Calculator Policy</a> and <a href="https://www.act.org/content/act/en/products-and-services/the-act/test-day/calculator-policy.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">ACT Calculator Policy</a>:
+        </p>
+
+        <div class="overflow-x-auto bg-bg-card rounded-xl border border-border p-4">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-border text-text">
+                <th class="text-left py-2.5 pr-4">Calculator Model</th>
+                <th class="text-left py-2.5 px-3">Type</th>
+                <th class="text-left py-2.5 px-3">SAT &amp; PSAT</th>
+                <th class="text-left py-2.5 px-3">ACT Math</th>
+                <th class="text-left py-2.5 pl-3">Practice Tools</th>
+              </tr>
+            </thead>
+            <tbody class="text-text-muted">
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-84 Plus / Silver Edition / CE</td>
+                <td class="py-2.5 px-3">Graphing (non-CAS)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 pl-3"><a href="/ti-84/" class="text-primary hover:underline">TI-84 online simulator</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-83 Plus</td>
+                <td class="py-2.5 px-3">Graphing (non-CAS)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 pl-3"><a href="/ti-83/" class="text-primary hover:underline">TI-83 Plus simulator</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-Nspire CX / CX II (non-CAS)</td>
+                <td class="py-2.5 px-3">Graphing (non-CAS)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 pl-3"><a href="/ti-nspire/" class="text-primary hover:underline">TI-Nspire practice calculator</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-Nspire CAS / CX CAS / CX II CAS</td>
+                <td class="py-2.5 px-3">Graphing (CAS)</td>
+                <td class="py-2.5 px-3 text-red-400 font-semibold">Banned</td>
+                <td class="py-2.5 px-3 text-red-400 font-semibold">Banned</td>
+                <td class="py-2.5 pl-3 text-xs">Switch to non-CAS</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-89 / TI-89 Titanium / TI-92 / Voyage 200</td>
+                <td class="py-2.5 px-3">Graphing (CAS)</td>
+                <td class="py-2.5 px-3 text-red-400 font-semibold">Banned</td>
+                <td class="py-2.5 px-3 text-red-400 font-semibold">Banned</td>
+                <td class="py-2.5 pl-3 text-xs">Switch to TI-84 Plus</td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-30XS MultiView</td>
+                <td class="py-2.5 px-3">Scientific (4-line)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed</td>
+                <td class="py-2.5 pl-3"><a href="/" class="text-primary hover:underline">TI-30XS scientific calculator</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">TI-30X IIS &amp; TI-30XA</td>
+                <td class="py-2.5 px-3">Scientific (2-line / 1-line)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed</td>
+                <td class="py-2.5 pl-3"><a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="text-primary hover:underline">Compare TI-30 models</a></td>
+              </tr>
+              <tr class="border-b border-border/50">
+                <td class="py-2.5 pr-4 font-medium text-text">Casio fx-9750GIII / fx-CG50 PRIZM</td>
+                <td class="py-2.5 px-3">Graphing (non-CAS)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-semibold">Allowed*</td>
+                <td class="py-2.5 pl-3 text-xs">Non-CAS graphing</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-text">HP Prime / HP 48GII / Casio ClassPad &amp; fx-CG500</td>
+                <td class="py-2.5 px-3">CAS / Stylus</td>
+                <td class="py-2.5 px-3 text-red-400 font-semibold">Banned</td>
+                <td class="py-2.5 px-3 text-red-400 font-semibold">Banned</td>
+                <td class="py-2.5 pl-3 text-xs">Built-in CAS prohibited</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-xs text-text-muted space-y-2">
+          <p>
+            <strong class="text-text">*SAT and PSAT preparation rules:</strong> Delete all stored documents and remove programs that solve equations or perform other algebra operations. Turn off sound and keep the slide cover under your desk. Calculators that use paper tape, external power cords, wireless hardware, stylus/pen input, or QWERTY keyboards are prohibited.
+          </p>
+          <p>
+            <strong class="text-text">*ACT preparation rules:</strong> Delete all stored documents and remove programs with CAS functionality. Remove paper tape and power cords, turn off sound, and cover any infrared data port with heavy opaque material. (The Sharp EL-9600 is an explicit exception to ACT's pen-input restriction.)
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Bluebook Desmos vs Online ACT Desmos -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">How does Bluebook Desmos differ from the online ACT Desmos?</h2>
+        <p class="text-text-muted leading-relaxed">
+          Students who practice on <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">desmos.com</code> should check three exam-day differences between the SAT and ACT testing platforms:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-bg-card rounded-xl border border-border p-5 space-y-2">
+            <h3 class="text-base font-semibold text-text">1. Does the paper ACT include Desmos?</h3>
+            <p class="text-sm text-text-muted leading-relaxed">
+              The paper ACT has no built-in calculator. Bring a permitted handheld if you plan to use one. Otherwise, do your calculations directly in the test booklet, because separate scratch paper is not allowed on the paper ACT.
+            </p>
+          </div>
+
+          <div class="bg-bg-card rounded-xl border border-border p-5 space-y-2">
+            <h3 class="text-base font-semibold text-text">2. Default angle units &amp; locked functions</h3>
+            <p class="text-sm text-text-muted leading-relaxed">
+              Public web Desmos opens in radians. In contrast, the <a href="https://www.desmos.com/static-assets/assessment-pdfs/ACT_Desmos_Calculator.pdf" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">ACT version of Desmos</a> opens in <strong class="text-text">degrees</strong> and disables images, folders, notes, audio tone, and selected functions (<code class="bg-bg px-1 rounded text-xs">csc</code>, <code class="bg-bg px-1 rounded text-xs">sec</code>, <code class="bg-bg px-1 rounded text-xs">cot</code>, their inverses/hyperbolics, <code class="bg-bg px-1 rounded text-xs">mad</code>, <code class="bg-bg px-1 rounded text-xs">cov</code>, and <code class="bg-bg px-1 rounded text-xs">covp</code>). Check the wrench icon before evaluating trig expressions.
+            </p>
+          </div>
+
+          <div class="bg-bg-card rounded-xl border border-border p-5 space-y-2">
+            <h3 class="text-base font-semibold text-text">3. Section boundaries</h3>
+            <p class="text-sm text-text-muted leading-relaxed">
+              Digital SAT allows calculators across every Math question in both modules. ACT permits calculators on the Mathematics section only; your handheld must stay off your desk during English, Reading, and Science.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Why bring a handheld when Desmos is built in? -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">Should you still bring a physical calculator to the Digital SAT?</h2>
+        <p class="text-text-muted leading-relaxed">
+          Bring a permitted handheld if you already know its keys and prefer physical buttons for quick arithmetic.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          On a smaller laptop screen, opening the floating Desmos panel inside Bluebook can cover part of a geometry diagram or data table. Try a timed Bluebook practice set both ways: if you keep dragging or minimizing the calculator window to re-read the prompt, keeping a TI-84 Plus or TI-30XS MultiView next to your mouse lets you punch fractions, combinations (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">nCr</code>), or percent changes on hardware while saving Desmos for systems of equations and parabola intersections.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          Want to practice deciding when to graph versus when to type arithmetic? Use our browser <a href="/graphing-calculator/" class="text-primary font-medium hover:underline">2D Y= graphing calculator</a> to visualize two-curve intersections, or practice fraction and trig expressions on our keypad simulators during homework review.
+        </p>
+      </section>
+
+      <!-- Section 5: Pre-Exam Checklist & Simulator Disclaimer -->
+      <section class="bg-bg-card rounded-xl border border-border p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-text">What should you check the night before the SAT or ACT?</h2>
+        <ol class="list-decimal pl-6 space-y-2 text-sm md:text-base text-text-muted">
+          <li><strong class="text-text">Check the exact model:</strong> Compare the full model name against both exam boards' prohibited lists. The HP Prime and Casio fx-CG500 are prohibited on SAT and ACT, even if you avoid CAS commands or leave the stylus at home.</li>
+          <li><strong class="text-text">Clear stored documents and restricted programs:</strong> Delete all stored documents before either test. Remove equation-solving and algebra programs for the SAT Suite, and remove any programs with CAS functionality for the ACT.</li>
+          <li><strong class="text-text">Swap or charge batteries:</strong> Install fresh AAA batteries in a TI-84 Plus / TI-83 Plus, or charge a TI-84 Plus CE / TI-Nspire CX II fully (power cords cannot be plugged in during testing).</li>
+          <li><strong class="text-text">Check angle mode:</strong> Practice switching between <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">DEG</code> and <code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">RAD</code> on both your handheld (<code class="bg-bg px-1.5 py-0.5 rounded text-xs border border-border">MODE</code> key) and Desmos.</li>
+        </ol>
+        <p class="text-xs text-text-muted/80 pt-2 border-t border-border">
+          <strong>Practice only:</strong> External websites and smartphones are prohibited inside live SAT, PSAT, and ACT testing rooms. The calculators on <code class="bg-bg px-1 rounded">scientificcalc.org</code> use independently written software and simplified 40-key browser layouts without manufacturer ROMs or firmware, and are not affiliated with College Board, ACT, Inc., Desmos, or Texas Instruments. Confirm current rules on your official admission ticket before test day.
+        </p>
+      </section>
+
+      <AdSlot position="faq" />
+
+      <!-- Section 6: FAQs -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-text">What else should you know about SAT and ACT calculators?</h2>
+        <div class="space-y-3">
+          {faqs.map(({ q, a }, idx) => (
+            <details class="bg-bg-card rounded-xl border border-border p-5 group" open={idx === 0}>
+              <summary class="cursor-pointer font-medium list-none flex justify-between items-center text-text">
+                <span>{q}</span>
+                <span class="text-text-muted group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="mt-3 text-text-muted text-sm leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

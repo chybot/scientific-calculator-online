@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="title desc">
+  <title id="title">2026-2027 SAT, PSAT, Online ACT, and Paper ACT Calculator Rules Matrix</title>
+  <desc id="desc">Comparison matrix showing built-in Desmos availability and handheld rules for non-CAS graphing, CAS graphing, and scientific calculators across Digital SAT/PSAT, Online ACT, and Paper ACT.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 12; }
+      .hdr { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #f1f5f9; font-weight: 700; }
+      .sub { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #94a3b8; font-size: 12px; }
+      .colhdr { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #e2e8f0; font-size: 13px; font-weight: 700; }
+      .rowlbl { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #f8fafc; font-size: 13px; font-weight: 600; }
+      .rowsub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #94a3b8; font-size: 11px; }
+      .ok-box { fill: #064e3b; stroke: #10b981; stroke-width: 1; rx: 6; }
+      .ok-txt { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #6ee7b7; font-size: 11.5px; font-weight: 700; }
+      .no-box { fill: #7f1d1d; stroke: #ef4444; stroke-width: 1; rx: 6; }
+      .no-txt { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #fca5a5; font-size: 11.5px; font-weight: 700; }
+      .warn-box { fill: #78350f; stroke: #f59e0b; stroke-width: 1; rx: 6; }
+      .warn-txt { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #fcd34d; font-size: 11.5px; font-weight: 700; }
+      .line { stroke: #334155; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="920" height="440" rx="16" class="bg" />
+  <text x="460" y="34" text-anchor="middle" class="hdr" font-size="18">SAT, PSAT &amp; ACT Calculator Eligibility Matrix (2026–2027)</text>
+  <text x="460" y="54" text-anchor="middle" class="sub">Reflects current SAT Suite CAS prohibition and ACT Math-only testing rules</text>
+
+  <rect x="24" y="72" width="872" height="344" class="card" />
+
+  <!-- Table Header -->
+  <text x="44" y="104" class="colhdr">Calculator / Feature</text>
+  <text x="415" y="104" text-anchor="middle" class="colhdr">Digital SAT &amp; PSAT</text>
+  <text x="605" y="104" text-anchor="middle" class="colhdr">Online ACT (Math)</text>
+  <text x="790" y="104" text-anchor="middle" class="colhdr">Paper ACT (Math)</text>
+  <line x1="24" y1="118" x2="896" y2="118" class="line" />
+
+  <!-- Row 1: Built-in Desmos -->
+  <text x="44" y="146" class="rowlbl">Built-in On-Screen Desmos</text>
+  <text x="44" y="163" class="rowsub">Inside official exam software</text>
+  <rect x="335" y="132" width="160" height="34" class="ok-box" />
+  <text x="415" y="153" text-anchor="middle" class="ok-txt">Yes (Graph + Sci)</text>
+  <rect x="525" y="132" width="160" height="34" class="warn-box" />
+  <text x="605" y="153" text-anchor="middle" class="warn-txt">Yes (DEG default)</text>
+  <rect x="710" y="132" width="160" height="34" class="no-box" />
+  <text x="790" y="153" text-anchor="middle" class="no-txt">No (Bring Handheld)</text>
+  <line x1="24" y1="178" x2="896" y2="178" class="line" />
+
+  <!-- Row 2: Non-CAS Graphing -->
+  <text x="44" y="206" class="rowlbl">Non-CAS Graphing Handhelds</text>
+  <text x="44" y="223" class="rowsub">TI-84 Plus CE, TI-83 Plus, Nspire CX II</text>
+  <rect x="335" y="192" width="160" height="34" class="ok-box" />
+  <text x="415" y="213" text-anchor="middle" class="ok-txt">Allowed* (All Math)</text>
+  <rect x="525" y="192" width="160" height="34" class="ok-box" />
+  <text x="605" y="213" text-anchor="middle" class="ok-txt">Allowed* (Math Only)</text>
+  <rect x="710" y="192" width="160" height="34" class="ok-box" />
+  <text x="790" y="213" text-anchor="middle" class="ok-txt">Allowed* (Math Only)</text>
+  <line x1="24" y1="238" x2="896" y2="238" class="line" />
+
+  <!-- Row 3: CAS Graphing -->
+  <text x="44" y="266" class="rowlbl">CAS Graphing Handhelds</text>
+  <text x="44" y="283" class="rowsub">Nspire CX II CAS, TI-89, HP Prime</text>
+  <rect x="335" y="252" width="160" height="34" class="no-box" />
+  <text x="415" y="273" text-anchor="middle" class="no-txt">BANNED</text>
+  <rect x="525" y="252" width="160" height="34" class="no-box" />
+  <text x="605" y="273" text-anchor="middle" class="no-txt">BANNED</text>
+  <rect x="710" y="252" width="160" height="34" class="no-box" />
+  <text x="790" y="273" text-anchor="middle" class="no-txt">BANNED</text>
+  <line x1="24" y1="298" x2="896" y2="298" class="line" />
+
+  <!-- Row 4: Scientific -->
+  <text x="44" y="326" class="rowlbl">Scientific Handhelds</text>
+  <text x="44" y="343" class="rowsub">TI-30XS MultiView, TI-30X IIS, TI-30XA</text>
+  <rect x="335" y="312" width="160" height="34" class="ok-box" />
+  <text x="415" y="333" text-anchor="middle" class="ok-txt">Allowed (All Math)</text>
+  <rect x="525" y="312" width="160" height="34" class="ok-box" />
+  <text x="605" y="333" text-anchor="middle" class="ok-txt">Allowed (Math Only)</text>
+  <rect x="710" y="312" width="160" height="34" class="ok-box" />
+  <text x="790" y="333" text-anchor="middle" class="ok-txt">Allowed (Math Only)</text>
+  <line x1="24" y1="358" x2="896" y2="358" class="line" />
+
+  <!-- Row 5: Non-Math Sections -->
+  <text x="44" y="386" class="rowlbl">Non-Math Sections</text>
+  <text x="44" y="403" class="rowsub">SAT Reading/Writing; ACT incl. Science</text>
+  <rect x="335" y="370" width="160" height="34" class="no-box" />
+  <text x="415" y="391" text-anchor="middle" class="no-txt">No Calculator</text>
+  <rect x="525" y="370" width="160" height="34" class="no-box" />
+  <text x="605" y="391" text-anchor="middle" class="no-txt">No (Banned on Sci)</text>
+  <rect x="710" y="370" width="160" height="34" class="no-box" />
+  <text x="790" y="391" text-anchor="middle" class="no-txt">No (Banned on Sci)</text>
+</svg>

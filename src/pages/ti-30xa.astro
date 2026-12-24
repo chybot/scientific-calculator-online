@@ -51,12 +51,12 @@ const jsonLd = [
       {
         '@type': 'Question',
         name: 'What is the difference between the TI-30XA and the TI-30XS MultiView?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The TI-30XA has a single-line display, 1-variable statistics, and uses the a b/c fraction-entry method. The TI-30XS MultiView shows up to four lines, adds 2-variable statistics and an (x, y) table, and renders fractions and exponents in natural textbook form (MathPrint). Note that the GED exam only permits the TI-30XS MultiView, while the TI-30XA is widely approved on the SAT, ACT, and AP exams.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'The TI-30XA has a single-line display, 1-variable statistics, and uses the a b/c fraction-entry method. The TI-30XS MultiView shows up to four lines, adds 2-variable statistics and an (x, y) table, and renders fractions and exponents in natural textbook form (MathPrint). In-person GED testing only permits the TI-30XS MultiView, while the TI-30XA is permitted on the SAT, PSAT, ACT Math, and eligible AP science exams (AP Biology, Chemistry, Physics).' },
       },
       {
         '@type': 'Question',
         name: 'Is the TI-30XA allowed on the SAT, ACT or GED?',
-        acceptedAnswer: { '@type': 'Answer', text: 'The physical TI-30XA is approved for the SAT, ACT, PSAT, AP exams, and many state standardized tests. However, the GED exam strictly requires the TI-30XS MultiView and does not permit the TI-30XA. Always bring an approved physical calculator on test day, as browser simulators are for practice only.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'For the SAT, PSAT, online ACT Math, and eligible AP science exams (AP Biology, Environmental Science, Chemistry, and Physics), you can use the testing platform’s built-in calculator or bring a permitted handheld such as the physical TI-30XA (paper ACT has no on-screen calculator, and AP Calculus, Precalculus, and May 2027 AP Statistics require graphing calculators). For in-person GED testing, only the TI-30XS MultiView handheld is permitted. External websites are never permitted during live exams.' },
       },
       {
         '@type': 'Question',
@@ -124,7 +124,7 @@ const jsonLd = [
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Scientific notation (EE)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> 1-Var Statistics</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Memory STO / RCL</li>
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> SAT / ACT / AP approved (physical)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> SAT / ACT / AP Science permitted (physical)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Mobile + keyboard input</li>
           </ul>
         </div>
@@ -156,7 +156,7 @@ const jsonLd = [
         <p>
           The <strong class="text-text">TI-30XA</strong> is Texas Instruments' classic single-line scientific calculator, sold since
           1996. It's a <strong class="text-text">classroom standard</strong> across the US: low price (around $10-15), durable,
-          long battery life, and approved on major standardized tests including the SAT, ACT, PSAT, and AP exams (note: the GED specifically requires the TI-30XS MultiView).
+          long battery life, and permitted on major exams including the SAT, PSAT, ACT Math, and eligible AP science courses (for in-person GED testing, only the TI-30XS MultiView is permitted).
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-30XA vs TI-30XS MultiView</h3>
@@ -199,9 +199,9 @@ const jsonLd = [
 
         <h3 class="text-xl font-semibold text-text pt-4">When to use the TI-30XA online vs the physical one</h3>
         <p>
-          The browser simulator is perfect for <strong class="text-text">homework, online quizzes, SAT/ACT practice, virtual classroom
-          sessions and quick calculations on Chromebook</strong>. For the real SAT, ACT or AP exam you must use a physical
-          approved calculator — phones and laptops are never permitted (and for the GED, use the TI-30XS MultiView).
+          The browser simulator is designed for <strong class="text-text">homework, online quizzes, SAT/ACT practice, virtual classroom
+          sessions, and quick calculations on Chromebook</strong>. For the SAT, online ACT Math, and eligible AP Exams, use the calculator
+          built into the testing platform or a permitted handheld (the paper ACT has no on-screen calculator, and in-person GED testing only permits the TI-30XS MultiView). You cannot use this website during a live exam.
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">How to use the a b/c fraction key on the TI-30XA</h3>
@@ -240,7 +240,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Is the TI-30XA allowed on the SAT, ACT or GED?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">The physical TI-30XA is approved on the SAT, ACT, PSAT, and AP exams. However, the GED test only allows the <a href="/ged-calculator/" class="underline">TI-30XS MultiView</a>. Bring an approved physical calculator on test day; online simulators are never permitted during the actual exam.</p>
+          <p class="mt-3 text-text-muted text-sm">For the SAT, PSAT, online ACT Math, and eligible AP science courses (<a href="/guides/ap-exam-calculator-policy/" class="underline">check AP rules by subject</a>), you can use the platform's built-in calculator or bring a permitted handheld like the physical TI-30XA (paper ACT requires your own handheld, and AP Calculus, Precalculus, and May 2027 AP Statistics prohibit non-graphing handhelds). In-person GED testing only allows the <a href="/ged-calculator/" class="underline">TI-30XS MultiView</a>. External websites are never permitted during live exams.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Can the TI-30XA do fractions?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

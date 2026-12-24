@@ -18,7 +18,9 @@
 - [GED Calculator Online Free](https://scientificcalc.org/ged-calculator/): Free TI-30XS MultiView practice simulator with GED Mathematical Reasoning keystroke workflows (fractions, roots, scientific notation, table mode) and official test-day policy notes.
 - [NAPLEX Calculator Online Free](https://scientificcalc.org/naplex-calculator/): Free TI-30XS practice simulator for pharmacy licensure exam calculations (CrCl, mEq, IV flow rates, dilutions, scientific notation).
 
-## Comparison Guides
+## Exam Policy & Comparison Guides
+- [SAT & ACT Calculator Policy (2026–2027)](https://scientificcalc.org/guides/sat-act-calculator-policy/): Model-by-model SAT, PSAT, and ACT calculator rules including the SAT Suite CAS prohibition (TI-Nspire CX II CAS, TI-89, HP Prime), permitted non-CAS graphing and scientific handhelds, document/program cleanup requirements, and Bluebook Desmos vs online/paper ACT differences.
+- [AP Exam Calculator Policy by Course (2026–2027)](https://scientificcalc.org/guides/ap-exam-calculator-policy/): Complete subject table for all 14 calculator-permitted May 2027 AP Exams covering Bluebook Desmos modes, the May 2027 AP Biology and Environmental Science handheld graphing calculator prohibition, the May 2027 AP Statistics nongraphing calculator prohibition, 4-function rules for AP Macroeconomics, Microeconomics, and Business with Personal Finance, and AP Calculus/Precalculus CAS allowances.
 - [TI-30XS vs TI-30X IIS vs TI-30XA](https://scientificcalc.org/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/): Side-by-side comparison of 1-line, 2-line, and 4-line TI-30 scientific calculators by display lines, fraction entry, expression editing, and classroom use cases.
 
 ## Multilingual Simulators

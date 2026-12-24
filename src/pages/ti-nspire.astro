@@ -45,8 +45,8 @@ const jsonLd = [
     mainEntity: [
       { '@type': 'Question', name: 'Is there a free TI-Nspire calculator online?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. This free TI-Nspire CX simulator runs in your browser — no download required. It supports the scientific, trigonometric and statistics workflows you need for AP Calc, AP Stats, Pre-Calc, IB Math and SAT/ACT prep. Note: This is an independently developed simulator, not an official Texas Instruments product, and does not include the document-based authoring environment of the physical TI-Nspire OS.' } },
       { '@type': 'Question', name: 'Is this the TI-Nspire CX, CX II or CX CAS?', acceptedAnswer: { '@type': 'Answer', text: 'The simulator follows the standard CX/CX II key layout shared by the TI-Nspire CX, CX II, and CX CAS / CX II CAS. The CAS engine, document/page structure, and color graphing UI from the physical TI-Nspire OS are not part of the browser simulator, but the scientific and statistics workflows are equivalent for most coursework.' } },
-      { '@type': 'Question', name: 'Can I use the TI-Nspire online for the SAT or ACT?', acceptedAnswer: { '@type': 'Answer', text: 'The physical TI-Nspire CX II (non-CAS) is approved for SAT, ACT, PSAT, AP Calc, AP Stats and IB. The CAS variant is allowed on SAT and AP but not on the ACT. The online simulator is for practice and homework only — bring your physical calculator on test day.' } },
-      { '@type': 'Question', name: 'What is the difference between TI-Nspire CX II and TI-Nspire CX II CAS?', acceptedAnswer: { '@type': 'Answer', text: 'The CAS (Computer Algebra System) version can solve equations symbolically (factor, expand, solve, ∫ symbolic integrals). The non-CAS version is numerical only. The CAS is not allowed on the ACT but is allowed on the SAT and AP exams.' } },
+      { '@type': 'Question', name: 'Can I use the TI-Nspire online for the SAT or ACT?', acceptedAnswer: { '@type': 'Answer', text: 'No. External websites and phones are never allowed during proctored exams; use this online simulator for homework and practice. For handhelds, non-CAS TI-Nspire CX and CX II models are permitted on SAT and PSAT Math, ACT Math, AP Calculus, AP Precalculus, AP Statistics, and IB Math (subject to stored-document cleanup and IB Press-to-Test rules). The TI-Nspire CX II CAS is prohibited across the SAT Suite and the ACT, while remaining on the approved list for eligible AP exams such as AP Calculus and AP Precalculus.' } },
+      { '@type': 'Question', name: 'What is the difference between TI-Nspire CX II and TI-Nspire CX II CAS?', acceptedAnswer: { '@type': 'Answer', text: 'The CAS (Computer Algebra System) model solves equations symbolically (factoring, expanding, symbolic derivatives and integrals), whereas the non-CAS model is numerical only. Because College Board prohibits CAS calculators across the SAT Suite, the TI-Nspire CX II CAS is banned on both the SAT/PSAT and the ACT, though it remains permitted on calculator-active sections of AP Calculus AB/BC, AP Precalculus, and AP Statistics.' } },
       { '@type': 'Question', name: 'TI-Nspire CX II vs TI-84 Plus — which is better?', acceptedAnswer: { '@type': 'Answer', text: 'The TI-Nspire CX II has a sharper color screen, a document/page system, drag-and-drop graphs, and more memory. The TI-84 Plus has a simpler menu, shorter learning curve and is more common in U.S. high schools. For AP Calc and IB Math, many teachers prefer Nspire; for SAT and Algebra II, TI-84 is fine.' } },
       { '@type': 'Question', name: 'Does this TI-Nspire online calculator work on my phone?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — responsive on iPhone, Android phones, iPad, Android tablets, Chromebook and any desktop browser.' } },
     ],
@@ -128,10 +128,10 @@ const jsonLd = [
           to your browser so you can study from any device.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-Nspire CX II CAS</h3>
-        <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">TI-Nspire CX II</strong> — numerical only. Allowed on the SAT, ACT, AP and IB. The choice for most U.S. high schools.</li>
-          <li><strong class="text-text">TI-Nspire CX II CAS</strong> — adds symbolic algebra (factor, expand, solve, symbolic integrals). Allowed on SAT and AP. <strong>Not</strong> allowed on the ACT.</li>
+        <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-Nspire CX II CAS (2026–2027 Exam Rules)</h3>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong class="text-text">TI-Nspire CX II (non-CAS)</strong> — numerical only. Permitted handheld on the <strong class="text-text">SAT, PSAT, ACT Math, AP Calculus, AP Precalculus, AP Statistics, AP Chemistry, AP Physics</strong>, and IB Math (with Press-to-Test mode; note that May 2027 AP Biology and Environmental Science ban all handheld graphing calculators).</li>
+          <li><strong class="text-text">TI-Nspire CX II CAS</strong> — adds symbolic algebra (factor, expand, solve, symbolic integrals). <strong class="text-text">Prohibited across the SAT Suite (SAT and PSAT) and the ACT</strong>, while still permitted on calculator-active sections of eligible AP exams (<a href="/guides/ap-exam-calculator-policy/" class="text-primary underline hover:text-text">see AP calculator rules by course</a>). For full model rules, read our <a href="/guides/sat-act-calculator-policy/" class="text-primary underline hover:text-text">2026–2027 SAT &amp; ACT calculator policy guide</a>.</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-84 Plus CE</h3>
@@ -150,7 +150,7 @@ const jsonLd = [
               <tr class="border-b border-border/50"><td class="py-2 pr-4">CAS variant</td><td class="py-2 px-4 text-emerald-400">Yes (separate model)</td><td class="py-2 pl-4 text-red-400">No</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Programming</td><td class="py-2 px-4">TI-Basic, Lua, Python</td><td class="py-2 pl-4">TI-Basic, ASM, Python (CE)</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Drag &amp; drop graphs</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-red-400">No</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT / AP</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT / AP Calc</td><td class="py-2 px-4 text-emerald-400">Yes (non-CAS model; CAS is AP only)</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
               <tr><td class="py-2 pr-4">Learning curve</td><td class="py-2 px-4">Steeper</td><td class="py-2 pl-4">Gentler</td></tr>
             </tbody>
           </table>
@@ -198,8 +198,12 @@ const jsonLd = [
           <p class="mt-3 text-text-muted text-sm">The layout follows the CX / CX II family. CAS symbolic algebra is not included in the simulator.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
+          <summary class="cursor-pointer font-medium list-none flex justify-between items-center">What is the difference between TI-Nspire CX II and TI-Nspire CX II CAS?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
+          <p class="mt-3 text-text-muted text-sm">The CAS (Computer Algebra System) model solves equations symbolically (factoring, expanding, symbolic derivatives and integrals), whereas the non-CAS model is numerical only. The TI-Nspire CX II CAS is banned across both the SAT Suite and the ACT, though it remains permitted on calculator-active sections of AP Calculus AB/BC, AP Precalculus, and AP Statistics.</p>
+        </details>
+        <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Can I use the TI-Nspire online for the SAT or ACT?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Only physical, College-Board-approved calculators are allowed on the actual SAT, ACT, AP or IB exam. Use this simulator for practice; bring your physical TI-Nspire on test day.</p>
+          <p class="mt-3 text-text-muted text-sm">No. External websites are never allowed during live exams; use this simulator for practice. On test day, non-CAS TI-Nspire CX and CX II models are permitted on SAT, PSAT, and ACT Math (alongside Bluebook or online ACT Desmos, once stored documents are deleted), whereas the <strong>TI-Nspire CX II CAS is prohibited on both the SAT Suite and the ACT</strong>.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">TI-Nspire CX II vs TI-84 Plus — which is better for me?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
