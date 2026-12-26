@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "siteId": "scientificcalc",
+  "displayName": "SciCalc Online (Scientific Calculator Simulator)",
+  "repoRoot": ".",
+  "artifactDir": "dist",
+  "profile": {
+    "stack": "astro-cfpages",
+    "packs": ["tool-content-adsense", "i18n-multilang"]
+  },
+  "origins": {
+    "production": "https://scientificcalc.org",
+    "aliases": [
+      "http://scientificcalc.org",
+      "http://www.scientificcalc.org",
+      "https://www.scientificcalc.org"
+    ]
+  },
+  "routing": {
+    "trailingSlash": "always",
+    "defaultLocale": "en",
+    "defaultLocalePrefix": false,
+    "locales": ["en", "es", "fr"],
+    "sitemapEntries": ["/sitemap-index.xml"],
+    "sitemapLocalePolicy": "partial",
+    "requireXDefault": true,
+    "negativePaths": [
+      "/site-gate-missing-404-a/",
+      "/guides/site-gate-missing-404-b/"
+    ]
+  },
+  "release": {
+    "branch": "main"
+  },
+  "criticalPages": [
+    { "path": "/", "template": "tool-home", "requireCta": false },
+    { "path": "/ti-84/", "template": "tool-simulator", "requireCta": false },
+    { "path": "/guides/sat-act-calculator-policy/", "template": "guide", "requireCta": false }
+  ],
+  "lifecycle": {
+    "retiredRoutes": [
+      { "path": "/ti-30x-multiview/", "expectedStatus": 301, "redirectTo": "/" }
+    ],
+    "forbiddenTerms": [
+      "PLACEHOLDER",
+      "scientificcalc.pages.dev"
+    ],
+    "scanGlobs": ["src", "public"]
+  },
+  "crawlerPolicy": {
+    "Googlebot": "allow-public",
+    "Bingbot": "allow-public",
+    "OAI-SearchBot": "allow-public"
+  },
+  "adsense": {
+    "enabled": true,
+    "publisherId": "pub-1803808465687652",
+    "trustPages": ["/about/", "/privacy/", "/terms/", "/contact/"],
+    "requireDisclaimers": true,
+    "disclaimerMinMatches": 2
+  },
+  "budgets": {
+    "warmTtfbMs": 600,
+    "coldTtfbMs": 1200,
+    "titleMaxChars": 70,
+    "descriptionMaxChars": 175
+  },
+  "sampling": {
+    "maxSitemapSample": 30,
+    "timeoutMs": 15000,
+    "concurrency": 4
+  }
+}

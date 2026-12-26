@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "gate:static": "node /Users/family/.agents/skills/site-gate/scripts/site-gate-audit.mjs --config ./site-gate.config.json --mode static",
+    "gate:live": "node /Users/family/.agents/skills/site-gate/scripts/site-gate-audit.mjs --config ./site-gate.config.json --mode full"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.0",
