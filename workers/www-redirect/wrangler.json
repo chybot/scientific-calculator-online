@@ -1,0 +1,15 @@
+{
+  "name": "scientificcalc-www-redirect",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "account_id": "743b7aaed67a5d2f64b481e58e81f695",
+  "workers_dev": false,
+  "preview_urls": false,
+  "route": {
+    "pattern": "www.scientificcalc.org/*",
+    "zone_id": "86d3dfc7b3012af4c3a45bdd352c4a13"
+  },
+  "vars": {
+    "CANONICAL_ORIGIN": "https://scientificcalc.org"
+  }
+}
