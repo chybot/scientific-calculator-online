@@ -1,6 +1,10 @@
 # 301 — standard /sitemap.xml probe → Astro's sitemap-index.xml
 /sitemap.xml         /sitemap-index.xml  301
 
+# 301 — English is the default locale and has no prefix
+/en                  /       301
+/en/                 /       301
+
 # 301 — consolidate zero-impression duplicate TI-30X MultiView page into homepage
 /ti-30x-multiview    /  301
 /ti-30x-multiview/   /  301
@@ -15,3 +19,6 @@
 # the 404 instead of leaving it dangling.
 /cdn-cgi/l/email-protection            /contact/  301
 /cdn-cgi/l/email-protection*           /contact/  301
+
+# Keep the English wildcard after the exact redirects.
+/en/*                /:splat 301
