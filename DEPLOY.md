@@ -35,7 +35,7 @@ CLOUDFLARE_ACCOUNT_ID=743b7aaed67a5d2f64b481e58e81f695 \
    - `https://scientificcalc.org/ti-30xa/`
    - `https://scientificcalc.org/ti-30xiis/`
    - `https://scientificcalc.org/ti-nspire/`
-   - `https://scientificcalc.org/ti-30x-multiview/`
+   - `https://scientificcalc.org/guides/sat-act-calculator-policy/`
    - `https://scientificcalc.org/fr/ti-85/`
    - `https://scientificcalc.org/es/ti-30xs/`
 
