@@ -29,7 +29,6 @@
   <text x="160" y="127" text-anchor="middle" class="badgetxt">1-Line Handheld</text>
 
   <text x="50" y="166" class="rowlbl">R2 C5 (Fraction)</text>
-  <text x="220" y="150" text-anchor="middle" class="sec">2nd: d/c</text>
   <rect x="180" y="154" width="80" height="36" class="key-func" />
   <text x="220" y="177" text-anchor="middle" class="keytxt">a b/c</text>
 
@@ -54,7 +53,6 @@
   <text x="450" y="127" text-anchor="middle" class="badgetxt">2-Line Handheld</text>
 
   <text x="340" y="166" class="rowlbl">R2 C5 (Fraction)</text>
-  <text x="510" y="150" text-anchor="middle" class="sec">2nd: d/c</text>
   <rect x="470" y="154" width="80" height="36" class="key-func" />
   <text x="510" y="177" text-anchor="middle" class="keytxt">a b/c</text>
 
@@ -79,7 +77,6 @@
   <text x="740" y="127" text-anchor="middle" class="badgetxt">4-Line Handheld</text>
 
   <text x="630" y="166" class="rowlbl">R2 C5 (Fraction)</text>
-  <text x="800" y="150" text-anchor="middle" class="sec">2nd: Un/d</text>
   <rect x="760" y="154" width="80" height="36" class="key-diff" />
   <text x="800" y="177" text-anchor="middle" class="keytxt">n/d</text>
 
