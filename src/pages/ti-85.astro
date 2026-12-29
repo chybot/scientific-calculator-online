@@ -1,4 +1,5 @@
 ---
+import RecommendationItem from '../components/RecommendationItem.astro';
 import AdSlot from '../components/AdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Calculator from '../components/calculator/Calculator';
@@ -154,18 +155,10 @@ const jsonLd = [
         <!-- Cross-link to other calculators -->
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Other Calculators</h3>
-          <ul class="text-sm text-text-muted space-y-2">
-            <li>
-              <a href="/" class="text-primary hover:underline">TI-30XS Scientific Calculator</a>
-              <span class="block text-xs text-text-muted/70">Scientific calculator for GED/SAT</span>
-            </li>
-            <li>
-              <a href="/ti-84/" class="text-primary hover:underline">TI-84 Graphing Calculator</a>
-              <span class="block text-xs text-text-muted/70">Graphing calculator for SAT/AP</span>
-            </li>
-            <li>
-              <a href="/calculators/" class="text-primary hover:underline">View All Calculators</a>
-            </li>
+          <ul class="text-sm text-text-muted space-y-1">
+            <RecommendationItem href="/" title="TI-30XS Scientific Calculator" subtitle="Scientific calculator for GED/SAT" />
+            <RecommendationItem href="/ti-84/" title="TI-84 Graphing Calculator" subtitle="Graphing calculator for SAT/AP" />
+            <RecommendationItem href="/calculators/" title="View All Calculators" />
           </ul>
         </div>
       </aside>

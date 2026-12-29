@@ -204,21 +204,21 @@ const allJsonLd = jsonLd
           <span>SciCalc Online</span>
         </a>
         <div class="flex items-center gap-1 text-sm text-text-muted">
-          <div class="relative group">
-            <button class="min-h-[44px] px-2 hover:text-text transition-colors flex items-center gap-1" aria-haspopup="true">
+          <div class="relative" data-nav-disclosure>
+            <button class="min-h-[44px] px-2 hover:text-text transition-colors flex items-center gap-1" type="button" aria-controls="nav-calculators-panel" aria-expanded="false">
               {t.calculators} <span class="text-[10px]" aria-hidden="true">▾</span>
             </button>
-            <div role="menu" class="absolute right-0 top-full mt-1 bg-bg-card border border-border rounded-lg shadow-xl py-1 min-w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible focus-within:opacity-100 focus-within:visible transition-all z-50">
+            <div id="nav-calculators-panel" hidden class="absolute right-0 top-full mt-1 bg-bg-card border border-border rounded-lg shadow-xl py-1 min-w-52 z-50">
               {calcLinks.map((l) => (
-                <a href={l.href} role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">{l.label}</a>
+                <a href={l.href} class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">{l.label}</a>
               ))}
               <div class="border-t border-border my-1" role="separator"></div>
-              <a href="/graphing-calculator/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">Graphing Calculator</a>
-              <a href="/ti-83/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">TI-83 Plus</a>
-              <a href="/ged-calculator/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">GED Calculator</a>
-              <a href="/naplex-calculator/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">NAPLEX Calculator</a>
+              <a href="/graphing-calculator/" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">Graphing Calculator</a>
+              <a href="/ti-83/" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">TI-83 Plus</a>
+              <a href="/ged-calculator/" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">GED Calculator</a>
+              <a href="/naplex-calculator/" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors">NAPLEX Calculator</a>
               <div class="border-t border-border my-1" role="separator"></div>
-              <a href="/calculators/" role="menuitem" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors text-text-muted text-xs">{t.allCalculators}</a>
+              <a href="/calculators/" class="flex items-center px-4 min-h-[44px] hover:bg-bg transition-colors text-text-muted text-xs">{t.allCalculators}</a>
             </div>
           </div>
           <a href="/about/" class="min-h-[44px] px-2 hover:text-text transition-colors flex items-center">{t.about}</a>
@@ -226,6 +226,62 @@ const allJsonLd = jsonLd
         </div>
       </nav>
     </header>
+    <script>
+      function bindDisclosures() {
+        const header = document.querySelector('header');
+        if (!header || header.dataset.disclosuresBound) return;
+        header.dataset.disclosuresBound = 'true';
+        const controller = new AbortController();
+        const options = { signal: controller.signal };
+        const disclosures = Array.from(header.querySelectorAll<HTMLElement>('[data-nav-disclosure]'), root => {
+          const button = root.querySelector<HTMLButtonElement>('button[aria-controls]')!;
+          const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+          return { root, button, panel };
+        });
+
+        let openId: string | null = null;
+        function setOpen(id: string | null) {
+          openId = id;
+          for (const { button, panel } of disclosures) {
+            const expanded = panel.id === id;
+            button.setAttribute('aria-expanded', String(expanded));
+            panel.hidden = !expanded;
+          }
+        }
+        for (const { root, button, panel } of disclosures) {
+          button.addEventListener('click', () => setOpen(openId === panel.id ? null : panel.id), options);
+          panel.addEventListener('click', e => {
+            if (e.target instanceof Element && e.target.closest('a')) setOpen(null);
+          }, options);
+          root.addEventListener('focusout', e => {
+            if (openId === panel.id && e.relatedTarget instanceof Node && !root.contains(e.relatedTarget)) {
+              setOpen(null);
+            }
+          }, options);
+        }
+        function closeOutside(e: Event) {
+          const active = disclosures.find(d => d.panel.id === openId);
+          if (active && !e.composedPath().includes(active.root)) setOpen(null);
+        }
+        document.addEventListener('pointerdown', closeOutside, options);
+        document.addEventListener('click', closeOutside, options);
+        document.addEventListener('focusin', closeOutside, options);
+        document.addEventListener('keydown', e => {
+          if (e.key !== 'Escape' || !openId) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const active = disclosures.find(d => d.panel.id === openId);
+          setOpen(null);
+          active?.button.focus();
+        }, options);
+        document.addEventListener('astro:before-swap', () => {
+          controller.abort();
+          delete header.dataset.disclosuresBound;
+        }, { ...options, once: true });
+      }
+      bindDisclosures();
+      document.addEventListener('astro:page-load', bindDisclosures);
+    </script>
 
     <main class="flex-1">
       <slot />
@@ -240,31 +296,31 @@ const allJsonLd = jsonLd
           </div>
           <div>
             <h3 class="font-semibold text-text mb-2">{t.calculators}</h3>
-            <ul class="space-y-1">
+            <ul class="space-y-0.5 md:space-y-1">
               {calcLinks.map((l) => (
-                <li><a href={l.href} class="hover:text-text transition-colors">{l.label}</a></li>
+                <li><a href={l.href} class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">{l.label}</a></li>
               ))}
-              <li><a href="/calculators/" class="hover:text-text transition-colors">{t.allCalculators}</a></li>
+              <li><a href="/calculators/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">{t.allCalculators}</a></li>
             </ul>
           </div>
           <div>
             <h3 class="font-semibold text-text mb-2">{t.resources}</h3>
-            <ul class="space-y-1">
-              <li><a href="/graphing-calculator/" class="hover:text-text transition-colors">Graphing Calculator</a></li>
-              <li><a href="/ti-83/" class="hover:text-text transition-colors">TI-83 Plus</a></li>
-              <li><a href="/ged-calculator/" class="hover:text-text transition-colors">GED Calculator</a></li>
-              <li><a href="/naplex-calculator/" class="hover:text-text transition-colors">NAPLEX Calculator</a></li>
+            <ul class="space-y-0.5 md:space-y-1">
+              <li><a href="/graphing-calculator/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">Graphing Calculator</a></li>
+              <li><a href="/ti-83/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">TI-83 Plus</a></li>
+              <li><a href="/ged-calculator/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">GED Calculator</a></li>
+              <li><a href="/naplex-calculator/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">NAPLEX Calculator</a></li>
               {switcherLang === 'en' && (
                 <>
-                  <li><a href="/guides/sat-act-calculator-policy/" class="hover:text-text transition-colors">SAT &amp; ACT Calculator Policy</a></li>
-                  <li><a href="/guides/ap-exam-calculator-policy/" class="hover:text-text transition-colors">AP Exam Calculator Policy</a></li>
-                  <li><a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="hover:text-text transition-colors">TI-30 Comparison Guide</a></li>
+                  <li><a href="/guides/sat-act-calculator-policy/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">SAT &amp; ACT Calculator Policy</a></li>
+                  <li><a href="/guides/ap-exam-calculator-policy/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">AP Exam Calculator Policy</a></li>
+                  <li><a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">TI-30 Comparison Guide</a></li>
                 </>
               )}
-              <li><a href="/about/" class="hover:text-text transition-colors">{t.about}</a></li>
-              <li><a href="/privacy/" class="hover:text-text transition-colors">{t.privacy}</a></li>
-              <li><a href="/terms/" class="hover:text-text transition-colors">{t.terms}</a></li>
-              <li><a href="/contact/" class="hover:text-text transition-colors">{t.contact}</a></li>
+              <li><a href="/about/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">{t.about}</a></li>
+              <li><a href="/privacy/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">{t.privacy}</a></li>
+              <li><a href="/terms/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">{t.terms}</a></li>
+              <li><a href="/contact/" class="inline-flex items-center min-h-[44px] md:min-h-[28px] py-1 hover:text-text transition-colors">{t.contact}</a></li>
             </ul>
           </div>
         </div>

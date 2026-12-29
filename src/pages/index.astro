@@ -1,4 +1,5 @@
 ---
+import RecommendationItem from '../components/RecommendationItem.astro';
 import AdSlot from '../components/AdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Calculator from '../components/calculator/Calculator';
@@ -140,26 +141,12 @@ const jsonLd = [
 
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Other Calculators</h3>
-          <ul class="text-sm text-text-muted space-y-2">
-            <li>
-              <a href="/ged-calculator/" class="text-primary hover:underline">GED Calculator Practice</a>
-              <span class="block text-xs text-text-muted/70">TI-30XS rules &amp; Math keystrokes</span>
-            </li>
-            <li>
-              <a href="/naplex-calculator/" class="text-primary hover:underline">NAPLEX Calculator Practice</a>
-              <span class="block text-xs text-text-muted/70">Pharmacy exam TI-30XS workflows</span>
-            </li>
-            <li>
-              <a href="/ti-84/" class="text-primary hover:underline">TI-84 Calculator Online</a>
-              <span class="block text-xs text-text-muted/70">Interactive Y= graphing for SAT/AP</span>
-            </li>
-            <li>
-              <a href="/ti-85/" class="text-primary hover:underline">TI-85 Calculator Online</a>
-              <span class="block text-xs text-text-muted/70">Advanced scientific calculator</span>
-            </li>
-            <li>
-              <a href="/calculators/" class="text-primary hover:underline">View All Calculators</a>
-            </li>
+          <ul class="text-sm text-text-muted space-y-1">
+            <RecommendationItem href="/ged-calculator/" title="GED Calculator Practice" subtitle="TI-30XS rules & Math keystrokes" />
+            <RecommendationItem href="/naplex-calculator/" title="NAPLEX Calculator Practice" subtitle="Pharmacy exam TI-30XS workflows" />
+            <RecommendationItem href="/ti-84/" title="TI-84 Calculator Online" subtitle="Interactive Y= graphing for SAT/AP" />
+            <RecommendationItem href="/ti-85/" title="TI-85 Calculator Online" subtitle="Advanced scientific calculator" />
+            <RecommendationItem href="/calculators/" title="View All Calculators" />
           </ul>
         </div>
       </aside>

@@ -1,4 +1,5 @@
 ---
+import RecommendationItem from '../../components/RecommendationItem.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Calculator from '../../components/calculator/Calculator';
@@ -132,10 +133,10 @@ const jsonLd = [
 
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Autres Calculatrices</h3>
-          <ul class="text-sm text-text-muted space-y-2">
-            <li><a href="/fr/ti-30xs/" class="text-primary hover:underline">TI-30XS MultiView</a></li>
-            <li><a href="/fr/ti-85/" class="text-primary hover:underline">TI-85</a></li>
-            <li><a href="/fr/ti-nspire/" class="text-primary hover:underline">TI-Nspire CX</a></li>
+          <ul class="text-sm text-text-muted space-y-1">
+            <RecommendationItem href="/fr/ti-30xs/" title="TI-30XS MultiView" />
+            <RecommendationItem href="/fr/ti-85/" title="TI-85" />
+            <RecommendationItem href="/fr/ti-nspire/" title="TI-Nspire CX" />
           </ul>
         </div>
       </aside>

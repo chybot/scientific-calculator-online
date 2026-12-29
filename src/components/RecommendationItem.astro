@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  subtitle?: string;
+  cta?: string;
+}
+
+const { href, title, subtitle, cta } = Astro.props;
+---
+
+<li>
+  <a
+    href={href}
+    data-cta={cta}
+    class="group flex flex-col justify-center w-full min-h-[44px] py-2 px-2.5 -mx-2.5 rounded-lg hover:bg-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+  >
+    <span class="text-primary group-hover:underline font-medium leading-snug">{title}</span>
+    {subtitle && <span class="block text-xs text-text-muted/70 mt-0.5 leading-snug">{subtitle}</span>}
+  </a>
+</li>

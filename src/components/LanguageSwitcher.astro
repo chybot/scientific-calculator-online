@@ -16,11 +16,11 @@ const langs = [
 const currentLang = langs.find(l => l.code === current) ?? langs[0];
 ---
 
-<div class="relative group">
+<div class="relative" data-nav-disclosure>
   <button
     type="button"
     class="flex items-center gap-1 min-h-[44px] px-2 text-sm text-text-muted hover:text-text transition-colors"
-    aria-haspopup="true"
+    aria-controls="nav-lang-panel"
     aria-expanded="false"
     aria-label="Choose language"
     data-cta="lang:open"
@@ -30,8 +30,8 @@ const currentLang = langs.find(l => l.code === current) ?? langs[0];
     <span class="text-[10px] opacity-70">▾</span>
   </button>
   <div
-    role="menu"
-    class="absolute right-0 top-full mt-1 bg-bg-card border border-border rounded-lg shadow-xl py-1 min-w-44 opacity-0 invisible group-hover:opacity-100 group-hover:visible focus-within:opacity-100 focus-within:visible transition-all z-50"
+    id="nav-lang-panel" hidden
+    class="absolute right-0 top-full mt-1 bg-bg-card border border-border rounded-lg shadow-xl py-1 min-w-44 z-50"
   >
     {langs.map((l) => {
       const isCurrent = l.code === current;
@@ -39,7 +39,6 @@ const currentLang = langs.find(l => l.code === current) ?? langs[0];
       return (
         <a
           href={href}
-          role="menuitem"
           hreflang={l.code}
           aria-current={isCurrent ? 'true' : undefined}
           data-cta={`lang:${l.code}`}

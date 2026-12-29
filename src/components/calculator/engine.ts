@@ -22,6 +22,8 @@ export interface CalcState {
   error: string | null;
   secondActive: boolean;
   cursorPos: number;
+  message: string | null;
+  justEvaluated: boolean;
   // Modes
   calcMode: CalcMode;
   // Stats
@@ -56,6 +58,8 @@ export function createInitialState(): CalcState {
     error: null,
     secondActive: false,
     cursorPos: 0,
+    message: null,
+    justEvaluated: false,
     calcMode: 'normal',
     statData: [{ value: 0, freq: 1 }],
     statResults: null,
@@ -238,6 +242,7 @@ function factorial(n: number): number {
 export function evaluate(expr: string, state: CalcState): number {
   const rawTokens = tokenize(expr);
   if (rawTokens.length === 0) throw new Error('Error');
+  if (rawTokens.at(-1)?.type === 'OP') throw new Error('Syntax error');
 
   // Insert implicit multiplication only between adjacent value-ending and value-starting tokens
   const tokens: Token[] = [];
@@ -499,96 +504,200 @@ export function generateTable(funcExpr: string, start: number, step: number, cou
 
 // ─── MathPrint expression parser ───
 // Converts flat expression string into structured tokens for rich rendering
-export interface MathPrintToken {
-  type: 'number' | 'op' | 'func' | 'frac' | 'sup' | 'sqrt' | 'paren' | 'text';
-  value: string;
-  children?: MathPrintToken[];
-  numerator?: string;
-  denominator?: string;
-  base?: string;
-  exponent?: string;
-}
+export type MathPrintToken = { value: string; start: number; end: number } & (
+  | { type: 'number' | 'op' | 'func' | 'sup' | 'sqrt' | 'paren' | 'text' }
+  | {
+      type: 'frac'; numerator: string; denominator: string;
+      numStart: number; numEnd: number; slashIndex: number; denStart: number; denEnd: number;
+    }
+);
 
+const prefixes = PREFIX_FUNCS.map(([name]) => name).sort((a, b) => b.length - a.length);
+const special = ['(−', 'Ans', ...BINARY_FUNCS, ...POSTFIX_OPS];
+
+// Editing accepts incomplete input. All offsets refer to the original UTF-16 string.
 export function parseMathPrint(expr: string): MathPrintToken[] {
   const tokens: MathPrintToken[] = [];
   let i = 0;
-
-  while (i < expr.length) {
-    const ch = expr[i];
-
-    // Fraction: detect pattern like "num/den" where num and den are numbers
-    // Look for number/number pattern
-    if (/[0-9.]/.test(ch)) {
-      let num = '';
-      while (i < expr.length && /[0-9.]/.test(expr[i])) { num += expr[i]; i++; }
-      // Check if followed by /
-      if (i < expr.length && expr[i] === '/') {
-        i++; // skip /
-        let den = '';
-        while (i < expr.length && /[0-9.]/.test(expr[i])) { den += expr[i]; i++; }
-        if (den) {
-          tokens.push({ type: 'frac', value: `${num}/${den}`, numerator: num, denominator: den });
-        } else {
-          tokens.push({ type: 'number', value: num });
-          tokens.push({ type: 'op', value: '/' });
-        }
-      } else {
-        tokens.push({ type: 'number', value: num });
-      }
-      continue;
-    }
-
-    // Superscript: ², ³
-    if (ch === '²' || ch === '³') {
-      tokens.push({ type: 'sup', value: ch }); i++; continue;
-    }
-    if (expr.slice(i, i + 2) === '⁻¹') {
-      tokens.push({ type: 'sup', value: '⁻¹' }); i += 2; continue;
-    }
-
-    // √
-    if (ch === '√') {
-      tokens.push({ type: 'sqrt', value: '√' }); i++; continue;
-    }
-
-    // Functions
-    const funcNames = ['sin⁻¹','cos⁻¹','tan⁻¹','sin','cos','tan','log','ln','10^','e^','³√','abs'];
-    let matched = false;
-    for (const fn of funcNames) {
-      if (expr.slice(i, i + fn.length) === fn) {
-        tokens.push({ type: 'func', value: fn }); i += fn.length; matched = true; break;
-      }
-    }
-    if (matched) continue;
-
-    // Operators
-    if ('+-×÷^%−'.includes(ch)) {
-      tokens.push({ type: 'op', value: ch }); i++; continue;
-    }
-
-    // Parens
-    if (ch === '(' || ch === ')') {
-      tokens.push({ type: 'paren', value: ch }); i++; continue;
-    }
-
-    // Special names
-    if (expr.slice(i, i + 3) === 'Ans') {
-      tokens.push({ type: 'text', value: 'Ans' }); i += 3; continue;
-    }
-    if (expr.slice(i, i + 3) === 'nPr') {
-      tokens.push({ type: 'func', value: 'nPr' }); i += 3; continue;
-    }
-    if (expr.slice(i, i + 3) === 'nCr') {
-      tokens.push({ type: 'func', value: 'nCr' }); i += 3; continue;
-    }
-
-    // π
-    if (ch === 'π') {
-      tokens.push({ type: 'text', value: 'π' }); i++; continue;
-    }
-
-    tokens.push({ type: 'text', value: ch }); i++;
+  function scanDigits() {
+    while (i < expr.length && /[0-9.]/.test(expr[i]) && !expr.startsWith('10^', i)) i++;
   }
 
+  while (i < expr.length) {
+    const start = i;
+    const fn = prefixes.find(name => expr.startsWith(name, i));
+    if (fn) {
+      i += fn.length;
+      if (expr[i] === '(') i++;
+      tokens.push({ type: fn.endsWith('√') ? 'sqrt' : 'func', value: expr.slice(start, i), start, end: i });
+    } else if (/[0-9.]/.test(expr[i])) {
+      scanDigits();
+      if (expr[i] === '/') {
+        const slashIndex = i++;
+        const denStart = i;
+        scanDigits();
+        tokens.push({
+          type: 'frac', value: expr.slice(start, i), start, end: i,
+          numerator: expr.slice(start, slashIndex), denominator: expr.slice(denStart, i),
+          numStart: start, numEnd: slashIndex, slashIndex, denStart, denEnd: i,
+        });
+      } else {
+        tokens.push({ type: 'number', value: expr.slice(start, i), start, end: i });
+      }
+    } else {
+      const value = special.find(name => expr.startsWith(name, i)) ?? String.fromCodePoint(expr.codePointAt(i)!);
+      const type = BINARY_FUNCS.includes(value) ? 'func'
+        : POSTFIX_OPS.includes(value) && value !== '!' ? 'sup'
+        : '+-×÷*/^%−!'.includes(value) ? 'op' : '()'.includes(value) ? 'paren' : 'text';
+      i += value.length;
+      tokens.push({ type, value, start, end: i });
+    }
+  }
   return tokens;
+}
+
+export function getCursorStops(expr: string): number[] {
+  const stops = [0];
+  for (const token of parseMathPrint(expr)) {
+    // Every digit, decimal point and the slash are exactly one code unit.
+    if (token.type === 'number' || token.type === 'frac') {
+      for (let p = token.start + 1; p < token.end; p++) stops.push(p);
+    }
+    stops.push(token.end);
+  }
+  return stops;
+}
+
+export function clampCursorStop(expr: string, pos: number, direction: 'left' | 'right') {
+  const stops = getCursorStops(expr);
+  return direction === 'left'
+    ? stops.findLast(p => p <= pos) ?? 0
+    : stops.find(p => p >= pos) ?? expr.length;
+}
+
+const slots: Record<string, string> = { '1': 'x', '2': 'y', '3': 'z', '4': 't', '5': 'a', '6': 'b', '7': 'c' };
+const secondKeys: Record<string, string> = {
+  sin: 'sin⁻¹', cos: 'cos⁻¹', tan: 'tan⁻¹', log: '10^', ln: 'e^',
+  'x²': 'x³', '√': '³√', 'x⁻¹': 'nCr', 'π': 'e_const', ans: 'rcl',
+  data: 'stat', mode: 'quit', sto: 'rcl_menu', EE: 'ENG',
+};
+const literals: Record<string, string> = {
+  e_const: 'e', 'x²': '²', 'x³': '³', 'x⁻¹': '⁻¹', frac: '/', ans: 'Ans', 'abs(': 'abs(',
+};
+
+export function applyKeyAction(prev: CalcState, action: string, modelId?: string): CalcState {
+  if (action === 'clear') {
+    return {
+      ...prev, expression: '', cursorPos: 0, result: '', error: null, message: null,
+      display: ['', '', '', ''], secondActive: false, storingVar: false,
+      recallingVar: false, justEvaluated: false,
+    };
+  }
+  if (action === '2nd') return { ...prev, secondActive: !prev.secondActive };
+
+  let act = action;
+  if (prev.secondActive) {
+    act = action === 'x²' && (modelId === 'ti-84' || modelId === 'ti-83')
+      ? '√' : secondKeys[action] ?? action;
+  }
+  const s = { ...prev, secondActive: false, storingVar: false, recallingVar: false };
+  const pos = s.cursorPos;
+  const before = s.expression.slice(0, pos);
+  const after = s.expression.slice(pos);
+  function insert(value: string): CalcState {
+    const expression = before + value + after;
+    return {
+      ...s, expression, cursorPos: clampCursorStop(expression, pos + value.length, 'right'),
+      error: null, message: null, justEvaluated: false,
+    };
+  }
+
+  const slot = slots[act];
+  if (slot && prev.storingVar) {
+    return { ...s, memory: { ...s.memory, [slot]: s.ans }, result: '', message: `→${slot}: ${s.ans}` };
+  }
+  if (slot && prev.recallingVar) {
+    const value = s.memory[slot] ?? 0;
+    return insert(value < 0 ? `(−${Math.abs(value)})` : String(value));
+  }
+
+  if (/^[0-9.+−×÷^%(),!π]$/.test(act) || BINARY_FUNCS.includes(act)) return insert(act);
+  if (prefixes.includes(act)) return insert(act + '(');
+  if (Object.hasOwn(literals, act)) return insert(literals[act]);
+
+  switch (act) {
+    case 'neg': return insert(before.endsWith('E') ? '−' : '(−');
+    case 'EE':
+      // Reject an existing exponent on either side of the insertion point.
+      if (/[Ee][+−-]?[0-9.]*$/.test(before) || /^[0-9.]*[Ee]/.test(after)) return s;
+      return insert(/[0-9.)]$/.test(before) ? 'E' : '1E');
+    case 'left':
+    case 'right':
+    case 'del': {
+      if (act === 'del' && pos === 0 && !s.error && !s.message) return s;
+      s.error = null;
+      s.message = null;
+      s.justEvaluated = false;
+      if (act === 'left' && !s.expression && prev.justEvaluated && s.history.length) {
+        s.expression = s.history[0].expr;
+        s.cursorPos = s.expression.length;
+        break;
+      }
+      const stops = getCursorStops(s.expression);
+      if (act === 'right') {
+        s.cursorPos = stops.find(p => p > pos) ?? s.expression.length;
+      } else {
+        s.cursorPos = stops.findLast(p => p < pos) ?? 0;
+        if (act === 'del' && pos > 0) {
+          s.expression = before.slice(0, s.cursorPos) + after;
+          s.cursorPos = clampCursorStop(s.expression, s.cursorPos, 'left');
+        }
+      }
+      break;
+    }
+    case 'ENG':
+      s.notationMode = s.notationMode === 'ENG' ? 'NORM' : 'ENG';
+      if (s.result) {
+        s.result = formatResult(s.ans, s);
+        if (s.display[3] === prev.result) s.display = [...s.display.slice(0, 3), s.result];
+      }
+      break;
+    case 'mode': {
+      const modes: AngleMode[] = ['DEG', 'RAD', 'GRAD'];
+      s.angleMode = modes[(modes.indexOf(s.angleMode) + 1) % modes.length];
+      break;
+    }
+    case 'quit': s.calcMode = 'normal'; break;
+    case 'sto': s.storingVar = true; break;
+    case 'rcl_menu':
+    case 'rcl':
+      s.message = Object.entries(s.memory).filter(([, v]) => v !== 0)
+        .map(([k, v]) => `${k}=${v}`).join(', ') || '1-7: All 0';
+      s.recallingVar = true;
+      s.result = '';
+      break;
+    case 'data':
+    case 'stat': s.calcMode = 'stat'; break;
+    case 'table': s.calcMode = 'table'; break;
+    case 'enter': {
+      s.message = null;
+      const raw = s.expression;
+      if (!raw.trim()) break;
+      try {
+        const missing = (raw.match(/\(/g)?.length ?? 0) - (raw.match(/\)/g)?.length ?? 0);
+        s.ans = evaluate(raw + ')'.repeat(Math.max(0, missing)), s);
+        s.result = formatResult(s.ans, s);
+        s.history = [{ expr: raw, result: s.result }, ...s.history].slice(0, 50);
+        s.display = [s.display[2] || '', s.display[3] || '', raw, s.result];
+        s.expression = '';
+        s.cursorPos = 0;
+        s.justEvaluated = true;
+        s.error = null;
+      } catch (error) {
+        s.error = error instanceof Error ? error.message : 'Error';
+      }
+      break;
+    }
+  }
+  return s;
 }

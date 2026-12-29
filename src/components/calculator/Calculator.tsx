@@ -1,39 +1,160 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import {
-  createInitialState, evaluate, formatResult, toFraction,
+  createInitialState, applyKeyAction, toFraction,
   calcStats1Var, calcStats2Var, generateTable, parseMathPrint,
-  type CalcState, type AngleMode, type CalcMode, type StatRow, type MathPrintToken,
+  type CalcState, type CalcMode, type StatRow, type MathPrintToken,
 } from './engine';
-import type { CalculatorModel, KeyDef } from '../../calculators/types';
+import type { CalculatorModel } from '../../calculators/types';
 import { ti30xs as defaultModel } from '../../calculators/ti-30xs';
+import { acceptsCalculatorKey } from './keyboard';
 import { track, trackOnce } from '../analytics/track';
 
 // ─── MathPrint Display Renderer ───
-function MathPrintExpr({ tokens }: { tokens: MathPrintToken[] }) {
+type HitBox = { rect: DOMRect; start: number; end: number };
+
+// Measure in viewport coordinates on each click, including after reflow or zoom.
+function digitBoxes(node: HTMLElement, start: number): HitBox[] {
+  const boxes: HitBox[] = [];
+  const range = document.createRange();
+  let offset = start;
+  for (const child of node.childNodes) {
+    if (!(child instanceof Text)) continue;
+    for (let i = 0; i < child.length; i++) {
+      range.setStart(child, i);
+      range.setEnd(child, i + 1);
+      boxes.push({ rect: range.getBoundingClientRect(), start: offset, end: ++offset });
+    }
+  }
+  if (boxes.some(box => box.rect.width)) return boxes;
+
+  const rect = node.getBoundingClientRect();
+  const count = node.textContent?.length ?? 0;
+  if (!count) return [{ rect, start, end: start }];
+  const width = rect.width / count;
+  return Array.from({ length: count }, (_, i) => ({
+    rect: new DOMRect(rect.left + i * width, rect.top, width, rect.height),
+    start: start + i, end: start + i + 1,
+  }));
+}
+
+function verticalDistance(rect: Pick<DOMRect, 'top' | 'bottom'>, y: number) {
+  return Math.max(0, rect.top - y, y - rect.bottom);
+}
+
+function nearestBox(boxes: HitBox[], x: number, y: number) {
+  // A fraction can be taller than the digits beside it. Pick a visual line
+  // before comparing x, so its extra height cannot steal blank-space clicks.
+  const lines: { top: number; bottom: number; boxes: HitBox[] }[] = [];
+  for (const box of boxes) {
+    const { rect } = box;
+    if (!rect.height || !rect.width) continue;
+    const line = lines.at(-1);
+    if (!line || rect.top >= line.bottom || rect.bottom <= line.top) {
+      lines.push({ top: rect.top, bottom: rect.bottom, boxes: [box] });
+    } else {
+      line.top = Math.min(line.top, rect.top);
+      line.bottom = Math.max(line.bottom, rect.bottom);
+      line.boxes.push(box);
+    }
+  }
+  const line = lines.sort((a, b) => verticalDistance(a, y) - verticalDistance(b, y))[0];
+  let best: HitBox | undefined;
+  let dx = Infinity;
+  for (const box of line?.boxes ?? []) {
+    const distance = Math.max(0, box.rect.left - x, x - box.rect.right);
+    if (distance < dx) {
+      best = box;
+      dx = distance;
+    }
+  }
+  return best;
+}
+
+function hitTest(line: HTMLElement, tokens: MathPrintToken[], x: number, y: number) {
+  const boxes: HitBox[] = [];
+  const fractions = new Map<number, HTMLElement>();
+  for (const node of line.querySelectorAll<HTMLElement>('[data-token]')) {
+    const token = tokens[Number(node.dataset.token)];
+    if (token.type === 'number') {
+      boxes.push(...digitBoxes(node, token.start));
+    } else {
+      if (token.type === 'frac') fractions.set(token.start, node);
+      for (const rect of node.getClientRects()) {
+        boxes.push({ rect, start: token.start, end: token.end });
+      }
+    }
+  }
+  let hit = nearestBox(boxes, x, y);
+  if (!hit) return;
+  const fraction = fractions.get(hit.start);
+  if (fraction && x >= hit.rect.left && x <= hit.rect.right) {
+    const rows = Array.from(fraction.querySelectorAll<HTMLElement>('[data-digits]'));
+    const row = rows.sort((a, b) =>
+      verticalDistance(a.getBoundingClientRect(), y) - verticalDistance(b.getBoundingClientRect(), y))[0];
+    if (!row || !row.getBoundingClientRect().height) return;
+    hit = nearestBox(digitBoxes(row, Number(row.dataset.digits)), x, y);
+    if (!hit) return;
+  }
+  return x < hit.rect.left + hit.rect.width / 2 ? hit.start : hit.end;
+}
+
+function MathPrintExpr({ tokens, cursorPos, onSelectPos }: {
+  tokens: MathPrintToken[];
+  cursorPos?: number;
+  onSelectPos?: (pos: number) => void;
+}) {
+  const pointer = useRef<{ x: number; y: number; cancelled: boolean } | null>(null);
+  const caret = <span data-calc-caret="true" className="animate-pulse w-0.5 h-5 bg-current inline-block opacity-80 align-middle" />;
+  // Assign shared boundaries once, preferring the fraction's own row.
+  let owner = tokens.findIndex(t => t.type === 'frac' && cursorPos !== undefined &&
+    t.start <= cursorPos && cursorPos <= t.end);
+  if (owner < 0 && cursorPos !== undefined) owner = tokens.findIndex(t => cursorPos <= t.end);
+
+  function digits(value: string, start: number, index: number) {
+    if (owner !== index || cursorPos === undefined || cursorPos < start || cursorPos > start + value.length) return value;
+    const cut = cursorPos - start;
+    return <>{value.slice(0, cut)}{caret}{value.slice(cut)}</>;
+  }
+
   return (
-    <span className="inline-flex items-center flex-wrap gap-0">
+    <span className={onSelectPos ? 'block w-full min-h-8 leading-8 break-all cursor-text' : undefined}
+      onPointerDown={e => { pointer.current = { x: e.clientX, y: e.clientY, cancelled: false }; }}
+      onPointerMove={e => {
+        const p = pointer.current;
+        if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6) p.cancelled = true;
+      }}
+      onPointerCancel={() => { if (pointer.current) pointer.current.cancelled = true; }}
+      onClick={e => {
+        if (!onSelectPos || pointer.current?.cancelled) return;
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed) return;
+        const pos = hitTest(e.currentTarget, tokens, e.clientX, e.clientY);
+        if (pos !== undefined) onSelectPos(pos);
+      }}>
+      {!tokens.length && <><span className="opacity-35">0</span>{cursorPos === 0 && caret}</>}
       {tokens.map((tok, i) => {
-        switch (tok.type) {
-          case 'frac':
-            return (
-              <span key={i} className="inline-flex flex-col items-center mx-0.5 text-[10px] leading-tight">
-                <span className="border-b border-current px-0.5">{tok.numerator}</span>
-                <span className="px-0.5">{tok.denominator}</span>
-              </span>
-            );
-          case 'sup':
-            return <sup key={i} className="text-[9px] -mt-1">{tok.value}</sup>;
-          case 'sqrt':
-            return <span key={i}>√</span>;
-          case 'func':
-            return <span key={i} className="text-[11px] opacity-80">{tok.value}</span>;
-          case 'op':
-            return <span key={i} className="mx-0.5 opacity-70">{tok.value}</span>;
-          case 'paren':
-            return <span key={i} className="opacity-60">{tok.value}</span>;
-          default:
-            return <span key={i}>{tok.value}</span>;
+        if (tok.type === 'frac') {
+          return (
+            <span key={i} data-token={i} className="inline-flex flex-col items-center align-middle mx-0.5 text-[10px] leading-tight max-w-full">
+              <span data-digits={tok.numStart} className="border-b border-current px-0.5 max-w-full">{digits(tok.numerator, tok.numStart, i)}</span>
+              <span data-digits={tok.denStart} className="px-0.5 min-h-[1em] max-w-full">{digits(tok.denominator, tok.denStart, i)}</span>
+            </span>
+          );
         }
+        if (tok.type === 'number') {
+          return <span key={i} data-token={i}>{digits(tok.value, tok.start, i)}</span>;
+        }
+        const style = tok.type === 'func' ? 'text-[11px] opacity-80'
+          : tok.type === 'op' ? 'mx-0.5 opacity-70' : tok.type === 'paren' ? 'opacity-60' : '';
+        return (
+          <span key={i} className="whitespace-nowrap">
+            {owner === i && cursorPos === tok.start && caret}
+            <span data-token={i} className={style}>
+              {tok.type === 'sup' ? <sup className="text-[9px]">{tok.value}</sup> : tok.value}
+            </span>
+            {owner === i && cursorPos === tok.end && caret}
+          </span>
+        );
       })}
     </span>
   );
@@ -65,7 +186,6 @@ function ResultDisplay({ value, state }: { value: string; state: CalcState }) {
 }
 
 // ─── Key Definitions ───
-// KeyDef is now imported from calculators/types.ts
 
 const KEY_COLORS: Record<string, string> = {
   num: 'bg-[#3d4a6b] hover:bg-[#4d5a7b] active:bg-[#2d3a5b] text-white',
@@ -308,182 +428,16 @@ export default function Calculator({ model }: CalculatorProps) {
   const handleKey = useCallback((action: string) => {
     trackOnce('calc_keypress', `${activeModel.id}:first`, { model: activeModel.id, key: action });
     track('calc_keypress', { model: activeModel.id, key: action });
-    setState(prev => {
-      const s = { ...prev };
+    setState(prev => applyKeyAction(prev, action, activeModel.id));
+  }, [activeModel.id]);
 
-      if (action === '2nd') return { ...s, secondActive: !s.secondActive };
-
-      // 2nd remap
-      let act = action;
-      if (s.secondActive) {
-        const map: Record<string, string> = {
-          'sin': 'sin⁻¹', 'cos': 'cos⁻¹', 'tan': 'tan⁻¹',
-          'log': '10^', 'ln': 'e^',
-          'x²': (activeModel.id === 'ti-84' || activeModel.id === 'ti-83') ? '√' : 'x³',
-          '√': '³√', 'x⁻¹': 'nCr',
-          'π': 'e_const', 'ans': 'rcl',
-          'data': 'stat', 'mode': 'quit', 'sto': 'rcl_menu',
-          'EE': 'ENG',
-        };
-        act = map[action] || action;
-        s.secondActive = false;
-      }
-
-      // Variable store (STO→ + 1..7)
-      if (s.storingVar) {
-        const varMap: Record<string, string> = { '1': 'x', '2': 'y', '3': 'z', '4': 't', '5': 'a', '6': 'b', '7': 'c' };
-        const v = varMap[act];
-        if (v) {
-          s.memory = { ...s.memory, [v]: s.ans };
-          s.storingVar = false;
-          s.result = '';
-          s.display = [...s.display.slice(0, 3), `→${v}: ${s.ans}`];
-          return s;
-        }
-        s.storingVar = false;
-      }
-
-      // Variable recall (2nd + STO→ / RCL + 1..7)
-      if (s.recallingVar) {
-        const varMap: Record<string, string> = { '1': 'x', '2': 'y', '3': 'z', '4': 't', '5': 'a', '6': 'b', '7': 'c' };
-        const v = varMap[act];
-        s.recallingVar = false;
-        if (v) {
-          const val = s.memory[v] ?? 0;
-          s.expression += val < 0 ? `(−${Math.abs(val)})` : String(val);
-          return s;
-        }
-      }
-
-      if (s.error && act !== 'clear') {
-        s.error = null;
-        s.expression = '';
-      }
-
-      switch (act) {
-        case '0': case '1': case '2': case '3': case '4':
-        case '5': case '6': case '7': case '8': case '9':
-        case '.':
-          s.expression += act; break;
-
-        case '+': case '−': case '×': case '÷': case '^': case '%':
-          s.expression += act; break;
-
-        case '(': case ')': case ',': s.expression += act; break;
-
-        case 'neg':
-          s.expression += s.expression.endsWith('E') ? '−' : '(−';
-          break;
-        case 'EE':
-          s.expression += s.expression && /[0-9.)]$/.test(s.expression) ? 'E' : '1E';
-          break;
-        case 'ENG': {
-          s.notationMode = s.notationMode === 'ENG' ? 'NORM' : 'ENG';
-          if (s.result) {
-            const formatted = formatResult(s.ans, s);
-            s.result = formatted;
-            s.display = [...s.display.slice(0, 3), formatted];
-          }
-          break;
-        }
-        case 'π': s.expression += 'π'; break;
-        case 'e_const': s.expression += 'e'; break;
-
-        // Prefix functions
-        case 'sin': case 'cos': case 'tan':
-        case 'sin⁻¹': case 'cos⁻¹': case 'tan⁻¹':
-        case 'log': case 'ln': case '10^': case 'e^':
-        case '√': case '³√': case 'abs':
-          s.expression += act + '('; break;
-
-        // Actions that already include the paren (e.g. "abs(")
-        case 'abs(':
-          s.expression += 'abs('; break;
-
-        // Postfix operators (append after current expression)
-        case 'x²': s.expression += '²'; break;
-        case 'x³': s.expression += '³'; break;
-        case 'x⁻¹': s.expression += '⁻¹'; break;
-        case '!': s.expression += '!'; break;
-
-        // nCr (binary op between two numbers)
-        case 'nCr': s.expression += 'nCr'; break;
-        case 'nPr': s.expression += 'nPr'; break;
-
-        case 'frac': s.expression += '/'; break;
-        case 'ans': s.expression += 'Ans'; break;
-
-        case 'del':
-          // Smart delete: remove multi-char tokens
-          if (s.expression.endsWith('⁻¹')) s.expression = s.expression.slice(0, -2);
-          else if (s.expression.endsWith('sin(') || s.expression.endsWith('cos(') || s.expression.endsWith('tan(') || s.expression.endsWith('log(') || s.expression.endsWith('abs('))
-            s.expression = s.expression.slice(0, -4);
-          else if (s.expression.endsWith('Ans')) s.expression = s.expression.slice(0, -3);
-          else s.expression = s.expression.slice(0, -1);
-          break;
-
-        case 'clear':
-          if (s.expression) {
-            return { ...s, expression: '', result: '', error: null };
-          }
-          return { ...createInitialState(), history: s.history, memory: s.memory };
-
-        case 'mode': {
-          const modes: AngleMode[] = ['DEG', 'RAD', 'GRAD'];
-          s.angleMode = modes[(modes.indexOf(s.angleMode) + 1) % 3];
-          track('mode_change', { angle_mode: s.angleMode, model: activeModel.id });
-          break;
-        }
-        case 'quit': s.calcMode = 'normal'; break;
-
-        case 'sto': s.storingVar = true; s.recallingVar = false; break;
-
-        case 'rcl_menu':
-        case 'rcl': {
-          // Show memory values and arm 1..7 slot recall
-          const memStr = Object.entries(s.memory)
-            .filter(([, v]) => v !== 0)
-            .map(([k, v]) => `${k}=${v}`)
-            .join(', ') || '1-7: All 0';
-          s.recallingVar = true;
-          s.storingVar = false;
-          s.result = '';
-          s.display = [...s.display.slice(0, 3), memStr];
-          break;
-        }
-
-        case 'data': s.calcMode = 'stat'; break;
-        case 'stat': s.calcMode = 'stat'; break;
-        case 'table': s.calcMode = 'table'; break;
-
-        case 'enter': {
-          if (!s.expression.trim()) break;
-          try {
-            let expr = s.expression;
-            const opens = (expr.match(/\(/g) || []).length;
-            const closes = (expr.match(/\)/g) || []).length;
-            for (let i = 0; i < opens - closes; i++) expr += ')';
-
-            const result = evaluate(expr, s);
-            const formatted = formatResult(result, s);
-            s.ans = result;
-            s.result = formatted;
-            s.history = [{ expr: s.expression, result: formatted }, ...s.history].slice(0, 50);
-            s.display = [s.display[2] || '', s.display[3] || '', s.expression, formatted];
-            s.expression = '';
-          } catch (e: any) {
-            s.error = e.message || 'Error';
-          }
-          break;
-        }
-
-        case 'left': s.cursorPos = Math.max(0, s.cursorPos - 1); break;
-        case 'right': s.cursorPos = Math.min(s.expression.length, s.cursorPos + 1); break;
-      }
-
-      return s;
-    });
-  }, []);
+  const previousAngle = useRef(state.angleMode);
+  useEffect(() => {
+    if (previousAngle.current !== state.angleMode) {
+      previousAngle.current = state.angleMode;
+      track('mode_change', { angle_mode: state.angleMode, model: activeModel.id });
+    }
+  }, [state.angleMode, activeModel.id]);
 
   // Keyboard
   useEffect(() => {
@@ -498,9 +452,7 @@ export default function Calculator({ model }: CalculatorProps) {
       'q': '√', 'p': 'π',
     };
     const handler = (e: KeyboardEvent) => {
-      // Don't hijack browser/system shortcuts or input fields
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (!acceptsCalculatorKey(e)) return;
       const a = map[e.key];
       if (a) { e.preventDefault(); handleKey(a); }
     };
@@ -544,21 +496,21 @@ export default function Calculator({ model }: CalculatorProps) {
 
             {/* Current expression with MathPrint */}
             <div className="text-base sm:text-lg min-h-8 flex items-center relative">
-              {state.expression ? (
-                <MathPrintExpr tokens={mathTokens} />
-              ) : (
-                <span className="opacity-35">0</span>
-              )}
-              <span className="animate-pulse ml-0.5 w-0.5 h-5 bg-current inline-block opacity-70" />
+              <MathPrintExpr tokens={mathTokens} cursorPos={state.cursorPos}
+                onSelectPos={state.expression ? cursorPos => updateState({
+                  cursorPos, error: null, message: null, justEvaluated: false,
+                }) : undefined} />
             </div>
 
             {/* Result line */}
             <div className="text-right text-2xl sm:text-3xl font-bold min-h-9 leading-9 flex items-center justify-end gap-2">
               {state.error ? (
                 <span className="text-red-800 text-lg sm:text-xl">{state.error}</span>
+              ) : state.message ? (
+                <span className="text-sm leading-snug break-all">{state.message}</span>
               ) : (
                 <>
-                  <ResultDisplay value={state.result || state.display[3] || ''} state={state} />
+                  <ResultDisplay value={state.result} state={state} />
                   {state.result && (
                     <button
                       onClick={() => {
@@ -595,7 +547,7 @@ export default function Calculator({ model }: CalculatorProps) {
           {keys.map((row, ri) => (
             <div key={ri} className="grid grid-cols-5 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
               {row.map((key, ki) => (
-                <button key={ki} onClick={() => handleKey(key.action)}
+                <button key={ki} data-calc-key={key.action} onClick={() => handleKey(key.action)}
                   className={`relative min-h-[48px] sm:min-h-[54px] rounded-lg pt-4 sm:pt-5 pb-1.5 sm:pb-2 px-1 text-[14px] sm:text-[16px] font-semibold select-none
                     transition-all duration-75 shadow-sm active:shadow-none active:translate-y-px
                     focus:outline-none focus:ring-2 focus:ring-amber-300/70
@@ -628,7 +580,7 @@ export default function Calculator({ model }: CalculatorProps) {
         {showHistory && state.history.length > 0 && (
           <div className="mt-2 rounded-lg bg-[#1e293b] border border-[#334155] p-3 max-h-48 overflow-y-auto">
             {state.history.map((h, i) => (
-              <button key={i} onClick={() => updateState({ expression: h.expr })}
+              <button key={i} onClick={() => updateState({ expression: h.expr, cursorPos: h.expr.length, error: null, message: null, justEvaluated: false })}
                 className="w-full text-left text-sm py-1.5 border-b border-[#334155]/50 last:border-0 hover:bg-[#334155]/30 rounded px-1 transition-colors">
                 <div className="text-gray-400 text-xs font-mono">
                   <MathPrintExpr tokens={parseMathPrint(h.expr)} />

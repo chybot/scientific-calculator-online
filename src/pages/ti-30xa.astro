@@ -1,4 +1,5 @@
 ---
+import RecommendationItem from '../components/RecommendationItem.astro';
 import AdSlot from '../components/AdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Calculator from '../components/calculator/Calculator';
@@ -131,12 +132,12 @@ const jsonLd = [
 
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Other Calculators</h3>
-          <ul class="text-sm text-text-muted space-y-2">
-            <li><a href="/" data-cta="sidebar:ti-30xs" class="text-primary hover:underline">TI-30XS MultiView</a></li>
-            <li><a href="/ti-30xiis/" data-cta="sidebar:ti-30xiis" class="text-primary hover:underline">TI-30XIIS</a></li>
-            <li><a href="/ti-85/" data-cta="sidebar:ti-85" class="text-primary hover:underline">TI-85 Calculator</a></li>
-            <li><a href="/ti-84/" data-cta="sidebar:ti-84" class="text-primary hover:underline">TI-84 Plus</a></li>
-            <li><a href="/calculators/" data-cta="sidebar:all" class="text-primary hover:underline">View All</a></li>
+          <ul class="text-sm text-text-muted space-y-1">
+            <RecommendationItem href="/" title="TI-30XS MultiView" cta="sidebar:ti-30xs" />
+            <RecommendationItem href="/ti-30xiis/" title="TI-30XIIS" cta="sidebar:ti-30xiis" />
+            <RecommendationItem href="/ti-85/" title="TI-85 Calculator" cta="sidebar:ti-85" />
+            <RecommendationItem href="/ti-84/" title="TI-84 Plus" cta="sidebar:ti-84" />
+            <RecommendationItem href="/calculators/" title="View All" cta="sidebar:all" />
           </ul>
         </div>
       </aside>
