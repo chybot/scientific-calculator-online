@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti30xiis } from '../../calculators/ti-30xiis';
 
-const title = 'Calculadora TI-30X IIS en Línea Gratis — Simulador Científico (2026)';
-const description = 'Calculadora TI-30X IIS en línea gratuita. Calculadora científica de dos líneas con entrada EOS, fracciones, trigonometría, logaritmos y estadísticas. Sin descarga.';
+const title = "Calculadora TI-30X IIS en línea | Teclado científico";
+const description = "Practica con el teclado TI-30X IIS y la pantalla web de cuatro líneas. La calculadora física tiene dos líneas. Fracciones y estadística de una o dos variables.";
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-30xiis/' },
@@ -21,7 +21,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulador de Calculadora TI-30X IIS',
-    description: 'Simulador gratuito en línea de la calculadora científica TI-30X IIS con pantalla de dos líneas, fracciones, trigonometría, logaritmos y estadísticas.',
+    description,
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/es/ti-30xiis/',
@@ -41,8 +41,8 @@ const jsonLd = [
     '@type': 'FAQPage',
     inLanguage: 'es',
     mainEntity: [
-      { '@type': 'Question', name: '¿Existe una calculadora TI-30X IIS en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Este simulador gratuito de la calculadora científica de dos líneas TI-30X IIS funciona en tu navegador. Misma entrada de expresiones EOS, tecla de fracciones a b/c, trigonometría en DEG/RAD/GRAD, log/ln y estadísticas. Sin descarga, sin registro. Nota: Este es un simulador desarrollado independientemente, no un producto oficial de Texas Instruments.' } },
-      { '@type': 'Question', name: '¿Cuál es la diferencia entre la TI-30X IIS y la TI-30XS MultiView?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30X IIS muestra dos líneas (la expresión arriba y el resultado abajo) y usa la tecla de fracciones a b/c. La TI-30XS MultiView muestra hasta cuatro líneas y representa las fracciones y exponentes en formato natural de libro de texto (MathPrint). Ambas están aprobadas para SAT y ACT, mientras que el GED exige específicamente la TI-30XS MultiView.' } },
+      { '@type': 'Question', name: '¿Existe una calculadora TI-30X IIS en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: "La TI-30X IIS física tiene dos líneas. Aquí el teclado TI-30X IIS usa la pantalla LCD web compartida de cuatro líneas. Pulsa la expresión o usa ← y → para insertar cifras o borrar con DEL. Tras ENTER, pulsa ← para editar la última expresión." } },
+      { '@type': 'Question', name: '¿Cuál es la diferencia entre la TI-30X IIS y la TI-30XS MultiView?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30X IIS física muestra dos líneas (la expresión arriba y el resultado abajo) y usa la tecla de fracciones a b/c. La TI-30XS MultiView muestra hasta cuatro líneas y representa las fracciones y exponentes en formato natural de libro de texto (MathPrint). Ambas están aprobadas para SAT y ACT, mientras que el GED exige específicamente la TI-30XS MultiView.' } },
       { '@type': 'Question', name: '¿En qué exámenes está permitida la TI-30X IIS?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30X IIS física está permitida en el SAT, PSAT, ACT (Matemáticas) y exámenes AP de ciencias compatibles como AP Biology, Chemistry y Physics (para el GED presencial solo se permite la TI-30XS MultiView). En exámenes digitales compatibles puedes usar la herramienta integrada o una calculadora física autorizada; este simulador web es solo para práctica.' } },
     ],
   },
@@ -59,8 +59,7 @@ const jsonLd = [
         Calculadora TI-30X IIS en Línea <span class="text-primary">Gratis</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulador gratuito en línea de la calculadora científica de dos líneas TI-30X IIS. Entrada de
-        expresiones EOS, fracciones, trigonometría, logaritmos y estadísticas — directamente en tu navegador.
+        La TI-30X IIS física tiene dos líneas. Aquí el teclado TI-30X IIS usa la pantalla LCD web compartida de cuatro líneas. Pulsa la expresión o usa ← y → para insertar cifras o borrar con DEL. Tras ENTER, pulsa ← para editar la última expresión.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         No afiliado a Texas Instruments. Simulador desarrollado independientemente.
@@ -87,7 +86,7 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Funciones</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Pantalla de 2 líneas (expresión + resultado)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> LCD web de cuatro líneas</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Entrada algebraica EOS</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Tecla de fracciones (a b/c)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Modos DEG / RAD / GRAD</li>
@@ -118,24 +117,23 @@ const jsonLd = [
           ¿Buscas una <strong class="text-text">calculadora TI-30X IIS en línea</strong>? La TI-30X IIS es una de
           las calculadoras científicas más utilizadas en las aulas — un modelo de
           <strong class="text-text">pantalla de dos líneas</strong> que muestra a la vez la expresión que escribiste
-          y el resultado. Este simulador gratuito reproduce el mismo comportamiento de entrada de expresiones EOS
-          en tu navegador — <strong class="text-text">totalmente gratis, sin descarga</strong>.
+          y el resultado. El simulador añade cuatro líneas y la pestaña TABLE — <strong class="text-text">totalmente gratis, sin descarga</strong>.
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">¿Qué puede hacer esta calculadora TI-30X IIS en línea?</h3>
         <ul class="list-disc pl-6 space-y-1">
           <li><strong class="text-text">Entrada EOS</strong> — escribe la expresión completa en la línea superior y ve el resultado abajo</li>
           <li><strong class="text-text">Retroceder y editar</strong> — pulsa ← o → para corregir la expresión anterior sin reescribirla</li>
-          <li><strong class="text-text">Fracciones</strong> — entrada a b/c, alternar número mixto / impropio, conversión F↔D</li>
+          <li><strong class="text-text">Fracciones</strong> — <code>3 a b/c 4 ENTER</code> → 0.75 (3/4)</li>
           <li><strong class="text-text">Trigonometría</strong> — sin, cos, tan e inversas en DEG / RAD / GRAD</li>
           <li><strong class="text-text">Logaritmos y exponenciales</strong> — log, ln, 10^x, e^x</li>
           <li><strong class="text-text">Notación científica</strong> — tecla EE</li>
           <li><strong class="text-text">Estadística</strong> — análisis de 1 y 2 variables con regresión</li>
           <li><strong class="text-text">Memoria</strong> — STO / RCL hasta 7 variables</li>
-          <li><strong class="text-text">Combinatoria</strong> — nPr y nCr</li>
+          <li><strong class="text-text">Combinatoria</strong> — nCr (2nd → x⁻¹), nPr = n! ÷ (n − r)!</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-text pt-4">TI-30X IIS vs TI-30XA vs TI-30XS MultiView</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">TI-30X IIS vs TI-30XA vs TI-30XS MultiView (handhelds)</h3>
         <p>
           La <strong class="text-text">TI-30XA</strong> tiene una pantalla de una línea y no permite editar la
           expresión anterior. La <strong class="text-text">TI-30X IIS</strong> muestra dos líneas y permite
@@ -175,11 +173,11 @@ const jsonLd = [
       <div class="space-y-4">
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Existe una calculadora TI-30X IIS en línea gratis?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Sí. Este simulador gratuito de TI-30X IIS funciona en tu navegador con entrada EOS de dos líneas — sin instalación, sin registro.</p>
+          <p class="mt-3 text-text-muted text-sm">La TI-30X IIS física tiene dos líneas. Aquí el teclado TI-30X IIS usa la pantalla LCD web compartida de cuatro líneas. Pulsa la expresión o usa ← y → para insertar cifras o borrar con DEL. Tras ENTER, pulsa ← para editar la última expresión.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Cuál es la diferencia entre la TI-30X IIS y la TI-30XS MultiView?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La TI-30X IIS muestra dos líneas y usa la tecla de fracciones a b/c. La TI-30XS MultiView muestra hasta cuatro líneas con formato natural (MathPrint). Si tu libro muestra fracciones apiladas, usa la <a href="/es/ti-30xs/" class="underline">TI-30XS MultiView</a>.</p>
+          <p class="mt-3 text-text-muted text-sm">La TI-30X IIS física muestra dos líneas y usa la tecla de fracciones a b/c. La TI-30XS MultiView muestra hasta cuatro líneas con formato natural (MathPrint). Si tu libro muestra fracciones apiladas, usa la <a href="/es/ti-30xs/" class="underline">TI-30XS MultiView</a>.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿En qué exámenes está permitida la TI-30X IIS?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

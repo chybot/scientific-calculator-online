@@ -60,24 +60,24 @@ const calculatorCards = [
   },
   {
     slug: '/ti-nspire/',
-    name: 'TI-Nspire CX II',
-    description: 'Color graphing calculator with scientific, trig and statistics workflows. Popular for AP Calc, AP Stats and IB Math.',
-    features: ['Color Screen', 'Stats', 'IB Math', 'AP Calc'],
+    name: 'TI-Nspire CX (non-CAS)',
+    description: 'Practice scientific calculations, regression and tables. No CAS, documents or graphing.',
+    features: ['Non-CAS', 'Stats', 'Table Mode'],
     badge: 'New',
   },
   {
     slug: '/ti-30xa/',
     name: 'TI-30XA Scientific',
-    description: 'Classic single-line scientific calculator simulator. Fractions, trig, hyperbolic, and 1-Var statistics. Physical model is permitted on SAT, ACT, and eligible AP science exams.',
-    features: ['Single Line', 'a b/c Fractions', 'Hyperbolic', '1-Var Stats', 'SAT/ACT Practice'],
+    description: 'Practice a b/c fractions, trig and one-variable statistics on a four-line web LCD. The handheld has one line.',
+    features: ['EE', 'a b/c Fractions', '1-Var Stats', 'SAT/ACT Practice'],
     badge: 'Classic',
   },
   {
     slug: '/ti-30xiis/',
     name: 'TI-30X IIS Scientific',
-    description: 'Two-line scientific calculator simulator with EOS™ expression entry. Physical model is permitted on SAT, ACT, and eligible AP science exams.',
-    features: ['2-Line Display', 'EOS Entry', 'Fractions', '1-Var & 2-Var Stats', 'SAT/ACT Practice'],
-    badge: 'Two-Line',
+    description: 'The two-line handheld inspires this keypad. The web version adds a four-line LCD and function tables.',
+    features: ['4-Line Web LCD', 'EOS Entry', 'Fractions', '1-Var & 2-Var Stats', 'SAT/ACT Practice'],
+    badge: 'Scientific',
   },
 ];
 ---
@@ -95,8 +95,7 @@ const calculatorCards = [
         Free Online Calculator <span class="text-primary">Simulators</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Choose from our collection of free scientific calculator simulators.
-        All calculators work in your browser — no download needed.
+        Choose <a class="text-primary underline" href="/">TI-30XS</a> for fractions or <a class="text-primary underline" href="/ti-84/">TI-84</a> for Y= graphs. <a class="text-primary underline" href="#compare">Compare all keypads</a> for homework and exam prep. External websites are prohibited during proctored exams.
       </p>
     </div>
 
@@ -130,6 +129,56 @@ const calculatorCards = [
       ))}
     </div>
 
+    <section id="compare" class="mt-12 scroll-mt-24 space-y-4">
+      <h2 class="text-2xl font-bold">Cross-Model Specification &amp; Exam Practice Comparison Table</h2>
+      <p class="text-text-muted">These web keypads share a four-line LCD and an f(x) table. Only the TI-84 Plus and TI-83 Plus pages add graphing. Physical displays and exam permissions vary.</p>
+      <p class="text-sm text-text-muted md:hidden">Scroll the table sideways to compare statistics and practice topics.</p>
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Calculator comparison">
+        <table class="w-full min-w-[40rem] text-sm text-left">
+          <thead><tr><th scope="col">Open keypad</th><th scope="col">Display features</th><th scope="col">STAT</th><th scope="col">Practice</th></tr></thead>
+          <tbody class="text-text-muted">
+            <tr class="border-t border-border">
+              <th scope="row" class="py-3 pr-3"><a class="text-primary underline" href="/">TI-30XS</a></th>
+              <td class="pr-3">n/d fractions</td><td class="pr-3">1-Var, 2-Var</td><td>GED math, NAPLEX arithmetic</td>
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="py-3 pr-3"><a class="text-primary underline" href="/ti-30xiis/">TI-30X IIS</a></th>
+              <td class="pr-3">a b/c, EE and ENG</td><td class="pr-3">1-Var, 2-Var</td><td>Chemistry, regression</td>
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="py-3 pr-3"><a class="text-primary underline" href="/ti-30xa/">TI-30XA</a></th>
+              <td class="pr-3">a b/c, EE and ENG</td><td class="pr-3">1-Var only</td><td>Introductory statistics</td>
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="py-3 pr-3"><a class="text-primary underline" href="/ti-84/">TI-84</a> Plus / <a class="text-primary underline" href="/ti-83/">TI-83 Plus</a></th>
+              <td class="pr-3">Y=, TRACE, up to three curves</td><td class="pr-3">1-Var, 2-Var</td><td>Algebra II, AP Calculus graph practice</td>
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="py-3 pr-3"><a class="text-primary underline" href="/ti-85/">TI-85</a></th>
+              <td class="pr-3">ABS and powers</td><td class="pr-3">1-Var, 2-Var</td><td>Physics, engineering</td>
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="py-3 pr-3"><a class="text-primary underline" href="/ti-nspire/">TI-Nspire CX</a> (web non-CAS keypad)</th>
+              <td class="pr-3">Numerical calculations</td><td class="pr-3">1-Var, 2-Var</td><td>Trig, linear regression</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="text-xl font-semibold">Which calculator should I use?</h3>
+      <details><summary class="cursor-pointer font-medium">Which keypad matches the GED examples?</summary>
+        <p>The <a class="text-primary underline" href="/ged-calculator/">GED guide</a> uses the TI-30XS layout. Enter 3 n/d 4 ENTER to see 0.75 and 3/4 together.</p>
+      </details>
+      <details><summary class="cursor-pointer font-medium">Can I plot a curve on the TI-Nspire CX page?</summary>
+        <p>That keypad generates numerical tables. Use the <a class="text-primary underline" href="/graphing-calculator/">graphing calculator</a> to plot and trace curves.</p>
+      </details>
+      <details><summary class="cursor-pointer font-medium">Which TI-30 supports linear regression here?</summary>
+        <p>Choose 2-Var in STAT on the <a class="text-primary underline" href="/">TI-30XS</a> or <a class="text-primary underline" href="/ti-30xiis/">TI-30X IIS</a>. The TI-30XA page handles one variable.</p>
+      </details>
+      <details><summary class="cursor-pointer font-medium">Can I open these pages during an exam?</summary>
+        <p>No. Check the <a class="text-primary underline" href="/guides/sat-act-calculator-policy/">SAT and ACT model list</a> or <a class="text-primary underline" href="/guides/ap-exam-calculator-policy/">AP course table</a> before choosing a handheld.</p>
+      </details>
+    </section>
+
     <!-- Exam Practice Simulators -->
     <section class="mt-14">
       <div class="text-center mb-8">
@@ -147,7 +196,7 @@ const calculatorCards = [
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">Exam Prep</span>
           </div>
           <p class="text-sm text-text-muted mb-3">
-            TI-30XS MultiView browser simulator with GED Math Part 1 &amp; Part 2 rules, fraction toggle, roots, and table mode cheat sheet.
+            TI-30XS MultiView browser simulator with GED Math Part 1 &amp; Part 2 rules, automatic fraction display, roots, and table mode cheat sheet.
           </p>
           <div class="text-sm text-primary font-medium group-hover:underline">Open GED Calculator →</div>
         </a>
@@ -222,9 +271,7 @@ const calculatorCards = [
       <h2 class="text-2xl font-bold mb-4">About Our Online Calculators</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          Our <strong class="text-text">free online calculator simulators</strong> are designed for students
-          who need scientific calculator functions right in their browser. Each calculator provides
-          the core functions you need for math, science, and engineering coursework.
+          Use ← and → or click an expression to edit it. Immediately after ENTER, press ← to recall the calculation. In TABLE, choose Start and Step to generate ten rows.
         </p>
         <p>
           All calculators are <strong class="text-text">completely free</strong>, require

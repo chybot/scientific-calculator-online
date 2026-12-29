@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { tiNspire } from '../../calculators/ti-nspire';
 
-const title = 'Calculadora TI-Nspire en Línea Gratis — Simulador CX II (2026)';
-const description = 'Calculadora TI-Nspire CX II en línea gratuita. Funciones científicas, trigonometría, logaritmos, estadísticas y modo tabla. Sin descarga — funciona en ordenador y móvil.';
+const title = "TI-Nspire CX sin CAS | Cálculo científico, estadística y tablas";
+const description = "Practica cálculo científico, estadística y tablas de funciones con el teclado TI-Nspire CX sin CAS. Sin álgebra simbólica, documentos multipágina ni gráficos en color.";
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-nspire/' },
@@ -21,7 +21,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulador de Calculadora TI-Nspire CX',
-    description: 'Simulador gratuito en línea de la calculadora TI-Nspire CX II con funciones científicas, trigonometría, estadísticas y modo tabla.',
+    description,
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/es/ti-nspire/',
@@ -56,11 +56,10 @@ const jsonLd = [
 
     <div class="text-center mb-8">
       <h1 class="text-3xl md:text-4xl font-bold mb-3">
-        Calculadora TI-Nspire en Línea <span class="text-primary">Gratis</span>
+        TI-Nspire CX sin CAS | Cálculo científico, estadística y tablas
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulador gratuito en línea de la calculadora gráfica a color TI-Nspire CX II. Funciones científicas,
-        trigonometría, estadísticas y modo tabla — directamente en tu navegador.
+        Practica cálculo científico, estadística y tablas de funciones con el teclado TI-Nspire CX sin CAS. Sin álgebra simbólica, documentos multipágina ni gráficos en color. Solo para tareas y preparación. Prohibido durante exámenes supervisados. <a class="text-primary underline" href="/ti-84/">Traza funciones con Y= en la TI-84</a>.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         No afiliado a Texas Instruments. Simulador desarrollado independientemente.
@@ -87,7 +86,7 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Funciones</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Teclas 2nd / menu / plantillas</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Teclas 2nd / menu / DEL</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Modos DEG / RAD / GRAD</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Pantalla matemática natural</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trigonometría e inversas</li>
@@ -130,7 +129,7 @@ const jsonLd = [
           <li><strong class="text-text">Estadística</strong> — análisis de 1 y 2 variables con regresión en el panel STAT</li>
           <li><strong class="text-text">Modo tabla</strong> — escribe f(x) y genera una tabla x-y como en la app TABLE de la Nspire</li>
           <li><strong class="text-text">Memoria STO→ / RCL</strong> — 7 variables (x, y, z, t, a, b, c)</li>
-          <li><strong class="text-text">Combinatoria</strong> — nPr y nCr desde la capa 2nd</li>
+          <li><strong class="text-text">Combinatoria</strong> — nCr (2nd → x⁻¹), nPr = n! ÷ (n − r)!</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-Nspire CX II CAS</h3>

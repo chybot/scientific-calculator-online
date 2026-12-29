@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti30xa } from '../../calculators/ti-30xa';
 
-const title = 'Calculadora TI-30XA en Línea Gratis — Simulador Científico (2026)';
-const description = 'Calculadora TI-30XA en línea gratuita. Calculadora científica de una línea con fracciones, trigonometría, logaritmos y estadísticas. Sin descarga — funciona en ordenador y móvil.';
+const title = 'Calculadora TI-30XA en Línea Gratis — Simulador Científico';
+const description = 'Simulador gratuito de la calculadora científica TI-30XA en línea: fracciones a b/c, trigonometría DEG/RAD/GRAD, logaritmos, EE y estadística 1-Var para estudio.';
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-30xa/' },
@@ -21,7 +21,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulador de Calculadora TI-30XA',
-    description: 'Simulador gratuito en línea de la calculadora científica TI-30XA con pantalla de una línea, fracciones, trigonometría, logaritmos y estadísticas.',
+    description: 'Simulador gratuito en línea del teclado científico TI-30XA con pantalla web de 4 líneas, fracciones a b/c, trigonometría, logaritmos, notación EE y estadística 1-Var.',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/es/ti-30xa/',
@@ -42,7 +42,7 @@ const jsonLd = [
     inLanguage: 'es',
     mainEntity: [
       { '@type': 'Question', name: '¿Existe una calculadora TI-30XA en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Este simulador gratuito de la calculadora científica TI-30XA funciona en tu navegador. Soporta el mismo conjunto de teclas que la TI-30XA física: fracciones, trigonometría, logaritmos, estadísticas, notación científica y memoria. Sin descarga, sin registro. Nota: Esta es una herramienta desarrollada independientemente, no un producto oficial de Texas Instruments.' } },
-      { '@type': 'Question', name: '¿Puede la TI-30XA hacer fracciones?', acceptedAnswer: { '@type': 'Answer', text: 'Sí — pulsa la tecla a b/c entre el numerador y el denominador. Para números mixtos: entero → a b/c → numerador → a b/c → denominador. Pulsa 2nd y luego d/c para alternar entre fracción impropia y número mixto.' } },
+      { '@type': 'Question', name: '¿Puede la TI-30XA hacer fracciones?', acceptedAnswer: { '@type': 'Answer', text: 'Sí — en este simulador web pulsa a b/c entre numerador y denominador (por ejemplo 3 → a b/c → 4 → =) para ver el decimal y la fracción simplificada automáticamente. Para números mixtos en el simulador escribe 1 + 1 a b/c 2 = (en la TI-30XA física se encadena a b/c y 2nd → d/c).' } },
       { '@type': 'Question', name: '¿En qué exámenes está permitida la TI-30XA?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30XA física está permitida en el SAT, PSAT, ACT (Matemáticas) y exámenes AP de ciencias compatibles como AP Biology, Chemistry y Physics (el GED presencial solo permite la TI-30XS MultiView). En exámenes digitales compatibles puedes usar la calculadora integrada o una calculadora física autorizada; este simulador web es solo para práctica.' } },
     ],
   },
@@ -59,8 +59,8 @@ const jsonLd = [
         Calculadora TI-30XA en Línea <span class="text-primary">Gratis</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulador gratuito en línea de la calculadora científica básica TI-30XA. Pantalla de una línea,
-        fracciones (a b/c), trigonometría, logaritmos y estadísticas — directamente en tu navegador.
+        Practica el teclado científico clásico TI-30XA con nuestra pantalla LCD web de 4 líneas:
+        fracciones <code>a b/c</code>, trigonometría DEG/RAD/GRAD, logaritmos, notación <code>EE</code> y estadística 1-Var. Solo para estudio y tareas (prohibido en exámenes oficiales).
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         No afiliado a Texas Instruments. Simulador desarrollado independientemente.
@@ -87,7 +87,7 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Funciones</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Pantalla de una línea</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Teclado TI-30XA + LCD web de 4 líneas</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Tecla de fracciones (a b/c)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Modos DEG / RAD / GRAD</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trigonometría e inversas</li>
@@ -115,30 +115,25 @@ const jsonLd = [
       <h2 class="text-2xl font-bold mb-4">Calculadora Científica TI-30XA en Línea Gratis</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          Esta es una <strong class="text-text">calculadora TI-30XA en línea</strong> gratuita — un simulador
-          de navegador que sigue la disposición de teclas de una línea de la TI-30XA. Úsala para
-          <strong class="text-text">álgebra, geometría, trigonometría, química, física y preparación del SAT/ACT</strong>.
-          Soporta el flujo estándar de la TI-30XA: <strong class="text-text">entrada de fracciones a b/c, notación
-          científica EE, cambio de modo DRG</strong>, log / ln y estadísticas de 1 variable.
+          Esta <strong class="text-text">calculadora TI-30XA en línea</strong> combina la disposición de 40 teclas de la TI-30XA con
+          nuestra pantalla LCD web compartida de 4 líneas (con edición por cursor <code>←</code> / <code>→</code> y toque en pantalla). Úsala para
+          <strong class="text-text">álgebra, geometría, trigonometría, química, física y práctica del SAT/ACT</strong>:
+          <strong class="text-text">entrada de fracciones a b/c, notación científica EE/ENG, modos DEG/RAD/GRAD</strong>, log / ln y estadística de 1 variable.
         </p>
         <p>
-          La <strong class="text-text">TI-30XA</strong> es la calculadora científica básica clásica de Texas
-          Instruments, vendida desde 1996. Es un <strong class="text-text">estándar en las aulas</strong>: precio
-          bajo, duradera y aprobada en prácticamente todos los exámenes estandarizados —
-          <strong class="text-text">totalmente gratis, sin descarga</strong>.
+          La <strong class="text-text">TI-30XA</strong> física es la calculadora científica de una línea clásica de Texas Instruments desde 1996.
+          El modelo físico está permitido en SAT, PSAT, ACT (Matemáticas) y exámenes AP de ciencias compatibles (el GED presencial exige la TI-30XS MultiView).
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">¿Qué puede hacer esta calculadora TI-30XA en línea?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">¿Qué soporta este simulador TI-30XA en línea?</h3>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">Operaciones científicas</strong> — potencias, raíces, recíprocos, factoriales, π, e</li>
-          <li><strong class="text-text">Fracciones</strong> — entrada a b/c, conversión impropia / mixta, alternar fracción-decimal</li>
-          <li><strong class="text-text">Trigonometría</strong> — sin, cos, tan e inversas en DEG / RAD / GRAD</li>
-          <li><strong class="text-text">Hiperbólicas</strong> — sinh, cosh, tanh mediante la capa 2nd HYP</li>
-          <li><strong class="text-text">Logaritmos y exponenciales</strong> — log, ln, 10^x, e^x</li>
-          <li><strong class="text-text">Notación científica</strong> — tecla EE, visualización ENG opcional</li>
-          <li><strong class="text-text">Estadística</strong> — 1-Var (media, σ, sx, Σx, Σx²)</li>
-          <li><strong class="text-text">Memoria</strong> — STO / RCL hasta 7 variables</li>
-          <li><strong class="text-text">Combinatoria</strong> — nPr y nCr</li>
+          <li><strong class="text-text">Operaciones científicas</strong> — potencias (<code>^</code>, <code>x²</code>, <code>2nd → x³</code>), raíces (<code>√</code>, <code>2nd → ³√</code>), recíprocos (<code>x⁻¹</code>), factoriales (<code>!</code>), <code>π</code> y <code>e</code></li>
+          <li><strong class="text-text">Fracciones</strong> — tecla <code>a b/c</code> con resultado automático en decimal y fracción simplificada</li>
+          <li><strong class="text-text">Trigonometría</strong> — <code>sin</code>, <code>cos</code>, <code>tan</code> e inversas (<code>2nd</code>) en DEG / RAD / GRAD</li>
+          <li><strong class="text-text">Logaritmos y exponenciales</strong> — <code>log</code>, <code>ln</code>, <code>2nd → 10^</code> y <code>2nd → e^</code></li>
+          <li><strong class="text-text">Notación científica</strong> — tecla <code>EE</code> y visualización <code>2nd → ENG</code></li>
+          <li><strong class="text-text">Estadística 1-Var</strong> — media (<code>x̄</code>), <code>σx</code>, <code>Sx</code>, <code>Σx</code>, <code>Σx²</code> y mediana en la pestaña <code>STAT</code></li>
+          <li><strong class="text-text">Memoria y combinatoria</strong> — <code>STO</code> / <code>2nd → RCL</code> en 7 variables y <code>2nd → nCr</code></li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-30XA vs TI-30XS MultiView</h3>
@@ -177,7 +172,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Puede la TI-30XA hacer fracciones?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Sí. Usa la tecla a b/c entre el numerador y el denominador. Para números mixtos: entero → a b/c → numerador → a b/c → denominador. Pulsa 2nd y luego d/c para alternar entre forma mixta e impropia.</p>
+          <p class="mt-3 text-text-muted text-sm">Sí. En este simulador web usa <code>a b/c</code> entre numerador y denominador (p. ej. <code>3 → a b/c → 4 → =</code>) para mostrar el resultado decimal y la fracción simplificada. Para números mixtos escribe <code>1 + 1 a b/c 2 =</code> (en la TI-30XA física se usa <code>a b/c</code> encadenado y <code>2nd → d/c</code>).</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿En qué exámenes está permitida la TI-30XA?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

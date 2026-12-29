@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { tiNspire } from '../../calculators/ti-nspire';
 
-const title = 'Calculatrice TI-Nspire en Ligne Gratuite — Simulateur Graphique Couleur (2026)';
-const description = 'Calculatrice TI-Nspire CX II en ligne gratuite. Simulateur graphique couleur avec fonctions scientifiques, trigonométrie, statistiques, mode tableau. Sans téléchargement, sur ordinateur et mobile.';
+const title = "TI-Nspire CX sans CAS | Calcul scientifique, statistiques et tables";
+const description = "Clavier TI-Nspire CX sans CAS pour le calcul scientifique, les statistiques et les tables de valeurs. Sans calcul formel, documents multipages ni tracé couleur.";
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-nspire/' },
@@ -21,7 +21,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulateur de Calculatrice TI-Nspire CX',
-    description: 'Simulateur gratuit en ligne de la calculatrice graphique couleur TI-Nspire CX II — fonctions scientifiques, trigonométrie, statistiques, mode tableau.',
+    description,
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/fr/ti-nspire/',
@@ -56,11 +56,10 @@ const jsonLd = [
 
     <div class="text-center mb-8">
       <h1 class="text-3xl md:text-4xl font-bold mb-3">
-        Calculatrice TI-Nspire en Ligne <span class="text-primary">Gratuite</span>
+        TI-Nspire CX sans CAS | Calcul scientifique, statistiques et tables
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulateur gratuit en ligne de la calculatrice graphique couleur TI-Nspire CX II : fonctions
-        scientifiques, trigonométrie, statistiques et mode tableau — directement dans votre navigateur.
+        Clavier TI-Nspire CX sans CAS pour le calcul scientifique, les statistiques et les tables de valeurs. Sans calcul formel, documents multipages ni tracé couleur. Pour les devoirs et les révisions uniquement. Interdit pendant les examens surveillés. <a class="text-primary underline" href="/ti-84/">Tracer des courbes avec Y= sur la TI-84</a>.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Non affilié à Texas Instruments. Simulateur développé indépendamment.
@@ -134,7 +133,7 @@ const jsonLd = [
           <li><strong class="text-text">Statistiques</strong> — analyse 1-Var et 2-Var avec régression</li>
           <li><strong class="text-text">Mode tableau</strong> — saisir f(x) et générer une table x-y comme sur la Nspire</li>
           <li><strong class="text-text">Mémoire STO→ / RCL</strong> — 7 variables (x, y, z, t, a, b, c)</li>
-          <li><strong class="text-text">Combinatoires</strong> — Permutations (nPr) et combinaisons (nCr)</li>
+          <li><strong class="text-text">Combinatoires</strong> — nCr (2nd → x⁻¹), nPr = n! ÷ (n − r)!</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-Nspire CX II vs TI-84 Plus : Quelle est la différence ?</h3>

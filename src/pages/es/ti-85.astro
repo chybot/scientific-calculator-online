@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti85 } from '../../calculators/ti-85';
 
-const title = 'Calculadora TI-85 en Línea Gratis — Simulador Científico (2026)';
-const description = 'Calculadora TI-85 en línea gratuita. Funciones científicas avanzadas, trigonometría, logaritmos, estadísticas. Sin descarga — funciona en ordenador y móvil.';
+const title = "Calculadora TI-85 en línea | Teclado científico, STAT y TABLE";
+const description = "Teclado científico TI-85 con DEG/RAD/GRAD, regresión en STAT y tablas en TABLE. Sin números complejos, matrices, resolución de ecuaciones ni gráficos.";
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-85/' },
@@ -21,7 +21,16 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulador de Calculadora TI-85',
-    description: 'Simulador gratuito en línea de la calculadora científica TI-85 con funciones avanzadas, trigonometría, logaritmos y estadísticas.',
+    description,
+    featureList: [
+      "Trigonometría y funciones inversas (DEG/RAD/GRAD)",
+      "log, ln, 10^, e^, ^, √, ³√, ABS",
+      "nCr, nPr = n! ÷ (n − r)!",
+      "Potencias de diez (× 10 ^)",
+      "STO→ / RCL (x, y, z, t, a, b, c)",
+      "STAT: una y dos variables con regresión lineal",
+      "TABLE: f(x), Start, Step",
+    ],
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/es/ti-85/',
@@ -59,8 +68,7 @@ const jsonLd = [
         Calculadora TI-85 en Línea <span class="text-primary">Gratis</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulador gratuito en línea de la calculadora científica TI-85 con funciones avanzadas:
-        trigonometría, logaritmos, estadísticas — directamente en tu navegador.
+        Teclado científico TI-85 con DEG/RAD/GRAD, regresión en STAT y tablas en TABLE. Sin números complejos, matrices, resolución de ecuaciones ni gráficos. <a class="text-primary underline" href="/graphing-calculator/">Graficar una función</a>.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         No afiliado a Texas Instruments. Simulador desarrollado independientemente.
@@ -134,7 +142,7 @@ const jsonLd = [
           <li><strong class="text-text">Estadística</strong> — análisis de datos de 1 y 2 variables</li>
           <li><strong class="text-text">Modo tabla</strong> — generar tablas x-y desde una función</li>
           <li><strong class="text-text">Memoria</strong> — almacenar y recuperar 7 variables</li>
-          <li><strong class="text-text">Combinatoria</strong> — permutaciones (nPr) y combinaciones (nCr)</li>
+          <li>Para combinaciones, pulsa 2nd y x⁻¹ (nCr). Para permutaciones, usa nPr = n! ÷ (n − r)!. Escribe × 10 ^ y el exponente para notación científica. En notación de ingeniería usa exponentes múltiplos de tres. Este teclado no tiene teclas EE, ENG ni nPr.</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-85 vs TI-84: ¿Cuál es la diferencia?</h3>

@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti85 } from '../../calculators/ti-85';
 
-const title = 'Calculatrice TI-85 en Ligne Gratuite — Simulateur Scientifique (2026)';
-const description = 'Calculatrice TI-85 en ligne gratuite. Fonctions scientifiques, trigonométrie, logarithmes, statistiques. Sans téléchargement, fonctionne sur ordinateur et mobile.';
+const title = "Calculatrice TI-85 en ligne | Clavier scientifique, STAT et TABLE";
+const description = "Clavier scientifique TI-85 avec DEG/RAD/GRAD, régression dans STAT et tables dans TABLE. Sans calcul complexe, matrices, solveur ni tracé de courbes.";
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-85/' },
@@ -21,7 +21,16 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulateur de Calculatrice TI-85',
-    description: 'Simulateur gratuit en ligne de la calculatrice scientifique TI-85 — fonctions avancées, trigonométrie, statistiques.',
+    description,
+    featureList: [
+      "Trigonométrie et fonctions inverses (DEG/RAD/GRAD)",
+      "log, ln, 10^, e^, ^, √, ³√, ABS",
+      "nCr, nPr = n! ÷ (n − r)!",
+      "Puissances de dix (× 10 ^)",
+      "STO→ / RCL (x, y, z, t, a, b, c)",
+      "STAT : une et deux variables avec régression linéaire",
+      "TABLE: f(x), Start, Step",
+    ],
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/fr/ti-85/',
@@ -59,8 +68,7 @@ const jsonLd = [
         Calculatrice TI-85 en Ligne <span class="text-primary">Gratuite</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulateur gratuit en ligne de la calculatrice scientifique TI-85 avec fonctions avancées :
-        trigonométrie, logarithmes, statistiques — directement dans votre navigateur.
+        Clavier scientifique TI-85 avec DEG/RAD/GRAD, régression dans STAT et tables dans TABLE. Sans calcul complexe, matrices, solveur ni tracé de courbes. <a class="text-primary underline" href="/graphing-calculator/">Tracer une fonction</a>.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Non affilié à Texas Instruments. Simulateur développé indépendamment.
@@ -134,7 +142,7 @@ const jsonLd = [
           <li><strong class="text-text">Statistiques</strong> — analyse de données à 1 et 2 variables</li>
           <li><strong class="text-text">Mode tableau</strong> — générer des tables x-y depuis une fonction</li>
           <li><strong class="text-text">Mémoire</strong> — stocker et rappeler 7 variables</li>
-          <li><strong class="text-text">Combinatoires</strong> — Permutations (nPr) et combinaisons (nCr)</li>
+          <li>Pour les combinaisons, tapez 2nd puis x⁻¹ (nCr). Pour les arrangements, utilisez nPr = n! ÷ (n − r)!. En notation scientifique, tapez × 10 ^ puis l’exposant. En notation ingénieur, choisissez un multiple de trois. Ce clavier ne comporte pas de touches EE, ENG ou nPr.</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-85 vs TI-84 : Quelle est la différence ?</h3>

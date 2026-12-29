@@ -7,15 +7,24 @@ import CalculatorHub from '../components/CalculatorHub.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { ti85 } from '../calculators/ti-85';
 
-const title = 'TI-85 Calculator Online Free — Instant Browser Simulator';
-const description = 'Use a free TI-85 calculator online right in your browser. Engineering trig, logs, exponents, 1-Var & 2-Var stats, and memory keys — works on desktop & mobile, no download.';
+const title = "TI-85 Calculator Online | Scientific Keypad, STAT & TABLE";
+const description = "TI-85 scientific keypad with DEG/RAD/GRAD, STAT regression and TABLE. No complex arithmetic, matrices, equation solver or graphing.";
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — TI-85 Calculator Simulator',
-    description: 'Free online TI-85 calculator simulator with advanced scientific functions, complex numbers, and equation solving.',
+    description,
+    featureList: [
+      "Trig and inverse trig (DEG/RAD/GRAD)",
+      "log, ln, 10^, e^, ^, √, ³√, ABS",
+      "nCr, nPr = n! ÷ (n − r)!",
+      "Powers of ten (× 10 ^)",
+      "STO→ / RCL (x, y, z, t, a, b, c)",
+      "STAT: 1-Var and 2-Var with linear regression",
+      "TABLE: f(x), Start, Step",
+    ],
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/ti-85/',
@@ -24,19 +33,6 @@ const jsonLd = [
       price: '0',
       priceCurrency: 'USD',
     },
-    featureList: [
-      'Advanced scientific calculator functions',
-      'Trigonometric functions with DEG/RAD/GRAD modes',
-      'Logarithmic and exponential functions',
-      'Absolute value and advanced math',
-      'Statistics: 1-variable and 2-variable analysis',
-      'Table mode for function evaluation',
-      'Memory storage (7 variables)',
-      'Scientific notation',
-      'Combinatorics (nPr, nCr)',
-      'Works on mobile and desktop browsers',
-      'Keyboard shortcuts support',
-    ],
   },
   {
     '@context': 'https://schema.org',
@@ -72,7 +68,7 @@ const jsonLd = [
         name: 'Can the TI-85 do complex numbers?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. The TI-85 supports complex number arithmetic, which made it popular for engineering courses. Our simulator currently supports the core scientific functions, with complex number support planned for a future update.',
+          text: 'The physical TI-85 supports complex arithmetic. This web keypad works with real numbers only.',
         },
       },
       {
@@ -107,8 +103,7 @@ const jsonLd = [
         TI-85 Calculator Online <span class="text-primary">Free</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Free online TI-85 calculator simulator with advanced scientific functions.
-        Trigonometry, logarithms, statistics, and more — right in your browser.
+        TI-85 scientific keypad with DEG/RAD/GRAD, STAT regression and TABLE. No complex arithmetic, matrices, equation solver or graphing. <a class="text-primary underline" href="/graphing-calculator/">Plot a function</a>.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Not affiliated with Texas Instruments. This is an independently developed simulator.
@@ -169,9 +164,7 @@ const jsonLd = [
       <h2 class="text-2xl font-bold mb-4">Free TI-85 Calculator Online</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          Looking for a <strong class="text-text">TI-85 calculator online</strong>? This free calculator
-          simulator brings the TI-85's advanced scientific functionality to your web browser. Whether you're
-          working through engineering homework or need a quick scientific calculation, this tool has you covered.
+          In STAT, use 1-Var for a single data set or 2-Var for a linear regression. In TABLE, enter f(x) and choose Start and Step to generate ten rows.
         </p>
         <p>
           The TI-85 was one of the most popular advanced scientific calculators for college students,
@@ -185,14 +178,14 @@ const jsonLd = [
           This online TI-85 calculator simulator supports the core scientific operations:
         </p>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">Scientific Functions</strong> — All the math functions you need: powers, roots, logarithms, and exponentials</li>
+          <li><strong class="text-text">Scientific Functions</strong> — Powers (^), square roots (√) and cube roots (2nd then √)</li>
           <li><strong class="text-text">Trigonometry</strong> — sin, cos, tan and their inverses in DEG, RAD, or GRAD mode</li>
           <li><strong class="text-text">Logarithms</strong> — Natural log (ln), common log (log), and base-10/e exponentials</li>
           <li><strong class="text-text">Absolute Value</strong> — Built-in absolute value function</li>
           <li><strong class="text-text">Statistics</strong> — 1-variable and 2-variable data analysis</li>
-          <li><strong class="text-text">Table Mode</strong> — Generate x-y tables from any function</li>
-          <li><strong class="text-text">Memory</strong> — Store and recall values in 7 memory variables</li>
-          <li><strong class="text-text">Combinatorics</strong> — Permutations (nPr) and combinations (nCr)</li>
+          <li><strong class="text-text">Table Mode</strong> — Choose a starting value and step for f(x)</li>
+          <li><strong class="text-text">Memory</strong> — Store and recall values in 7 memory variables (x, y, z, t, a, b, c)</li>
+          <li>For combinations, press 2nd then x⁻¹ (nCr). For permutations, use nPr = n! ÷ (n − r)!. Enter scientific or engineering notation with × 10 ^ and an exponent. For engineering notation choose a multiple of three. This keypad has no dedicated EE, ENG or nPr key.</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-85 vs TI-84: What's the Difference?</h3>
@@ -267,9 +260,7 @@ const jsonLd = [
             <span class="text-text-muted group-open:rotate-180 transition-transform">▼</span>
           </summary>
           <p class="mt-3 text-text-muted text-sm">
-            The physical TI-85 supports complex number arithmetic, which made it popular for engineering.
-            Our simulator currently supports core scientific functions, with complex number support
-            planned for a future update.
+            The physical TI-85 supports complex arithmetic. This web keypad works with real numbers only.
           </p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">

@@ -7,8 +7,8 @@ import CalculatorHub from '../../components/CalculatorHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { ti30xa } from '../../calculators/ti-30xa';
 
-const title = 'Calculatrice TI-30XA en Ligne Gratuite — Simulateur Scientifique Basique (2026)';
-const description = 'Calculatrice TI-30XA en ligne gratuite. Calculatrice scientifique basique à une ligne : fractions (a b/c), trigonométrie, logarithmes, statistiques. Sans téléchargement, sur ordinateur et mobile.';
+const title = 'Calculatrice TI-30XA en Ligne Gratuite — Simulateur Scientifique';
+const description = 'Simulateur gratuit de la calculatrice scientifique TI-30XA en ligne : fractions a b/c, trigonométrie DEG/RAD/GRAD, logarithmes, notation EE et statistiques 1-Var.';
 
 const alternates = [
   { lang: 'en', url: 'https://scientificcalc.org/ti-30xa/' },
@@ -21,7 +21,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — Simulateur de Calculatrice TI-30XA',
-    description: 'Simulateur gratuit en ligne de la calculatrice scientifique TI-30XA — affichage une ligne, fractions, trigonométrie, logarithmes, statistiques.',
+    description: 'Simulateur gratuit en ligne du clavier scientifique TI-30XA avec écran LCD web à 4 lignes, fractions a b/c, trigonométrie, logarithmes, notation EE et statistiques 1-Var.',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/fr/ti-30xa/',
@@ -42,8 +42,8 @@ const jsonLd = [
     inLanguage: 'fr',
     mainEntity: [
       { '@type': 'Question', name: 'Existe-t-il une calculatrice TI-30XA en ligne gratuite ?', acceptedAnswer: { '@type': 'Answer', text: "Oui. Ce simulateur gratuit de la calculatrice scientifique TI-30XA fonctionne dans votre navigateur. Il prend en charge les fractions, la trigonométrie, les logarithmes, les statistiques, la notation scientifique et les variables mémoire — sans téléchargement, sans compte. Remarque : ceci est un outil développé indépendamment, pas un produit officiel Texas Instruments." } },
-      { '@type': 'Question', name: 'Quelle est la différence entre la TI-30XA et la TI-30XS MultiView ?', acceptedAnswer: { '@type': 'Answer', text: "La TI-30XA a un affichage à une seule ligne et utilise la touche a b/c pour saisir les fractions. La TI-30XS MultiView affiche jusqu'à quatre lignes et présente les fractions et exposants au format manuel scolaire (MathPrint). Les deux sont des calculatrices scientifiques ; la TI-30XS est plus récente, la TI-30XA est un classique des salles de classe." } },
-      { '@type': 'Question', name: 'La TI-30XA peut-elle calculer des fractions ?', acceptedAnswer: { '@type': 'Answer', text: "Oui — appuyez sur la touche a b/c entre le numérateur et le dénominateur. Pour les nombres mixtes, saisissez la partie entière, a b/c, le numérateur, a b/c, le dénominateur. Appuyez sur 2nd puis d/c pour basculer entre fraction impropre et nombre mixte." } },
+      { '@type': 'Question', name: 'Quelle est la différence entre la TI-30XA et la TI-30XS MultiView ?', acceptedAnswer: { '@type': 'Answer', text: "La TI-30XA physique possède un écran à une seule ligne, des statistiques à 1 variable et la touche a b/c, tandis que la TI-30XS MultiView offre un écran 4 lignes MathPrint, des statistiques à 2 variables et une table (x, y). Sur ce site, le clavier TI-30XA partage notre écran LCD web à 4 lignes avec édition par curseur ←/→." } },
+      { '@type': 'Question', name: 'La TI-30XA peut-elle calculer des fractions ?', acceptedAnswer: { '@type': 'Answer', text: "Oui — dans ce simulateur web, appuyez sur a b/c entre le numérateur et le dénominateur (ex. 3 → a b/c → 4 → =) pour afficher automatiquement la valeur décimale et la fraction simplifiée. Pour un nombre mixte en ligne, saisissez 1 + 1 a b/c 2 = (sur la TI-30XA matérielle, on enchaîne a b/c et 2nd → d/c)." } },
     ],
   },
 ];
@@ -59,8 +59,8 @@ const jsonLd = [
         Calculatrice TI-30XA en Ligne <span class="text-primary">Gratuite</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulateur gratuit en ligne de la calculatrice scientifique basique TI-30XA : affichage une ligne,
-        fractions (a b/c), trigonométrie, logarithmes et statistiques — directement dans votre navigateur.
+        Pratiquez le clavier scientifique classique TI-30XA associé à notre écran LCD web à 4 lignes :
+        fractions <code>a b/c</code>, trigonométrie DEG/RAD/GRAD, logarithmes, notation <code>EE</code> et statistiques 1-Var. Réservé aux devoirs et révisions (interdit en salle d'examen).
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Non affilié à Texas Instruments. Simulateur développé indépendamment.
@@ -88,7 +88,7 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">Fonctionnalités</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Affichage à une ligne</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Clavier TI-30XA + LCD web 4 lignes</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Touche fraction (a b/c)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trigonométrie (DEG / RAD / GRAD)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> log / ln / 10^x / e^x</li>
@@ -115,41 +115,34 @@ const jsonLd = [
       <h2 class="text-2xl font-bold mb-4">Calculatrice TI-30XA en Ligne Gratuite</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          Vous cherchez une <strong class="text-text">calculatrice TI-30XA en ligne</strong> ? Ce simulateur gratuit
-          suit la disposition de touches à une ligne de la TI-30XA. Utilisez-le pour
+          Cette <strong class="text-text">calculatrice TI-30XA en ligne</strong> associe la disposition de 40 touches de la TI-30XA à
+          notre écran LCD web partagé à 4 lignes (avec déplacement du curseur <code>←</code> / <code>→</code> et clic sur l'expression). Utilisez-la pour
           l'<strong class="text-text">algèbre, la géométrie, la trigonométrie, la chimie et la physique</strong> :
-          saisie de fractions a b/c, notation scientifique EE, modes DEG / RAD / GRAD, log / ln et statistiques à
-          une variable.
+          fractions <code>a b/c</code>, notation scientifique <code>EE/ENG</code>, modes DEG / RAD / GRAD, <code>log</code> / <code>ln</code> et statistiques 1-Var.
         </p>
         <p>
-          La <strong class="text-text">TI-30XA</strong> est la calculatrice scientifique basique classique de Texas
-          Instruments, vendue depuis 1996 : peu coûteuse, robuste et présente dans d'innombrables salles de classe.
-          Ce simulateur vous donne le même flux de touches —
-          <strong class="text-text">complètement gratuit, sans téléchargement</strong>.
+          La <strong class="text-text">TI-30XA</strong> matérielle est la calculatrice scientifique à une ligne classique de Texas
+          Instruments depuis 1996, autorisée aux examens SAT, PSAT, ACT Math et sciences AP compatibles (le GED en présentiel exige la TI-30XS MultiView).
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">Que peut faire cette calculatrice TI-30XA ?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Que prend en charge ce simulateur TI-30XA en ligne ?</h3>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">Fonctions scientifiques</strong> — puissances, racines, inverses, factorielles, π, e</li>
-          <li><strong class="text-text">Fractions</strong> — saisie a b/c, conversion impropre / mixte, bascule fraction-décimal</li>
-          <li><strong class="text-text">Trigonométrie</strong> — sin, cos, tan et inverses en DEG / RAD / GRAD</li>
-          <li><strong class="text-text">Hyperboliques</strong> — sinh, cosh, tanh via la couche 2nd HYP</li>
-          <li><strong class="text-text">Logarithmes</strong> — log, ln, 10^x et e^x</li>
-          <li><strong class="text-text">Notation scientifique</strong> — touche EE, affichage ENG optionnel</li>
-          <li><strong class="text-text">Statistiques</strong> — 1-Var (moyenne, écart-type, Σx, Σx²)</li>
-          <li><strong class="text-text">Mémoire</strong> — STO / RCL jusqu'à 7 variables</li>
+          <li><strong class="text-text">Opérations scientifiques</strong> — puissances (<code>^</code>, <code>x²</code>, <code>2nd → x³</code>), racines (<code>√</code>, <code>2nd → ³√</code>), inverses (<code>x⁻¹</code>), factorielles (<code>!</code>), <code>π</code> et <code>e</code></li>
+          <li><strong class="text-text">Fractions</strong> — saisie <code>a b/c</code> avec affichage simultané du décimal et de la fraction simplifiée</li>
+          <li><strong class="text-text">Trigonométrie</strong> — <code>sin</code>, <code>cos</code>, <code>tan</code> et inverses (<code>2nd</code>) en DEG / RAD / GRAD</li>
+          <li><strong class="text-text">Logarithmes &amp; exponentielles</strong> — <code>log</code>, <code>ln</code>, <code>2nd → 10^</code> et <code>2nd → e^</code></li>
+          <li><strong class="text-text">Notation scientifique</strong> — touche <code>EE</code> et affichage ingénieur <code>2nd → ENG</code></li>
+          <li><strong class="text-text">Statistiques 1-Var</strong> — moyenne (<code>x̄</code>), <code>σx</code>, <code>Sx</code>, <code>Σx</code>, <code>Σx²</code> via l'onglet <code>STAT</code></li>
+          <li><strong class="text-text">Mémoire &amp; combinatoire</strong> — <code>STO</code> / <code>2nd → RCL</code> sur 7 variables et <code>2nd → nCr</code></li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-text pt-4">TI-30XA vs TI-30XS MultiView : Quelle est la différence ?</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">TI-30XA matérielle vs TI-30XS MultiView</h3>
         <p>
-          La <strong class="text-text">TI-30XA</strong> affiche une seule ligne et utilise la touche a b/c pour les
-          fractions. La <strong class="text-text">TI-30XS MultiView</strong> affiche jusqu'à quatre lignes et
-          présente les fractions au format manuel scolaire. Différences principales :
+          La <strong class="text-text">TI-30XA</strong> matérielle possède un écran à une ligne et utilise la touche <code>a b/c</code>. La <strong class="text-text">TI-30XS MultiView</strong> matérielle affiche quatre lignes MathPrint et ajoute les statistiques à 2 variables :
         </p>
         <ul class="list-disc pl-6 space-y-1">
-          <li>La TI-30XS permet de modifier l'expression précédente ; la TI-30XA non</li>
-          <li>La TI-30XS affiche les fractions empilées verticalement (MathPrint)</li>
-          <li>La TI-30XA est plus compacte et reste un standard des salles de classe</li>
+          <li>Sur matériel, seule la TI-30XS permet d'éditer une ligne précédente ; dans notre simulateur web, les deux claviers bénéficient du curseur <code>←</code> / <code>→</code> sur l'écran 4 lignes</li>
+          <li>La TI-30XS propose <code>n/d</code> et les statistiques 2-Var ; la TI-30XA se concentre sur les statistiques 1-Var</li>
         </ul>
         <p>
           Si votre manuel affiche les fractions empilées, passez à la
@@ -181,11 +174,11 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Quelle est la différence entre la TI-30XA et la TI-30XS MultiView ?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La TI-30XA affiche une seule ligne avec saisie de fractions a b/c. La TI-30XS MultiView affiche jusqu'à quatre lignes au format naturel. Si votre classe utilise la TI-30XA, restez ici ; sinon essayez la <a href="/fr/ti-30xs/" class="underline">TI-30XS MultiView</a>.</p>
+          <p class="mt-3 text-text-muted text-sm">La TI-30XA matérielle a un écran une ligne (statistiques 1-Var, touche <code>a b/c</code>), tandis que la TI-30XS MultiView offre un écran 4 lignes MathPrint et les statistiques 2-Var. En ligne, ce clavier TI-30XA utilise notre écran LCD web 4 lignes ; pour la saisie empilée <code>n/d</code>, ouvrez la <a href="/fr/ti-30xs/" class="underline">TI-30XS MultiView</a>.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">La TI-30XA peut-elle calculer des fractions ?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Oui. Utilisez la touche a b/c entre le numérateur et le dénominateur. Pour les nombres mixtes : entier → a b/c → numérateur → a b/c → dénominateur. Appuyez sur 2nd puis d/c pour basculer entre forme mixte et impropre.</p>
+          <p class="mt-3 text-text-muted text-sm">Oui. Dans ce simulateur web, appuyez sur <code>a b/c</code> entre le numérateur et le dénominateur (ex. <code>3 → a b/c → 4 → =</code>) pour obtenir la valeur décimale et la fraction simplifiée. Pour un nombre mixte en ligne, saisissez <code>1 + 1 a b/c 2 =</code>.</p>
         </details>
       </div>
     </section>

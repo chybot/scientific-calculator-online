@@ -6,21 +6,21 @@ import Calculator from '../components/calculator/Calculator';
 import CalculatorHub from '../components/CalculatorHub.astro';
 import { ti30xiis } from '../calculators/ti-30xiis';
 
-const title = 'TI-30X IIS Calculator Online Free — 2-Line Scientific Calculator Simulator';
-const description = 'Free TI-30X IIS calculator online. Two-line scientific calculator with EOS, fractions (a b/c), trig, logs, 1-Var & 2-Var statistics. Browser-based, no download.';
+const title = "TI-30X IIS Calculator Online | Scientific Keypad & Statistics";
+const description = "Practice TI-30X IIS keys on a shared four-line browser LCD. Edit expressions, enter fractions and run 1-Var or 2-Var statistics. The handheld has two lines.";
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — TI-30X IIS Calculator Simulator',
-    description: 'Free online TI-30X IIS scientific calculator simulator with two-line display, fractions, trig, logs, and statistics.',
+    description,
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/ti-30xiis/',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: [
-      'TI-30X IIS two-line display layout',
+      'TI-30X IIS keypad with shared four-line web LCD',
       'Equation Operating System (EOS™)',
       'Fraction entry (a b/c) and decimal conversion',
       'Trigonometric functions with DEG/RAD/GRAD modes',
@@ -28,7 +28,7 @@ const jsonLd = [
       'Scientific notation (EE / ENG)',
       'Memory storage (7 variables)',
       'Statistics: 1-Var and 2-Var',
-      'Combinatorics (nPr, nCr)',
+      'nCr and factorials for permutations',
       'Works on mobile and desktop browsers',
     ],
   },
@@ -45,10 +45,10 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is there a free TI-30XIIS calculator online?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — this free TI-30X IIS calculator online simulates the two-line scientific calculator in your browser. Same EOS expression entry, a b/c fraction key, trig in DEG/RAD/GRAD, log/ln, statistics. No download, no install. Note: This is an independently developed simulator, not an official Texas Instruments product.' } },
-      { '@type': 'Question', name: 'What is the difference between TI-30XIIS and TI-30XS MultiView?', acceptedAnswer: { '@type': 'Answer', text: 'The TI-30X IIS shows two lines (expression on top, result below) and uses the a b/c fraction key. The TI-30XS MultiView shows up to four lines, adds an (x, y) function table, and renders fractions and exponents in natural textbook form (MathPrint). In-person GED testing only permits the TI-30XS MultiView, while both models are permitted on the SAT, PSAT, ACT Math, and eligible AP science exams (such as AP Biology, AP Chemistry, and AP Physics).' } },
+      { '@type': 'Question', name: 'Is there a free TI-30XIIS calculator online?', acceptedAnswer: { '@type': 'Answer', text: "The physical TI-30X IIS has two lines. This TI-30X IIS keypad uses our shared four-line browser LCD. Click the expression or use ← and → to insert or delete with DEL. After ENTER, press ← to edit the last expression." } },
+      { '@type': 'Question', name: 'What is the difference between TI-30XIIS and TI-30XS MultiView?', acceptedAnswer: { '@type': 'Answer', text: 'The physical TI-30X IIS shows two lines (expression on top, result below) and uses the a b/c fraction key. The TI-30XS MultiView shows up to four lines, adds an (x, y) function table, and renders fractions and exponents in natural textbook form (MathPrint). In-person GED testing only permits the TI-30XS MultiView, while both models are permitted on the SAT, PSAT, ACT Math, and eligible AP science exams (such as AP Biology, AP Chemistry, and AP Physics).' } },
       { '@type': 'Question', name: 'Is the TI-30XIIS allowed on the SAT, ACT or GED?', acceptedAnswer: { '@type': 'Answer', text: 'For the SAT, PSAT, online ACT Math, and eligible AP science exams (such as AP Biology, Environmental Science, Chemistry, and Physics), you can use the testing platform’s built-in calculator or bring a permitted handheld such as the physical TI-30X IIS (paper ACT has no built-in calculator, and AP Calculus, Precalculus, and May 2027 AP Statistics prohibit non-graphing handhelds). In-person GED testing only permits the TI-30XS MultiView. Online simulators are for practice only.' } },
-      { '@type': 'Question', name: 'Can the TI-30X IIS do fractions?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Press the a b/c key between numerator and denominator. For mixed numbers: whole → a b/c → numerator → a b/c → denominator. Press 2nd then d/c to switch between mixed and improper form.' } },
+      { '@type': 'Question', name: 'Can the TI-30X IIS do fractions?', acceptedAnswer: { '@type': 'Answer', text: 'On this keypad, enter 1 + 1 a b/c 2 ENTER for 1½. The result shows 1.5 and 3/2 together.' } },
       { '@type': 'Question', name: 'Does the TI-30X IIS do statistics?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The TI-30X IIS supports 1-variable (mean, σ, sx, Σx) and 2-variable statistics including linear regression.' } },
       { '@type': 'Question', name: 'Does this TI-30XIIS online calculator work on my phone?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — the simulator is fully responsive on iPhone, Android, iPad, Chromebook and all desktop browsers. Add to home screen for one-tap access.' } },
     ],
@@ -77,7 +77,7 @@ const jsonLd = [
         TI-30X IIS Calculator Online <span class="text-primary">Free</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Free TI-30X IIS two-line scientific calculator online. EOS™ expression entry, fractions, trig, logs and 2-Var stats — right in your browser.
+        The physical TI-30X IIS has two lines. This TI-30X IIS keypad uses our shared four-line browser LCD. Click the expression or use ← and → to insert or delete with DEL. After ENTER, press ← to edit the last expression.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Not affiliated with Texas Instruments. Independently developed simulator.
@@ -94,7 +94,7 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">TI-30X IIS Features</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> 2-line display (expr + result)</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Four-line web LCD</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> EOS™ algebraic entry</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Fraction key (a b/c)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> DEG / RAD / GRAD modes</li>
@@ -126,10 +126,10 @@ const jsonLd = [
         <p>
           The <strong class="text-text">TI-30X IIS</strong> is one of the most widely used scientific calculators in U.S. classrooms — a
           <strong class="text-text">two-line display</strong> model that shows the expression you typed and the result at the same time.
-          This free online TI-30XIIS calculator simulator gives you the same EOS™ expression-entry behavior in your browser.
+          The web version adds a four-line LCD and a TABLE tab.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">TI-30X IIS vs TI-30XA vs TI-30XS MultiView</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">TI-30X IIS vs TI-30XA vs TI-30XS MultiView (handhelds)</h3>
         <div class="overflow-x-auto mt-2">
           <table class="w-full text-sm border-collapse">
             <thead>
@@ -148,7 +148,7 @@ const jsonLd = [
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Statistics</td><td class="py-2 px-4">1-Var</td><td class="py-2 px-4">1-Var &amp; 2-Var</td><td class="py-2 pl-4">1-Var &amp; 2-Var</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT approved</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">GED approved</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
-              <tr><td class="py-2 pr-4">Typical price</td><td class="py-2 px-4">~$10-15</td><td class="py-2 px-4">~$12-18</td><td class="py-2 pl-4">~$15-20</td></tr>
+              <tr><td class="py-2 pr-4">Built-in function table</td><td class="py-2 px-4">No</td><td class="py-2 px-4">No</td><td class="py-2 pl-4">Yes</td></tr>
             </tbody>
           </table>
         </div>
@@ -160,13 +160,13 @@ const jsonLd = [
         <ul class="list-disc pl-6 space-y-1">
           <li><strong class="text-text">EOS™ entry</strong> — type the whole expression on the top line, see the result on the bottom line</li>
           <li><strong class="text-text">Scroll back &amp; edit</strong> — press ← or → to fix the previous expression instead of retyping</li>
-          <li><strong class="text-text">Fractions</strong> — a b/c entry, mixed-number / improper toggle, F↔D conversion</li>
+          <li><strong class="text-text">Fractions</strong> — <code>3 a b/c 4 ENTER</code> → 0.75 (3/4)</li>
           <li><strong class="text-text">Trig</strong> — sin, cos, tan, sin⁻¹, cos⁻¹, tan⁻¹ in DEG / RAD / GRAD</li>
           <li><strong class="text-text">Logs / exponentials</strong> — log, ln, 10^x, e^x</li>
           <li><strong class="text-text">Scientific notation</strong> — EE key</li>
           <li><strong class="text-text">Statistics</strong> — 1-Var and 2-Var stats with regression</li>
           <li><strong class="text-text">Memory</strong> — STO / RCL up to 7 variables</li>
-          <li><strong class="text-text">Combinatorics</strong> — nPr, nCr</li>
+          <li><strong class="text-text">Combinatorics</strong> — nCr (2nd → x⁻¹), nPr = n! ÷ (n − r)!</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">How to scroll back and edit on the TI-30X IIS</h3>
@@ -193,11 +193,11 @@ const jsonLd = [
       <div class="space-y-4">
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Is there a free TI-30XIIS calculator online?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Yes. This free TI-30X IIS simulator runs in your browser with two-line EOS™ entry — no install, no sign-up.</p>
+          <p class="mt-3 text-text-muted text-sm">The physical TI-30X IIS has two lines. This TI-30X IIS keypad uses our shared four-line browser LCD. Click the expression or use ← and → to insert or delete with DEL. After ENTER, press ← to edit the last expression.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">TI-30X IIS vs TI-30XS MultiView — which should I use?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">If your textbook shows stacked fractions or exponents in natural form, use the <a href="/" class="underline">TI-30XS MultiView</a>. If your class uses the two-line TI-30X IIS, stay here for the same keystroke flow.</p>
+          <p class="mt-3 text-text-muted text-sm">If your textbook shows stacked fractions or exponents in natural form, use the <a href="/" class="underline">TI-30XS MultiView</a>. If your class uses the two-line TI-30X IIS, use this page to practice a b/c and EE.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Is the TI-30XIIS allowed on the SAT, ACT or GED?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
@@ -205,7 +205,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Can the TI-30X IIS do fractions?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Yes — press a b/c between numerator and denominator. For mixed numbers, use whole → a b/c → numerator → a b/c → denominator.</p>
+          <p class="mt-3 text-text-muted text-sm">On this keypad, enter 1 + 1 a b/c 2 ENTER for 1½. The result shows 1.5 and 3/2 together.</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Does this work on my phone?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>

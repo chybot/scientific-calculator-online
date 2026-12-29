@@ -6,29 +6,29 @@ import Calculator from '../components/calculator/Calculator';
 import CalculatorHub from '../components/CalculatorHub.astro';
 import { ti30xa } from '../calculators/ti-30xa';
 
-const title = 'TI-30XA Calculator Online Free — Fractions, Trig & Stats';
-const description = 'Free TI-30XA scientific calculator online. Classic 1-line layout with a b/c fractions, trig, logs, hyperbolics & 1-Var stats — SAT/ACT practice ready in your browser, no download.';
+const title = 'TI-30XA Calculator Online Free — Fractions, Trig & 1-Var Stats';
+const description = 'Free TI-30XA scientific calculator simulator online. Practice a b/c fractions, DEG/RAD/GRAD trig, logs, EE notation, and 1-Var stats in your browser — no download.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'SciCalc Online — TI-30XA Calculator Simulator',
-    description: 'Free online TI-30XA scientific calculator simulator with single-line display, fractions, trigonometry, logarithms, and statistics.',
+    description: 'Free online TI-30XA scientific calculator keypad simulator with 4-line browser LCD, a b/c fraction entry, trigonometry, logarithms, EE scientific notation, and 1-variable statistics.',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web Browser',
     url: 'https://scientificcalc.org/ti-30xa/',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: [
-      'TI-30XA single-line scientific calculator layout',
-      'Fraction entry (a b/c) and decimal conversion',
-      'Trigonometric functions with DEG/RAD/GRAD modes',
+      'TI-30XA 40-key scientific keypad paired with a 4-line browser LCD',
+      'Fraction entry (a b/c) with automatic decimal and simplified fraction display',
+      'Trigonometric and inverse trig functions in DEG/RAD/GRAD modes',
       'Logarithmic and exponential functions (log, ln, 10^x, e^x)',
-      'Scientific notation (EE / ENG)',
-      'Memory storage (7 variables)',
-      '1-variable statistics (mean, standard deviation, Σx)',
-      'Combinatorics (nPr, nCr)',
-      'Works on mobile and desktop browsers',
+      'Scientific and engineering notation (EE / ENG)',
+      'Memory storage (7 variables: x, y, z, t, a, b, c)',
+      '1-variable statistics (mean, standard deviation, Σx, Σx²) and f(x) table tab',
+      'Combinatorics (nCr) and factorials (!)',
+      'Arrow-key and tap-to-place cursor editing on mobile and desktop browsers',
     ],
   },
   {
@@ -62,7 +62,7 @@ const jsonLd = [
       {
         '@type': 'Question',
         name: 'Can the TI-30XA do fractions?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Yes — press the a b/c key between the numerator and denominator. For mixed numbers enter whole, a b/c, numerator, a b/c, denominator. Press 2nd then d/c to convert improper-fraction ↔ mixed-number.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'Yes — on this browser simulator, press the a b/c key between numerator and denominator (for example 3 → a b/c → 4 → =) to evaluate and view both the decimal result and simplified fraction automatically. On the physical TI-30XA handheld, a b/c also enters mixed numbers and 2nd → d/c toggles improper and mixed forms.' },
       },
       {
         '@type': 'Question',
@@ -100,7 +100,8 @@ const jsonLd = [
         TI-30XA Calculator Online <span class="text-primary">Free</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Free TI-30XA scientific calculator online. Single-line display, fractions (a b/c), trig, logs, hyperbolic functions, and 1-Var statistics — right in your browser.
+        Practice the classic TI-30XA scientific keypad online — paired with a 4-line browser LCD for
+        <code>a b/c</code> fractions, DEG/RAD/GRAD trig, logs, <code>EE</code> notation, and 1-Var statistics. For homework and study only (web tools are prohibited in live exams).
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         Not affiliated with Texas Instruments. Independently developed simulator.
@@ -117,7 +118,7 @@ const jsonLd = [
         <div class="bg-bg-card rounded-xl border border-border p-5">
           <h3 class="font-semibold text-sm uppercase tracking-wide text-text-muted mb-3">TI-30XA Features</h3>
           <ul class="text-sm text-text-muted space-y-2">
-            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Single-line display</li>
+            <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> TI-30XA keypad + 4-line web LCD</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Fraction key (a b/c)</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> DEG / RAD / GRAD modes</li>
             <li class="flex gap-2"><span class="check-bullet" aria-hidden="true">✓</span> Trig + inverse trig</li>
@@ -147,55 +148,52 @@ const jsonLd = [
       <h2 class="text-2xl font-bold mb-4">Free TI-30XA Scientific Calculator Online</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          This is a free <strong class="text-text">TI-30XA calculator online</strong> — a browser-based simulator that follows the
-          single-line TI-30XA key layout. Use it for <strong class="text-text">algebra, geometry, trigonometry, chemistry, physics,
-          and SAT/ACT prep</strong>. It supports the standard TI-30XA workflow: <strong class="text-text">a b/c fraction entry, EE
-          scientific notation, DRG mode switching</strong>, log / ln, hyperbolic functions, and 1-variable statistics.
+          This <strong class="text-text">TI-30XA calculator online</strong> pairs the classic 40-key TI-30XA layout with our shared
+          4-line browser LCD (supporting <code>←</code> / <code>→</code> and tap-to-place cursor editing). Use it for
+          <strong class="text-text">algebra, geometry, trigonometry, chemistry, physics, and SAT/ACT homework prep</strong>:
+          <strong class="text-text">a b/c fraction entry, EE/ENG scientific notation, DEG/RAD/GRAD mode switching</strong>,
+          log / ln, reciprocals (<code>x⁻¹</code>), combinations (<code>nCr</code>), and 1-variable statistics.
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">What is the TI-30XA?</h3>
         <p>
-          The <strong class="text-text">TI-30XA</strong> is Texas Instruments' classic single-line scientific calculator, sold since
-          1996. It's a <strong class="text-text">classroom standard</strong> across the US: low price (around $10-15), durable,
-          long battery life, and permitted on major exams including the SAT, PSAT, ACT Math, and eligible AP science courses (for in-person GED testing, only the TI-30XS MultiView is permitted).
+          The physical <strong class="text-text">TI-30XA</strong> is Texas Instruments' classic single-line scientific handheld, sold since
+          1996. Because it lacks CAS, graphing, and stored text documents, the physical TI-30XA handheld is permitted on the SAT, PSAT, ACT Math, and eligible AP science exams (for in-person GED testing, only the TI-30XS MultiView is permitted).
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">TI-30XA vs TI-30XS MultiView</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Physical TI-30XA vs TI-30XS MultiView</h3>
         <div class="overflow-x-auto mt-2">
           <table class="w-full text-sm border-collapse">
             <thead>
               <tr class="border-b border-border">
                 <th class="text-left py-2 pr-4 text-text">Feature</th>
-                <th class="text-left py-2 px-4 text-text">TI-30XA</th>
-                <th class="text-left py-2 pl-4 text-text">TI-30XS MultiView</th>
+                <th class="text-left py-2 px-4 text-text">Physical TI-30XA</th>
+                <th class="text-left py-2 pl-4 text-text">Physical TI-30XS MultiView</th>
               </tr>
             </thead>
             <tbody class="text-text-muted">
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">Display</td><td class="py-2 px-4">1 line</td><td class="py-2 pl-4">4 lines</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">Fraction entry</td><td class="py-2 px-4">a b/c key</td><td class="py-2 pl-4">n/d (natural)</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">Edit previous expression</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes (scroll up)</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">Order of ops shown visually</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes (MathPrint)</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">Battery</td><td class="py-2 px-4">Solar + LR44</td><td class="py-2 pl-4">Solar + LR44</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Hardware display</td><td class="py-2 px-4">1 line (4-line LCD in web simulator)</td><td class="py-2 pl-4">4 lines (MathPrint)</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Fraction key</td><td class="py-2 px-4">a b/c key</td><td class="py-2 pl-4">n/d (stacked)</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Edit expression on hardware</td><td class="py-2 px-4 text-red-400">No (supported in web simulator)</td><td class="py-2 pl-4 text-emerald-400">Yes (4-way pad)</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Order of ops entry</td><td class="py-2 px-4">Full expression in web simulator (immediate trig on hardware)</td><td class="py-2 pl-4 text-emerald-400">Equation-line MathPrint</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">Power source</td><td class="py-2 px-4">Battery / Solar+Battery (by revision)</td><td class="py-2 pl-4">Solar + Battery</td></tr>
               <tr class="border-b border-border/50"><td class="py-2 pr-4">Statistics</td><td class="py-2 px-4">1-Var only</td><td class="py-2 pl-4">1-Var &amp; 2-Var</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT approved</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
-              <tr class="border-b border-border/50"><td class="py-2 pr-4">GED approved</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
-              <tr><td class="py-2 pr-4">Typical price</td><td class="py-2 px-4">~$10-15</td><td class="py-2 pl-4">~$15-20</td></tr>
+              <tr class="border-b border-border/50"><td class="py-2 pr-4">SAT / ACT handheld permitted</td><td class="py-2 px-4 text-emerald-400">Yes</td><td class="py-2 pl-4 text-emerald-400">Yes</td></tr>
+              <tr><td class="py-2 pr-4">In-person GED permitted</td><td class="py-2 px-4 text-red-400">No</td><td class="py-2 pl-4 text-emerald-400">Yes (sole handheld)</td></tr>
             </tbody>
           </table>
         </div>
-        <p>If your class uses the older TI-30XA, this simulator gives you the same keystroke flow. If your textbook shows fractions stacked vertically, switch to the <a href="/" class="underline hover:text-text" data-cta="x-30xa:ti-30xs">TI-30XS MultiView</a>, or read our full <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="underline hover:text-text">TI-30XS vs TI-30X IIS vs TI-30XA comparison</a>.</p>
+        <p>If your class uses the TI-30XA keypad, practice here; if your textbook uses stacked <code>n/d</code> fractions and 2-Var stats, open the <a href="/" class="underline hover:text-text" data-cta="x-30xa:ti-30xs">TI-30XS MultiView simulator</a>, or read our <a href="/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/" class="underline hover:text-text">TI-30XS vs TI-30X IIS vs TI-30XA comparison</a>.</p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">What this TI-30XA online calculator can do</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">What this TI-30XA online simulator supports</h3>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong class="text-text">Scientific operations</strong> — powers, roots, reciprocals, factorials, π, e</li>
-          <li><strong class="text-text">Fractions</strong> — a b/c entry, improper / mixed conversion, fraction-decimal toggle</li>
-          <li><strong class="text-text">Trig</strong> — sin, cos, tan, sin⁻¹, cos⁻¹, tan⁻¹ in DEG / RAD / GRAD</li>
-          <li><strong class="text-text">Hyperbolic</strong> — sinh, cosh, tanh via 2nd HYP layer</li>
-          <li><strong class="text-text">Logs &amp; exponentials</strong> — log, ln, 10^x, e^x</li>
-          <li><strong class="text-text">Scientific notation</strong> — EE key, optional ENG (engineering) display</li>
-          <li><strong class="text-text">Statistics</strong> — 1-Var (mean, σx, sample Sx, Σx, Σx²)</li>
-          <li><strong class="text-text">Memory</strong> — STO / RCL up to 7 variables</li>
-          <li><strong class="text-text">Combinatorics</strong> — nPr, nCr</li>
+          <li><strong class="text-text">Core scientific operations</strong> — powers (<code>^</code>, <code>x²</code>, <code>2nd → x³</code>), roots (<code>√</code>, <code>2nd → ³√</code>), reciprocals (<code>x⁻¹</code>), factorials (<code>!</code>), <code>π</code>, and <code>e</code></li>
+          <li><strong class="text-text">Fractions</strong> — <code>a b/c</code> fraction division with automatic decimal + simplified fraction result readout</li>
+          <li><strong class="text-text">Trigonometry</strong> — <code>sin</code>, <code>cos</code>, <code>tan</code> and <code>2nd</code> inverse trig (<code>sin⁻¹</code>, <code>cos⁻¹</code>, <code>tan⁻¹</code>) in DEG / RAD / GRAD</li>
+          <li><strong class="text-text">Logs &amp; exponentials</strong> — <code>log</code>, <code>ln</code>, <code>2nd → 10^</code>, and <code>2nd → e^</code></li>
+          <li><strong class="text-text">Scientific notation</strong> — <code>EE</code> exponent entry and <code>2nd → ENG</code> engineering display</li>
+          <li><strong class="text-text">Statistics &amp; table</strong> — 1-Var statistics (<code>x̄</code>, <code>σx</code>, <code>Sx</code>, <code>Σx</code>, <code>Σx²</code>, median) via the <code>STAT</code> tab (2-Var regression is disabled on TI-30XA to match the 1-Var model) plus an optional web <code>TABLE</code> tab</li>
+          <li><strong class="text-text">Memory &amp; combinatorics</strong> — <code>STO</code> / <code>2nd → RCL</code> across 7 variables (<code>1–7</code>) and <code>2nd → nCr</code></li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">When to use the TI-30XA online vs the physical one</h3>
@@ -205,15 +203,13 @@ const jsonLd = [
           built into the testing platform or a permitted handheld (the paper ACT has no on-screen calculator, and in-person GED testing only permits the TI-30XS MultiView). You cannot use this website during a live exam.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">How to use the a b/c fraction key on the TI-30XA</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">How to use the a b/c fraction key in this simulator</h3>
         <ol class="list-decimal pl-6 space-y-1">
           <li>Type the numerator (for example <strong>3</strong>).</li>
-          <li>Press <strong>a b/c</strong>.</li>
+          <li>Press <strong>a b/c</strong> to insert a fraction slash.</li>
           <li>Type the denominator (for example <strong>4</strong>).</li>
-          <li>Press <strong>=</strong> to evaluate or chain another operator.</li>
-          <li>To enter a <strong>mixed number</strong> like 1 ½: type <strong>1</strong>, <strong>a b/c</strong>, <strong>1</strong>, <strong>a b/c</strong>, <strong>2</strong>.</li>
-          <li>Press <strong>2nd → d/c</strong> to flip between improper and mixed form.</li>
-          <li>Press <strong>2nd → F↔D</strong> to convert fraction ↔ decimal.</li>
+          <li>Press <strong>=</strong> to evaluate — the browser LCD displays both the decimal value (<code>0.75</code>) and the simplified fraction (<code>3/4</code>) side by side.</li>
+          <li>For mixed numbers like <code>1 + 1/2</code> in the web simulator, enter <strong>1 + 1 a b/c 2 =</strong> (on a physical TI-30XA handheld, <code>a b/c</code> chains mixed numbers and <code>2nd → d/c</code> toggles mixed ↔ improper form).</li>
         </ol>
 
         <!-- Disclaimer -->
@@ -245,7 +241,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Can the TI-30XA do fractions?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">Yes. Use the a b/c key between numerator and denominator. For mixed numbers, use whole → a b/c → numerator → a b/c → denominator. Press 2nd then d/c to switch between mixed and improper form.</p>
+          <p class="mt-3 text-text-muted text-sm">Yes. In the simulator above, press <code>a b/c</code> between numerator and denominator (e.g., <code>3 → a b/c → 4 → =</code>) and the result line shows both decimal and simplified fraction automatically. For mixed numbers in the browser simulator, enter <code>1 + 1 a b/c 2 =</code> (physical TI-30XA hardware uses chained <code>a b/c</code> and <code>2nd → d/c</code>).</p>
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">Does the TI-30XA do statistics?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
