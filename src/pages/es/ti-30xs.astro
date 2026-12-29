@@ -41,7 +41,7 @@ const jsonLd = [
     mainEntity: [
       { '@type': 'Question', name: '¿Existe una calculadora TI-30XS en línea gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. SciCalc Online ofrece un simulador gratuito de la calculadora científica TI-30XS MultiView accesible desde cualquier navegador. Sin descarga, sin registro. Nota: Esta es una herramienta desarrollada independientemente, no un producto oficial de Texas Instruments.' } },
       { '@type': 'Question', name: '¿Puedo usar esta calculadora en el móvil?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El simulador es totalmente responsive y funciona en iPhone, Android, iPad, Chromebook y todos los navegadores de escritorio.' } },
-      { '@type': 'Question', name: '¿Para qué exámenes está permitida la TI-30XS?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30XS MultiView física está permitida para el examen GED presencial, SAT, PSAT, ACT (Matemáticas) y exámenes AP de ciencias compatibles como AP Biology, Chemistry y Physics. En exámenes digitales compatibles puedes usar la calculadora integrada en la plataforma o una calculadora física autorizada; este simulador web es solo para practicar.' } },
+      { '@type': 'Question', name: '¿Para qué exámenes está permitida la TI-30XS?', acceptedAnswer: { '@type': 'Answer', text: 'La TI-30XS MultiView física se admite en el GED presencial, SAT, PSAT, ACT (Matemáticas) y las pruebas AP de ciencias que permiten calculadoras científicas. Las secciones con calculadora de AP Calculus y AP Precalculus requieren una gráfica. Desde mayo de 2027, AP Statistics exige una gráfica con funciones estadísticas. Este simulador web está prohibido en cualquier examen oficial supervisado.' } },
     ],
   },
 ];
@@ -57,8 +57,10 @@ const jsonLd = [
         Calculadora TI-30XS en Línea <span class="text-primary">Gratis</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Simulador gratuito en línea de la calculadora científica TI-30XS MultiView. Pantalla natural,
-        fracciones, trigonometría, estadísticas y modo tabla — directamente en tu navegador.
+        Usa las 40 teclas del simulador TI-30XS MultiView para cálculos científicos, fracciones al estilo MathPrint, estadística de una o dos variables y tablas de valores.
+      </p>
+      <p class="text-sm text-text-muted max-w-2xl mx-auto mt-2">
+        Solo para tareas y práctica. Se prohíbe acceder a sitios externos durante los exámenes supervisados SAT, ACT, AP, GED y NAPLEX.
       </p>
       <p class="text-[11px] text-text-muted/70 mt-2 italic">
         No afiliado con Texas Instruments. Simulador desarrollado independientemente.
@@ -103,16 +105,7 @@ const jsonLd = [
       <h2 class="text-2xl font-bold mb-4">Calculadora TI-30XS MultiView en Línea Gratis</h2>
       <div class="text-text-muted space-y-4">
         <p>
-          ¿Buscas una <strong class="text-text">calculadora TI-30XS en línea</strong>? Este simulador gratuito de
-          calculadora científica está diseñado para estudiantes que usan la TI-30XS MultiView en sus cursos de
-          <strong class="text-text">matemáticas, ciencias y estadística</strong>. Ofrece las mismas funciones
-          científicas — todo en tu navegador web.
-        </p>
-        <p>
-          Ya sea que estés preparándote para el <strong class="text-text">GED</strong>, el
-          <strong class="text-text">SAT</strong>, o trabajando en tus tareas de matemáticas, esta calculadora
-          en línea te brinda la funcionalidad científica que necesitas —
-          <strong class="text-text">totalmente gratis, sin descarga</strong>.
+          Para sumar media taza y un cuarto de taza, pulsa <code>1 n/d 2 + 1 n/d 4 ENTER</code>. El resultado es 0.75, es decir, 3/4 de taza.
         </p>
 
         <h3 class="text-xl font-semibold text-text pt-4">¿Qué puede hacer esta calculadora?</h3>
@@ -124,21 +117,17 @@ const jsonLd = [
           <li><strong class="text-text">Estadística</strong> — análisis de 1 y 2 variables</li>
           <li><strong class="text-text">Modo tabla</strong> — generar tablas x-y desde una función</li>
           <li><strong class="text-text">Memoria</strong> — almacenar y recuperar valores</li>
-          <li><strong class="text-text">Combinatoria</strong> — permutaciones (nPr) y combinaciones (nCr)</li>
+          <li><strong class="text-text">Combinatoria</strong> — combinaciones con nCr (2nd → x⁻¹) y factorial con !. Para permutaciones, usa n! ÷ (n − r)!</li>
         </ul>
 
         <h3 class="text-xl font-semibold text-text pt-4">TI-30XS vs TI-84: ¿Cuál es la diferencia?</h3>
         <p>
-          La <strong class="text-text">TI-30XS MultiView</strong> es una calculadora científica, mientras que la
-          <strong class="text-text">TI-84</strong> es una calculadora gráfica. La TI-30XS es más asequible, está
-          permitida en más exámenes estandarizados, y maneja todas las matemáticas que necesitas para álgebra,
-          geometría, trigonometría y estadística. La TI-84 añade capacidades gráficas necesarias para precálculo y cálculo.
+          La TI-30XS calcula estadísticas de una o dos variables. La TI-84 también traza curvas. Para las secciones con calculadora de AP Calculus y AP Precalculus necesitas una gráfica. Desde mayo de 2027 también la necesitas para AP Statistics.
         </p>
 
-        <h3 class="text-xl font-semibold text-text pt-4">Funciona en cualquier dispositivo</h3>
+        <h3 class="text-xl font-semibold text-text pt-4">Elegir dos personas de un grupo de cinco</h3>
         <p>
-          Esta calculadora funciona en <strong class="text-text">ordenadores, portátiles, tabletas y smartphones</strong>.
-          Totalmente responsive y soporta entrada táctil y de teclado.
+          Si el orden no importa, pulsa <code>5 2nd x⁻¹ 2 ENTER</code> para obtener 10 combinaciones. Si eliges capitán y suplente, el orden importa. Con <code>5 ! ÷ ( 5 − 2 ) ! ENTER</code> obtienes 20 pares ordenados.
         </p>
 
         <div class="bg-bg-card/50 rounded-lg border border-border p-4 mt-6 text-xs text-text-muted/70">
@@ -165,7 +154,7 @@ const jsonLd = [
         </details>
         <details class="bg-bg-card rounded-xl border border-border p-5 group">
           <summary class="cursor-pointer font-medium list-none flex justify-between items-center">¿Para qué exámenes está permitida la TI-30XS?<span class="text-text-muted group-open:rotate-180 transition-transform">▼</span></summary>
-          <p class="mt-3 text-text-muted text-sm">La TI-30XS MultiView física está permitida para el GED presencial, PSAT, SAT, ACT (Matemáticas) y exámenes AP de ciencias compatibles como AP Biology, Chemistry y Physics. En exámenes digitales compatibles puedes usar la calculadora integrada en la plataforma o una calculadora física autorizada; este simulador web es solo para practicar.</p>
+          <p class="mt-3 text-text-muted text-sm">La TI-30XS MultiView física se admite en el GED presencial, SAT, PSAT, ACT (Matemáticas) y las pruebas AP de ciencias que permiten calculadoras científicas. Las secciones con calculadora de AP Calculus y AP Precalculus requieren una gráfica. Desde mayo de 2027, AP Statistics exige una gráfica con funciones estadísticas. Este simulador web está prohibido en cualquier examen oficial supervisado.</p>
         </details>
       </div>
     </section>

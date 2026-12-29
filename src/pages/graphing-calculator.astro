@@ -7,7 +7,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import GraphingPanel from '../components/calculator/GraphingPanel';
 
 const title = 'Free Graphing Calculator Online — Plot Y= Functions & Trace';
-const description = 'Free online Y= graphing calculator. Plot up to 3 functions simultaneously, zoom, set X/Y window bounds, and trace exact (x, y) coordinates in your browser.';
+const description = 'Free online Y= graphing calculator. Plot up to 3 functions, use radians for trig, zoom, set window bounds and trace approximate (x, y) coordinates in your browser.';
 
 const jsonLd = [
   {
@@ -21,7 +21,7 @@ const jsonLd = [
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: [
       'Plot up to 3 color-coded Y= functions simultaneously',
-      'Interactive hover & touch TRACE cursor for exact (x, y) coordinates',
+      'Interactive hover & touch TRACE cursor for approximate (x, y) coordinates',
       'Zoom In, Zoom Out, and ZStandard (-10 to 10) presets',
       'Editable Xmin, Xmax, Ymin, Ymax window bounds',
       'Supports implicit multiplication (2x, 3(x+1)), sin, cos, tan, sqrt, abs, ln, log, exp, pi, e',
@@ -55,7 +55,7 @@ const jsonLd = [
         name: 'What math functions can I graph here?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can graph linear, quadratic, cubic, and higher polynomials (x^2 - 4, 0.2x^3 - 2x), trigonometric functions (sin(x), cos(x), tan(x), asin, acos, atan), square roots (sqrt(x)), absolute value (abs(x)), logarithms (log(x), ln(x)), exponentials (2^x, exp(x)), and rational functions (1/x).',
+          text: 'You can graph linear, quadratic, cubic, and higher polynomials (x^2 - 4, 0.2x^3 - 2x), trigonometric functions in radians (sin(x), cos(x), tan(x), asin, acos, atan), square roots (sqrt(x)), absolute value (abs(x)), logarithms (log(x), ln(x)), exponentials (2^x, exp(x)), and rational functions (1/x).',
         },
       },
       {
@@ -63,7 +63,7 @@ const jsonLd = [
         name: 'How do I find intersections or specific (x, y) points on the graph?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Move your mouse cursor (or drag your finger on touch screens) across the graph canvas to activate the live TRACE crosshair. The readout directly beneath the graph displays the exact x value and corresponding Y1, Y2, and Y3 values simultaneously.',
+          text: 'Move your mouse cursor (or drag your finger on touch screens) across the graph canvas to activate the live TRACE crosshair. The readout directly beneath the graph displays approximate (x, y) coordinates for the selected x position on each active curve.',
         },
       },
       {
@@ -89,8 +89,10 @@ const jsonLd = [
         Free Graphing Calculator <span class="text-primary">Online</span>
       </h1>
       <p class="text-text-muted max-w-2xl mx-auto">
-        Plot up to 3 <strong class="text-text">Y= functions</strong> simultaneously in your browser with interactive
-        zoom, custom <strong class="text-text">WINDOW</strong> bounds, and live <strong class="text-text">TRACE (x, y)</strong> coordinates — no download, no sign-up.
+        Plot up to three Y= curves, adjust the window and zoom in. Y= uses radians for sin(x), cos(x) and tan(x). Hover or drag to read approximate (x, y) coordinates with TRACE.
+      </p>
+      <p class="text-sm text-text-muted max-w-2xl mx-auto mt-2">
+        For homework and exam practice only. External websites are prohibited during proctored SAT, ACT, AP, GED and NAPLEX exams.
       </p>
     </div>
 
@@ -106,7 +108,7 @@ const jsonLd = [
           <ul class="text-sm text-text-muted space-y-1.5 font-mono">
             <li><span class="text-text">x^2 - 4</span> — exponents</li>
             <li><span class="text-text">2x + 1</span> — implicit multiply</li>
-            <li><span class="text-text">sin(x), cos(x), tan(x)</span></li>
+            <li><span class="text-text">sin(x), cos(x), tan(x) in radians</span></li>
             <li><span class="text-text">sqrt(x), abs(x)</span></li>
             <li><span class="text-text">ln(x), log(x), exp(x)</span></li>
             <li><span class="text-text">pi, e</span> — math constants</li>
@@ -172,7 +174,7 @@ const jsonLd = [
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-text-muted">
           <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
             <h3 class="font-semibold text-text">1. Solving Systems Visually</h3>
-            <p>Enter <code>Y₁ = x^2 - 4</code> and <code>Y₂ = 2x + 1</code>. Both curves render in distinct colors so you can see immediately that there are two solutions, then hover with TRACE and click <strong class="text-text">Zoom In</strong> to narrow down each intersection to two decimal places.</p>
+            <p>Enter <code>Y₁ = x^2 - 4</code> and <code>Y₂ = 2x + 1</code>. Both curves render in distinct colors so you can see immediately that there are two solutions, then hover with TRACE and click <strong class="text-text">Zoom In</strong> to estimate each intersection.</p>
           </div>
           <div class="bg-bg-card rounded-xl border border-border p-4 space-y-1.5">
             <h3 class="font-semibold text-text">2. Trig Amplitude, Period &amp; Phase</h3>
@@ -243,9 +245,9 @@ const jsonLd = [
             </p>
           </details>
           <details class="bg-bg-card rounded-xl border border-border p-4">
-            <summary class="font-semibold cursor-pointer text-text">How do I find intersections or exact (x, y) coordinates?</summary>
+            <summary class="font-semibold cursor-pointer text-text">How do I find intersections or approximate (x, y) coordinates?</summary>
             <p class="text-sm text-text-muted mt-2">
-              Move your mouse pointer (or slide your finger on touch devices) horizontally across the plot to activate the live TRACE crosshair. The readout bar immediately shows the shared <code>x</code> value alongside <code>Y₁</code>, <code>Y₂</code>, and <code>Y₃</code> so you can spot where two curves meet.
+              Move your mouse pointer (or slide your finger on touch devices) horizontally across the plot to activate the live TRACE crosshair. The readout bar immediately shows approximate (x, y) coordinates, with the shared <code>x</code> value alongside <code>Y₁</code>, <code>Y₂</code>, and <code>Y₃</code> so you can spot where two curves meet.
             </p>
           </details>
           <details class="bg-bg-card rounded-xl border border-border p-4">

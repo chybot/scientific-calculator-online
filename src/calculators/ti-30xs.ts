@@ -25,16 +25,16 @@ export const ti30xs: CalculatorModel = {
     [
       { label: '2nd', action: '2nd', style: 'func2' },
       { label: 'MODE', action: 'mode', style: 'func', secondLabel: 'QUIT' },
-      { label: 'DEL', action: 'del', style: 'func', secondLabel: 'INS' },
+      { label: 'DEL', action: 'del', style: 'func' },
       { label: '←', action: 'left', style: 'nav' },
       { label: '→', action: 'right', style: 'nav' },
     ],
     [
       { label: 'x⁻¹', action: 'x⁻¹', style: 'func', secondLabel: 'nCr' },
       { label: 'x²', action: 'x²', style: 'func', secondLabel: 'x³' },
-      { label: '^', action: '^', style: 'func', secondLabel: 'ⁿ√' },
+      { label: '^', action: '^', style: 'func' },
       { label: '√', action: '√', style: 'func', secondLabel: '³√' },
-      { label: 'n/d', action: 'frac', style: 'func', secondLabel: 'Un/d' },
+      { label: 'n/d', action: 'frac', style: 'func' },
     ],
     [
       { label: 'sin', action: 'sin', style: 'func', secondLabel: 'sin⁻¹' },
