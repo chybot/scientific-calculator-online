@@ -161,9 +161,12 @@ test('Trust pages, Clarity full-container masking, and sanitized analytics paylo
   assert.ok(privacyHtml.includes('https://adssettings.google.com/'));
   assert.ok(privacyHtml.includes('https://www.aboutads.info/choices/'));
   assert.ok(privacyHtml.includes('mailto:contact@scientificcalc.org'));
+  assert.ok(privacyHtml.includes('<!--email_off-->'), 'privacy.html must wrap mailto in <!--email_off--> against Cloudflare Scrape Shield');
   assert.ok(contactHtml.includes('mailto:contact@scientificcalc.org'));
+  assert.ok(contactHtml.includes('<!--email_off-->'), 'contact.html must wrap mailto in <!--email_off--> against Cloudflare Scrape Shield');
   assert.ok(!contactHtml.includes('Please enable JavaScript to view our contact email'));
   assert.ok(aboutHtml.includes('mailto:contact@scientificcalc.org'));
+  assert.ok(aboutHtml.includes('<!--email_off-->'), 'about.html must wrap mailto in <!--email_off--> against Cloudflare Scrape Shield');
 
   // Outer Calculator and GraphingPanel SSR HTML must both carry data-clarity-mask="true"
   const maskHits = ti84Html.match(/data-clarity-mask="true"/g) ?? [];
