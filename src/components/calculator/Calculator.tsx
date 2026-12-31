@@ -415,6 +415,13 @@ interface CalculatorProps {
   model?: CalculatorModel;
 }
 
+function classifyKeyGroup(action: string): 'digit' | 'operator' | 'function' | 'control' {
+  if (/^[0-9.]$/.test(action)) return 'digit';
+  if (['+', '−', '×', '÷', '^', '!', '%', 'neg', '(', ')', ','].includes(action)) return 'operator';
+  if (['enter', 'clear', 'del', 'left', 'right', '2nd', 'mode', 'data'].includes(action)) return 'control';
+  return 'function';
+}
+
 export default function Calculator({ model }: CalculatorProps) {
   const activeModel = model ?? defaultModel;
   const keys = activeModel.keyLayout;
@@ -426,8 +433,9 @@ export default function Calculator({ model }: CalculatorProps) {
   }, []);
 
   const handleKey = useCallback((action: string) => {
-    trackOnce('calc_keypress', `${activeModel.id}:first`, { model: activeModel.id, key: action });
-    track('calc_keypress', { model: activeModel.id, key: action });
+    const keyGroup = classifyKeyGroup(action);
+    trackOnce('calc_keypress', `${activeModel.id}:first`, { model: activeModel.id, key_group: keyGroup });
+    track('calc_keypress', { model: activeModel.id, key_group: keyGroup });
     setState(prev => applyKeyAction(prev, action, activeModel.id));
   }, [activeModel.id]);
 
@@ -463,7 +471,7 @@ export default function Calculator({ model }: CalculatorProps) {
   const mathTokens = parseMathPrint(state.expression);
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-md sm:max-w-[500px] lg:max-w-[540px] mx-auto">
+    <div data-clarity-mask="true" className="flex flex-col items-center gap-4 w-full max-w-md sm:max-w-[500px] lg:max-w-[540px] mx-auto">
       {/* Calculator Body */}
       <div className="w-full rounded-2xl shadow-2xl overflow-hidden border border-[#2a2a4e]"
         style={{ background: activeModel.bodyGradient || 'linear-gradient(145deg, #1a1a2e 0%, #16213e 100%)' }}>
@@ -514,8 +522,8 @@ export default function Calculator({ model }: CalculatorProps) {
                   {state.result && (
                     <button
                       onClick={() => {
-                        navigator.clipboard?.writeText(state.result);
-                        track('result_copy', { model: activeModel.id, value_len: state.result.length });
+                        const p = navigator.clipboard?.writeText(state.result);
+                        if (p) p.then(() => track('result_copy', { model: activeModel.id }), () => {});
                       }}
                       aria-label="Copy result"
                       className="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5 rounded border border-current"

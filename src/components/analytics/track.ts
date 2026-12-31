@@ -6,7 +6,10 @@ type EventName =
   | 'faq_open'
   | 'scroll_depth'
   | 'cta_click'
-  | 'external_link';
+  | 'external_link'
+  | 'ti84_graph_zoom'
+  | 'ti84_graph_preset'
+  | 'ti84_graph_edit';
 
 type EventParams = Record<string, string | number | boolean | undefined>;
 
@@ -15,6 +18,7 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
     __scicalc_tracked?: Set<string>;
+    __scicalc_analytics_allowed?: boolean;
   }
 }
 
@@ -23,6 +27,7 @@ let lastKeypressEmit = 0;
 
 export function track(event: EventName, params: EventParams = {}): void {
   if (typeof window === 'undefined') return;
+  if (import.meta.env.PROD && window.__scicalc_analytics_allowed !== true) return;
 
   if (event === 'calc_keypress') {
     const now = Date.now();

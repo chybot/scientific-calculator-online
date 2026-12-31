@@ -4,45 +4,111 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Contact — Scientific Calculator Online"
-  description="Contact Scientific Calculator Online for feedback, bug reports, or questions."
+  description="Contact Scientific Calculator Online to report calculation bugs, keypad discrepancies, or standardized exam calculator policy updates."
+  enableAds={false}
 >
   <div class="max-w-3xl mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold mb-6">Contact Us</h1>
-    <div class="text-text-muted space-y-4">
+    <h1 class="text-3xl font-bold mb-4">Contact Us</h1>
+    <div class="text-text-muted space-y-6 text-sm leading-relaxed">
       <p>
-        Have feedback, found a bug, or have a question? We'd love to hear from you.
+        Found an order-of-operations discrepancy, a mobile layout issue, or an updated standardized exam calculator
+        bulletin? Send a report using either channel below.
       </p>
-      <div class="bg-bg-card rounded-xl border border-border p-6">
-        <h2 class="text-lg font-semibold text-text mb-3">Get in Touch</h2>
-        <ul class="space-y-2 text-sm">
-          <li>
-            <strong class="text-text">Bug Reports & Feature Requests:</strong>
-            <a href="https://github.com/chybot/scientific-calculator-online/issues" class="text-primary hover:underline ml-1">GitHub Issues</a>
-          </li>
-          <li>
-            <strong class="text-text">General Inquiries:</strong>
-            <span class="ml-1" id="contact-email" data-u="contact" data-d="scientificcalc.org">
-              <noscript>Please enable JavaScript to view our contact email.</noscript>
-            </span>
-          </li>
-        </ul>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-bg-card rounded-xl border border-border p-5 space-y-2">
+          <h2 class="text-base font-semibold text-text">Email</h2>
+          <p class="text-xs text-text-muted">
+            For general questions, classroom feedback, exam-policy corrections, and privacy inquiries:
+          </p>
+          <p class="pt-1">
+            <a
+              href="mailto:contact@scientificcalc.org"
+              class="text-primary font-medium underline hover:text-text break-all"
+            >
+              contact@scientificcalc.org
+            </a>
+          </p>
+        </div>
+
+        <div class="bg-bg-card rounded-xl border border-border p-5 space-y-2">
+          <h2 class="text-base font-semibold text-text">Public Issue Tracker</h2>
+          <p class="text-xs text-text-muted">
+            For reproducible math-engine bugs, keyboard-shortcut edge cases, or UI defect reports:
+          </p>
+          <p class="pt-1">
+            <a
+              href="https://github.com/chybot/scientific-calculator-online/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary font-medium underline hover:text-text"
+            >
+              GitHub Issues (scientific-calculator-online)
+            </a>
+          </p>
+        </div>
       </div>
+
+      <section class="bg-bg-card rounded-xl border border-border p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-text">How to Report a Scientific Keypad Bug</h2>
+        <p>
+          When reporting a calculation or keypad issue on one of our scientific pages (such as <code>/</code>,
+          <code>/ti-30xiis/</code>, <code>/ti-30xa/</code>, <code>/ti-85/</code>, or <code>/ti-nspire/</code>), include:
+        </p>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li>
+            <strong class="text-text">Page URL:</strong> Which calculator page you opened.
+          </li>
+          <li>
+            <strong class="text-text">Angle &amp; Panel State:</strong> The angle indicator above the LCD
+            (<code>DEG</code>, <code>RAD</code>, or <code>GRAD</code>) and active tab (<code>CALC</code>, <code>STAT</code>,
+            or <code>TABLE</code>).
+          </li>
+          <li>
+            <strong class="text-text">Exact Key Sequence:</strong> The buttons or keyboard keys pressed in order
+            (for example, <code>2nd → sin → 0.5 → ) → ENTER</code> in <code>DEG</code> mode).
+          </li>
+          <li>
+            <strong class="text-text">Expected vs. Displayed Output:</strong> Both the result shown on our web LCD and the
+            value expected from hand calculation or your physical handheld.
+          </li>
+          <li>
+            <strong class="text-text">Device &amp; Browser:</strong> Your operating system and browser (for example, iOS Safari,
+            Android Chrome, Chromebook, Windows, or macOS).
+          </li>
+        </ol>
+      </section>
+
+      <section class="bg-bg-card rounded-xl border border-border p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-text">How to Report a Y= Graphing Issue</h2>
+        <p>
+          For plotting issues on <a href="/graphing-calculator/" class="text-primary underline hover:text-text">/graphing-calculator/</a>,
+          <a href="/ti-84/" class="text-primary underline hover:text-text">/ti-84/</a>, or
+          <a href="/ti-83/" class="text-primary underline hover:text-text">/ti-83/</a>, share the exact <code>Y₁</code>–<code>Y₃</code>
+          function string(s), your <code>Xmin</code>/<code>Xmax</code>/<code>Ymin</code>/<code>Ymax</code> window bounds,
+          your browser, and what appeared on the canvas or <code>TRACE</code> readout (note that <code>Y=</code> trig plots
+          evaluate in radians).
+        </p>
+      </section>
+
+      <section class="bg-bg-card rounded-xl border border-border p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-text">Flagging Standardized Exam Policy Updates</h2>
+        <p>
+          Testing agencies periodically revise permitted handheld lists and built-in digital calculators. If you spot a rule
+          change from College Board (SAT, PSAT, or AP), ACT, Inc., GED Testing Service, or NABP (NAPLEX), email
+          <a href="mailto:contact@scientificcalc.org" class="text-primary underline hover:text-text break-all">contact@scientificcalc.org</a>
+          with a link to the official published bulletin and the affected page URL on our site.
+        </p>
+      </section>
+
+      <section class="rounded-lg border border-border bg-bg-card/50 p-4 text-xs text-text-muted/80 space-y-1.5">
+        <h2 class="font-semibold text-text">Independence Notice</h2>
+        <p>
+          Scientific Calculator Online is an independently developed browser-based educational project and is not affiliated
+          with Texas Instruments Incorporated, College Board, ACT, Inc., GED Testing Service LLC, or NABP. We cannot assist
+          with physical calculator warranty claims, hardware repairs, or official test-day accommodations.
+        </p>
+      </section>
     </div>
   </div>
-
-  <script is:inline>
-    (function () {
-      var el = document.getElementById('contact-email');
-      if (!el) return;
-      var u = el.getAttribute('data-u');
-      var d = el.getAttribute('data-d');
-      var addr = u + '@' + d;
-      var a = document.createElement('a');
-      a.href = 'mailto:' + addr;
-      a.textContent = addr;
-      a.className = 'text-primary hover:underline';
-      el.innerHTML = '';
-      el.appendChild(a);
-    })();
-  </script>
 </BaseLayout>

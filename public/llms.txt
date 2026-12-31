@@ -30,5 +30,6 @@
 ## Site Info
 - Sitemap: https://scientificcalc.org/sitemap-index.xml
 - About: https://scientificcalc.org/about/
+- Contact: https://scientificcalc.org/contact/
 - Terms: https://scientificcalc.org/terms/
 - Privacy: https://scientificcalc.org/privacy/

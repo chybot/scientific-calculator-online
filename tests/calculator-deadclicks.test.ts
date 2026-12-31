@@ -179,3 +179,11 @@ test('keyboard isolation for navigation, composition, controls and keypad descen
     }
   }
 });
+
+test('algebraic precedence, implicit multiplication, and right-associative exponentiation', () => {
+  assert.equal(type('2', '+', '3', '×', '4', 'enter').result, '14');
+  assert.equal(type('(', '2', '+', '3', ')', '×', '4', 'enter').result, '20');
+  assert.equal(type('2', '^', '3', '^', '2', 'enter').result, '512');
+  assert.equal(type('5', '(', '3', ')', 'enter').result, '15');
+  assert.equal(type('neg', '3', ')', 'x²', 'enter').result, '9');
+});

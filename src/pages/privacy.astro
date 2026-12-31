@@ -4,41 +4,116 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Privacy Policy — Scientific Calculator Online"
-  description="Privacy policy for Scientific Calculator Online."
+  description="Privacy policy for Scientific Calculator Online, covering local in-browser math evaluation, Google AdSense advertising cookies, analytics, and consent choices."
+  enableAds={false}
 >
   <div class="max-w-3xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold mb-6">Privacy Policy</h1>
-    <div class="text-text-muted space-y-4 text-sm">
-      <p><em>Last updated: December 29, 2026</em></p>
+    <div class="text-text-muted space-y-5 text-sm leading-relaxed">
+      <p><em>Last updated: December 31, 2026</em></p>
 
-      <h2 class="text-lg font-semibold text-text pt-2">Information We Collect</h2>
       <p>
-        Scientific Calculator Online does not require registration or collect personal contact information through its calculators.
-        All math evaluations run locally in your browser.
+        This Privacy Policy explains what data is processed when you visit
+        <strong class="text-text">Scientific Calculator Online</strong> (<code>scientificcalc.org</code>), how calculator
+        evaluations remain inside your browser tab, and how you can control advertising and analytics cookies.
       </p>
 
-      <h2 class="text-lg font-semibold text-text pt-2">Analytics</h2>
+      <h2 class="text-lg font-semibold text-text pt-2">1. Local Math Evaluation &amp; In-Memory Calculator State</h2>
       <p>
-        We use Google Analytics 4 and Microsoft Clarity to measure aggregated traffic, feature usage, and interface usability
-        (such as dead clicks and scroll depth). These services may use cookies or similar browser identifiers; you can block or clear cookies in your browser settings.
+        Scientific Calculator Online does not require registration, accounts, or personal contact details to use any
+        calculator or read any guide. All scientific expressions, statistics calculations (<code>STAT</code>), function
+        tables (<code>TABLE</code>), and <code>Y=</code> coordinate plots run locally in your browser's JavaScript runtime.
+      </p>
+      <p>
+        Your active expression, angle mode (<code>DEG</code> / <code>RAD</code> / <code>GRAD</code>), variable memory registers
+        (<code>STO</code> / <code>RCL</code>), and session history are kept solely in temporary in-memory tab state during your
+        visit and reset when you reload or close the tab. We do not persist your calculation history to
+        <code>localStorage</code> or send your math formulas to an application backend.
       </p>
 
-      <h2 class="text-lg font-semibold text-text pt-2">Advertising</h2>
+      <h2 class="text-lg font-semibold text-text pt-2">2. Google AdSense &amp; Advertising Cookies</h2>
       <p>
-        We may display third-party advertisements (such as Google AdSense). Ad networks may use cookies or similar
-        technologies to serve and measure ads. You can manage cookie preferences in your browser settings.
+        Calculator and guide pages on <code>scientificcalc.org</code> include the Google AdSense tag (utility, policy, and
+        error pages such as Privacy Policy, About, Contact, Terms of Use, and 404 pages do not load ad scripts). When
+        advertisements are displayed:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          Third-party vendors, including Google, use cookies and similar browser identifiers to serve ads based on a user's
+          prior visits to <code>scientificcalc.org</code> or other websites on the internet.
+        </li>
+        <li>
+          Google's use of advertising cookies enables Google and its partners to serve personalized ads to users based on
+          their visit to this site and/or other sites on the internet. Where non-personalized ads are served instead, ads are
+          targeted using contextual page information rather than your past browsing profile, though cookies or similar
+          identifiers may still be used where permitted for frequency capping, aggregated ad reporting, and combating fraud
+          and abuse.
+        </li>
+        <li>
+          You may opt out of personalized advertising from Google by visiting
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">Google Ads Settings</a>.
+          You can also opt out of participating third-party vendors' use of cookies for personalized advertising by visiting
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">www.aboutads.info/choices</a>
+          or the
+          <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">Network Advertising Initiative opt-out page</a>.
+        </li>
+      </ul>
+      <p>
+        For further details on how Google processes information from sites that use its services, see
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-text">How Google uses information from sites or apps that use our services</a>.
       </p>
 
-      <h2 class="text-lg font-semibold text-text pt-2">In-Memory Calculator State</h2>
+      <h2 class="text-lg font-semibold text-text pt-2">3. EEA, UK &amp; Switzerland Consent (GDPR) &amp; Cookie Controls</h2>
       <p>
-        Calculator expressions, angle modes (DEG/RAD/GRAD), variable memory registers, and calculation history are kept
-        solely in temporary in-memory page state during your active tab session and reset when you reload or close the tab.
-        We do not persist your calculation history to browser <code>localStorage</code> or transmit formulas to our servers.
+        For visitors located in the European Economic Area (EEA), the United Kingdom, and Switzerland, Google requires
+        consent through a certified Consent Management Platform (CMP) before storing or reading cookies for personalized
+        advertising. When a consent message is presented on our ad-enabled calculator or guide pages, you can grant,
+        customize, or decline consent, and revisit those choices via the consent/privacy settings link rendered on those
+        ad-enabled pages (ad tags are not loaded on this policy page).
+      </p>
+      <p>
+        You can also block or delete cookies for <code>scientificcalc.org</code> and third-party domains at any time in your
+        browser settings; all calculators and guides continue to function normally with cookies disabled.
       </p>
 
-      <h2 class="text-lg font-semibold text-text pt-2">Contact</h2>
+      <h2 class="text-lg font-semibold text-text pt-2">4. Analytics &amp; Usability Measurement</h2>
       <p>
-        If you have questions about this privacy policy, please visit our <a href="/contact/" class="text-primary hover:underline">contact page</a>.
+        On our production domain (<code>scientificcalc.org</code>, excluding automated headless browsers), we use analytics
+        services that may set or read cookies or similar browser identifiers to measure aggregated traffic and diagnose
+        broken UI controls:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          <strong class="text-text">Google Analytics 4 (GA4):</strong> Measures IP-anonymized page views, scroll milestones,
+          navigation clicks, and coarse interaction events (active calculator model ID, angle/stat/table mode switches,
+          graph zoom/preset/slot edits, and rate-limited key-category groups: <code>digit</code>, <code>operator</code>,
+          <code>function</code>, or <code>control</code>). Individual digit values, typed expressions, and numerical results
+          are not included in custom analytics payloads.
+        </li>
+        <li>
+          <strong class="text-text">Microsoft Clarity (when enabled):</strong> Provides aggregated heatmaps and interaction
+          replays so we can detect layout defects such as dead clicks or clipped controls. Our outer calculator and
+          <code>Y=</code> graphing containers carry <code>data-clarity-mask="true"</code> to mask on-screen expressions,
+          results, session history, statistics tables, function tables, and trace readouts.
+        </li>
+        <li>
+          <strong class="text-text">Cloudflare Network &amp; Optional Web Analytics:</strong> Our site is served through
+          Cloudflare's edge network for TLS, routing, and DDoS protection, and may optionally load Cloudflare's cookie-free
+          performance beacon when configured.
+        </li>
+      </ul>
+
+      <h2 class="text-lg font-semibold text-text pt-2">5. Direct Email Inquiries</h2>
+      <p>
+        If you email us with a bug report or question, we use your email address and message content solely to investigate
+        and reply to your message. We do not sell email addresses or add correspondents to marketing lists.
+      </p>
+
+      <h2 class="text-lg font-semibold text-text pt-2">6. Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy, email
+        <a href="mailto:contact@scientificcalc.org" class="text-primary underline hover:text-text break-all">contact@scientificcalc.org</a>
+        or visit our <a href="/contact/" class="text-primary underline hover:text-text">Contact page</a>.
       </p>
     </div>
   </div>

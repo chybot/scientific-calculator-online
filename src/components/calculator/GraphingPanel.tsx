@@ -296,7 +296,7 @@ export default function GraphingPanel({
   }, [safeWin]);
 
   const zoom = (factor: number) => {
-    trackOnce('ti84_graph_zoom', { factor });
+    trackOnce('ti84_graph_zoom', `zoom:${factor}`, { factor });
     const cx = (safeWin.xMin + safeWin.xMax) / 2;
     const cy = (safeWin.yMin + safeWin.yMax) / 2;
     const hx = ((safeWin.xMax - safeWin.xMin) / 2) * factor;
@@ -318,7 +318,7 @@ export default function GraphingPanel({
   };
 
   const applyPreset = (p: (typeof PRESETS)[number]) => {
-    trackOnce('ti84_graph_preset', { preset: p.name });
+    trackOnce('ti84_graph_preset', `preset:${p.name}`, { preset: p.name });
     setEquations((prev) => prev.map((eq, idx) => ({ ...eq, expr: p.eqs[idx], enabled: true })));
     setWin(p.win);
   };
@@ -329,6 +329,7 @@ export default function GraphingPanel({
   return (
     <section
       id="ti84-graph"
+      data-clarity-mask="true"
       aria-label={ariaLabel}
       className="w-full max-w-2xl mx-auto mt-8 scroll-mt-24 bg-bg-card rounded-2xl border border-border p-5"
     >
@@ -385,7 +386,7 @@ export default function GraphingPanel({
               type="text"
               value={eq.expr}
               onChange={(e) => {
-                trackOnce('ti84_graph_edit', { slot: eq.id });
+                trackOnce('ti84_graph_edit', `slot:${eq.id}`, { slot: eq.id });
                 const val = e.target.value;
                 setEquations((prev) => prev.map((it, i) => (i === idx ? { ...it, expr: val } : it)));
               }}

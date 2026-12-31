@@ -24,6 +24,10 @@
     "sitemapEntries": ["/sitemap-index.xml"],
     "sitemapLocalePolicy": "partial",
     "requireXDefault": true,
+    "localeHomeMap": {
+      "es": "/es/ti-30xs/",
+      "fr": "/fr/ti-30xs/"
+    },
     "negativePaths": [
       "/site-gate-missing-404-a/",
       "/guides/site-gate-missing-404-b/"
@@ -35,7 +39,9 @@
   "criticalPages": [
     { "path": "/", "template": "tool-home", "requireCta": false },
     { "path": "/ti-84/", "template": "tool-simulator", "requireCta": false },
-    { "path": "/guides/sat-act-calculator-policy/", "template": "guide", "requireCta": false }
+    { "path": "/guides/sat-act-calculator-policy/", "template": "guide", "requireCta": false },
+    { "path": "/guides/ap-exam-calculator-policy/", "template": "guide", "requireCta": false },
+    { "path": "/guides/ti-30xs-vs-ti-30x-iis-vs-ti-30xa/", "template": "guide", "requireCta": false }
   ],
   "lifecycle": {
     "retiredRoutes": [
@@ -58,6 +64,43 @@
     "trustPages": ["/about/", "/privacy/", "/terms/", "/contact/"],
     "requireDisclaimers": true,
     "disclaimerMinMatches": 2
+  },
+  "change": {
+    "totalUrls": 30,
+    "maxMetaRewriteRatio": 0.2,
+    "protectedPages": [
+      "src/pages/ti-nspire.astro",
+      "src/pages/ti-84.astro",
+      "src/pages/fr/ti-30xs.astro",
+      "src/pages/es/ti-30xa.astro",
+      "src/pages/es/ti-30xiis.astro",
+      "src/pages/es/ti-84.astro",
+      "src/pages/fr/ti-30xa.astro",
+      "src/pages/fr/ti-30xiis.astro",
+      "src/pages/fr/ti-84.astro"
+    ],
+    "protectedHeadGlobs": [
+      "src/pages/*.astro",
+      "src/pages/es/*.astro",
+      "src/pages/fr/*.astro"
+    ],
+    "headFreezeExclude": [
+      "src/pages/404.astro",
+      "src/pages/about.astro",
+      "src/pages/privacy.astro",
+      "src/pages/terms.astro",
+      "src/pages/contact.astro"
+    ]
+  },
+  "linkPolicy": {
+    "allowedQueryParams": ["page"],
+    "maxAnchorWords": 22,
+    "strictAnchorPages": ["/", "/guides/**"],
+    "canonicalAnchors": {
+      "TI-30XS MultiView": "/",
+      "TI-84 Plus": "/ti-84/",
+      "TI-Nspire CX": "/ti-nspire/"
+    }
   },
   "budgets": {
     "warmTtfbMs": 600,

@@ -5,10 +5,47 @@ const clarityId = import.meta.env.PUBLIC_CLARITY_ID;
 const isProd = import.meta.env.PROD;
 ---
 
+{isProd && (
+  <script is:inline>
+    (function () {
+      var qaQueryFlag = null;
+      try {
+        var params = new URLSearchParams(location.search);
+        var rawQa = params.get('qa') || params.get('scicalc_qa');
+        if (rawQa === '1') qaQueryFlag = true;
+        else if (rawQa === '0') qaQueryFlag = false;
+      } catch (_e) {}
+
+      var storedQaIgnore = false;
+      try {
+        if (qaQueryFlag === true) {
+          localStorage.setItem('scicalc_qa_ignore', '1');
+          storedQaIgnore = true;
+        } else if (qaQueryFlag === false) {
+          localStorage.removeItem('scicalc_qa_ignore');
+          storedQaIgnore = false;
+        } else {
+          storedQaIgnore = localStorage.getItem('scicalc_qa_ignore') === '1';
+        }
+      } catch (_e) {
+        storedQaIgnore = qaQueryFlag === true;
+      }
+
+      var isProdHost = location.hostname === 'scientificcalc.org';
+      var isAutomated = Boolean(navigator.webdriver);
+      var isQaOptOut = qaQueryFlag === true || storedQaIgnore;
+      window.__scicalc_analytics_allowed = isProdHost && !isAutomated && !isQaOptOut;
+    })();
+  </script>
+)}
+
 {ga4Id && isProd && (
-  <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
-    <script is:inline define:vars={{ ga4Id }}>
+  <script is:inline define:vars={{ ga4Id }}>
+    if (window.__scicalc_analytics_allowed === true && location.hostname === 'scientificcalc.org' && !navigator.webdriver) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+      document.head.appendChild(s);
       window.dataLayer = window.dataLayer || [];
       function gtag(){ window.dataLayer.push(arguments); }
       window.gtag = gtag;
@@ -17,34 +54,40 @@ const isProd = import.meta.env.PROD;
         anonymize_ip: true,
         send_page_view: true,
       });
-    </script>
-  </>
+    }
+  </script>
 )}
 
 {cfToken && isProd && (
-  <script
-    is:inline
-    defer
-    src="https://static.cloudflareinsights.com/beacon.min.js"
-    data-cf-beacon={JSON.stringify({ token: cfToken })}
-  ></script>
+  <script is:inline define:vars={{ cfToken }}>
+    if (window.__scicalc_analytics_allowed === true && location.hostname === 'scientificcalc.org' && !navigator.webdriver) {
+      var b = document.createElement('script');
+      b.defer = true;
+      b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      b.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+      document.head.appendChild(b);
+    }
+  </script>
 )}
 
 {clarityId && isProd && (
   <script is:inline define:vars={{ clarityId }}>
-    window.addEventListener('load', function () {
-      (function (c, l, a, r, i, t, y) {
-        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', clarityId);
-    });
+    if (window.__scicalc_analytics_allowed === true && location.hostname === 'scientificcalc.org' && !navigator.webdriver) {
+      window.addEventListener('load', function () {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      });
+    }
   </script>
 )}
 
 {isProd && (
   <script is:inline>
     (function () {
+      if (window.__scicalc_analytics_allowed !== true) return;
       var marks = [25, 50, 75, 100];
       var fired = {};
       function checkScroll() {

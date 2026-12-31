@@ -13,6 +13,8 @@ interface Props {
   alternates?: HreflangEntry[];
   /** Set true on 404 or utility pages to output noindex, follow */
   noindex?: boolean;
+  /** Control whether Google AdSense loader is injected in production (never injected when noindex is true) */
+  enableAds?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   lang = 'en',
   alternates,
   noindex = false,
+  enableAds = true,
 } = Astro.props;
 
 // Derive language switcher links from alternates (so pages declare once)
@@ -178,8 +181,8 @@ const allJsonLd = jsonLd
     <!-- Analytics (GA4 + Cloudflare + custom events) -->
     <Analytics />
 
-    <!-- Google AdSense -->
-    {import.meta.env.PROD && (
+    <!-- Google AdSense (suppressed on noindex/404 and utility/policy pages) -->
+    {import.meta.env.PROD && !noindex && enableAds && (
       <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1803808465687652" crossorigin="anonymous"></script>
     )}
 
